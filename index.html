@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ZİNCİR</title>
+<meta name="claude:search" content="ZİNCİR, dokunmatik bir mobil puzzle oyunu prototipi; 100 bölümü var, 20. bölümden sonra yavaş yavaş zorlaşır. Oyuncu 5×5 alandaki okları döndürür, BAŞLAT'a basar ve enerjiyi bütün hedeflere ulaştırmaya çalışır. Son dokunuş geri alınabilir. Turkuaz, sarı, mercan ve pastel mavi renkli, dikey ekran. Arrow routing puzzle game, pipe puzzle.">
+<link rel="stylesheet" href="fonts/700.css">
+<link rel="stylesheet" href="fonts/800.css">
+<style>
+:root{--ink:#274690;--turq:#14bdb4;--sun:#ffd25a;--coral:#ff7f6b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:linear-gradient(#8fdcec,#dff4f7 70%,#ffe9c9);color:var(--ink);font:700 17px/1.35 'Baloo 2',ui-rounded,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{height:100%;max-width:640px;margin:auto;padding:calc(12px + max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px))) 16px calc(18px + max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px)));display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px}
+h1{margin:0;text-align:center;font-size:min(46px,6vh,10vw);white-space:nowrap;line-height:1.1;font-weight:800}
+header{display:flex;justify-content:space-between;align-items:center}
+.nav{width:48px;height:48px;border-radius:16px;background:#fff;box-shadow:0 4px 0 #57a9bf;padding:10px}
+.nav svg{display:block;width:100%;fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.nav:disabled{opacity:.35;box-shadow:none;cursor:default}
+#area{container-type:size;display:grid;place-items:center}
+#board{position:relative;width:min(100cqw,100cqh);aspect-ratio:1;padding:2.5%;background:#7cc8da;border-radius:7%;box-shadow:0 8px 0 #57a9bf}
+#cells{position:relative;width:100%;height:100%;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr)}
+.c{position:relative;padding:0;background:none}
+.c i{position:absolute;inset:3.5%;border-radius:22%;background:#a5dbe7}
+.c svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pipe i{background:#fff}.pipe path{stroke:#9db8e8;stroke-width:18;fill:none;transition:stroke .15s}
+.pipe.on path{stroke:var(--turq)}
+.arrow i{background:var(--sun);box-shadow:inset 0 -5px 0 #e9b02e}
+.arrow g{fill:var(--ink);transform-origin:50px 43px;transition:transform .16s}
+.arrow circle{fill:var(--ink)}.arrow circle.used{fill:#fff3cf}
+.arrow.lock i{background:#e3d6b4;box-shadow:inset 0 -5px 0 #c9b98e}.arrow.lock g{fill:#7d86a0}
+.start i{background:var(--turq);box-shadow:inset 0 -5px 0 #0b8f88}
+.target i{background:var(--coral);box-shadow:inset 0 -5px 0 #d9503c}
+.target.on i{background:#43c97f;box-shadow:inset 0 -5px 0 #2a9f5e}
+.start,.arrow,.target{z-index:1}
+.pop{animation:pop .28s}.no{animation:no .25s}
+@keyframes pop{50%{transform:scale(1.16)}}
+@keyframes no{25%{transform:translateX(-5%)}75%{transform:translateX(5%)}}
+#orb{position:absolute;z-index:3;width:7.4%;height:7.4%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7cf,#ffb800 65%);box-shadow:0 0 0 3px #fff,0 0 18px 6px #ffcf4d;transform:translate(-50%,-50%);transition:left .22s linear,top .22s linear}
+#orb.bad{background:#e5484d;transform:translate(-50%,-50%) scale(0);transition:transform .4s .05s}
+</style>
+<main id="app">
+  <header>
+    <button class="nav" id="prev" aria-label="Önceki bölüm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
+    <h1 id="level">BÖLÜM 1</h1>
+    <button class="nav" id="fwd" aria-label="Sonraki bölüm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  </header>
+  <div id="area"><div id="board"><div id="cells"></div><div id="orb" hidden></div></div></div>
+  <style>
+  .btns{display:grid;gap:12px}
+  .b{min-height:56px;border-radius:20px;color:#fff;font-size:22px;padding:8px 16px;background:#0b8f88;box-shadow:0 5px 0 #076661}
+  .row{display:grid;grid-template-columns:2fr 3fr;gap:12px}
+  .row .b{font-size:clamp(15px,4.4vw,20px);padding:8px 6px}
+  .b.sun{background:var(--sun);color:var(--ink);box-shadow:0 5px 0 #dca122}
+  .b:active{transform:translateY(4px);box-shadow:none}
+  .b.blue{background:#3d6fd1;box-shadow:0 5px 0 #28509f}
+  .b.red{background:#c9432f;box-shadow:0 5px 0 #942c1c}
+  .b:disabled{background:#64748f;color:#fff;box-shadow:none;cursor:default;transform:none}
+  </style>
+  <div class="btns">
+    <button class="b" id="go">BAŞLAT</button>
+    <div class="row">
+      <button class="b sun" id="undo" disabled>GERİ AL</button>
+      <button class="b blue" id="reset">YENİDEN DÜZENLE</button>
+    </div>
+  </div>
+</main>
+<style>
+.pop-up{position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:20px;background:#14295ab0}
+.pop-up[hidden]{display:none}
+.card{width:min(100%,400px);display:grid;gap:14px;padding:26px 22px;text-align:center;background:#fff;border-radius:30px;animation:pop .28s}
+.card .b{font-size:19px}.card h2{margin:0;font-size:30px;line-height:1.1}.card p{margin:0;font-size:18px}
+</style>
+<div class="pop-up" id="win" role="dialog" aria-labelledby="wt" hidden><div class="card">
+  <h2 id="wt">BÖLÜM TAMAMLANDI!</h2>
+  <button class="b" id="next">SONRAKİ BÖLÜM</button>
+  <button class="b blue" id="again">TEKRAR OYNA</button>
+</div></div>
+<div class="pop-up" id="fail" role="dialog" aria-labelledby="ft" hidden><div class="card">
+  <h2 id="ft" style="color:#c9432f">BÖLÜM BAŞARISIZ</h2>
+  <p id="why"></p>
+  <button class="b red" id="retry">TEKRAR DENE</button>
+  <button class="b sun" id="skip">REKLAM İZLE, BÖLÜMÜ GEÇ</button>
+</div></div>
+<div class="pop-up" id="ad" role="dialog" aria-labelledby="at" hidden><div class="card">
+  <h2 id="at">REKLAM ALANI</h2>
+  <p>Test sürümü: gerçek reklam burada oynayacak.</p>
+  <p id="count" role="status"></p>
+  <button class="b blue" id="adclose">VAZGEÇ</button>
+</div></div>
+
+<script>
+{
+/* ===== 1) BÖLÜMLER =====
+   .  boş     - |  yol     +  kavşak     L J F 7  köşeler
+   ^ > v <  döndürülebilir ok     S  başlangıç     H  hedef
+   1-20 kolay, 21'den sonra yavaş yavaş zorlaşır. Yeni bölüm için listeye ekle.
+   Yönler: 0 yukarı, 1 sağ, 2 aşağı, 3 sol */
+const LEVELS = [
+  /*   1 */ { start: 1, taps: 2, map: ['.....', '.....', 'S-^-H', '.....', '.....'] },
+  /*   2 */ { start: 3, taps: 2, map: ['FH>..', 'LJ|..', '..|..', '..|..', '..<-S'] },
+  /*   3 */ { start: 2, taps: 2, map: ['.S...', '.|...', 'F^--^', 'LJ..|', '....H'] },
+  /*   4 */ { start: 1, taps: 2, map: ['...FH', '...>J', '...|.', '...|.', 'S--<.'] },
+  /*   5 */ { start: 3, taps: 2, map: ['..>-S', '..|..', '.Fv..', '.HJ..', 'Hv...'] },
+  /*   6 */ { start: 1, taps: 2, map: ['..S>.', '...H.', '...|.', 'v--<7', 'H..LJ'] },
+  /*   7 */ { start: 2, taps: 2, map: ['S....', '|....', '<7...', '.|..H', '.<-H<'] },
+  /*   8 */ { start: 0, taps: 2, map: ['....H', '.<H-<', '<J...', '|....', 'S....'] },
+  /*   9 */ { start: 1, taps: 2, map: ['F-7..', 'L<H-<', '..|.|', '.>H-<', 'SJ...'] },
+  /*  10 */ { start: 2, taps: 2, map: ['....S', '....|', 'vHv-v', 'L^...', '.H...'] },
+  /*  11 */ { start: 0, taps: 2, map: ['F<...', '|S...', '^H->.', '...|.', '...>H'] },
+  /*  12 */ { start: 3, taps: 2, map: ['.<H..', '.H...', '.|...', 'F^...', '<--vS'] },
+  /*  13 */ { start: 0, taps: 2, map: ['...F<', '..F<|', 'F-HJ|', '|..F<', '^H-vS'] },
+  /*  14 */ { start: 3, taps: 2, map: ['>Hv-S', '|>...', '>J...', 'Lv...', '.H...'] },
+  /*  15 */ { start: 0, taps: 2, map: ['>H<->', '|<7.H', 'HJL7.', '^-vJ.', '..S..'] },
+  /*  16 */ { start: 1, taps: 2, map: ['F>-v.', '<H>H.', '.H.L<', '....|', '..S-v'] },
+  /*  17 */ { start: 2, taps: 2, map: ['>-v..', 'H7|.S', 'FJ|.v', '|.H.|', '^-<H>'] },
+  /*  18 */ { start: 2, taps: 2, map: ['HS...', '<+>-^', '.>H.|', '.|H>J', '.^J..'] },
+  /*  19 */ { start: 3, taps: 2, map: ['.<-<^', '.|.HH', '.^-+v', '.|.<S', 'HJ...'] },
+  /*  20 */ { start: 2, taps: 2, map: ['S.Fv7', '^->-<', '..|..', '^->-H', 'LHH-<'] },
+  /*  21 */ { start: 0, taps: 2, map: ['..>H>', '..|.|', 'F<+-v', '>H|.H', '.S>-J'] },
+  /*  22 */ { start: 2, taps: 2, map: ['.FH<.', '.|.H.', '>+^|.', 'LvHvS', '...L>'] },
+  /*  23 */ { start: 3, taps: 2, map: ['FS.Fv', 'L>-v|', 'v+--<', '|<HHJ', 'H....'] },
+  /*  24 */ { start: 0, taps: 2, map: ['F<FHv', '<+v.|', '.S>-v', '..H..', '.H<..'] },
+  /*  25 */ { start: 3, taps: 2, map: ['<H7..', '|.L7.', '^.FvS', '|.|L>', 'vH>H>'] },
+  /*  26 */ { start: 2, taps: 2, map: ['^-->.', 'HS.|.', '||.|.', 'v>-^7', '.>HH>'] },
+  /*  27 */ { start: 0, taps: 2, map: ['H....', '|^Hv7', 'v+->S', '|v.|.', 'L^Hv.'] },
+  /*  28 */ { start: 1, taps: 2, map: ['v7^7.', 'H<JH.', '||S<7', '<v.H^', '.L<vJ'] },
+  /*  29 */ { start: 0, taps: 2, map: ['.H...', '>v->7', 'H<v.|', '|L+-<', 'vH<.S'] },
+  /*  30 */ { start: 0, taps: 2, map: ['...v<', '..FHH', 'v->+^', 'L>+>J', 'HvS..'] },
+  /*  31 */ { start: 2, taps: 2, map: ['>H->.', '|F7|S', '^H>||', 'H<+<H', '.LvH<'] },
+  /*  32 */ { start: 1, taps: 2, map: ['.<>-7', '.H.S^', 'FvH<H', '^Hv+v', 'L^-<.'] },
+  /*  33 */ { start: 2, taps: 2, map: ['FH->.', '^H<+>', 'HS.>H', '||.Lv', 'v>--J'] },
+  /*  34 */ { start: 1, taps: 2, map: ['F^7F^', 'v+>+v', '|HSJ|', '>>7.|', 'LH^H<'] },
+  /*  35 */ { start: 0, taps: 2, map: ['>-7^7', 'S.vH<', '.F+<H', 'Fv<H^', 'L-H-v'] },
+  /*  36 */ { start: 3, taps: 2, map: ['^7>H^', 'H>+vH', 'HF^+>', '|vS<J', 'Lv...'] },
+  /*  37 */ { start: 2, taps: 2, map: ['F<HvS', '^+v+<', 'HH|>H', 'L<J||', '...v<'] },
+  /*  38 */ { start: 0, taps: 2, map: ['.^Hv7', 'FJ.HS', '<Hv|.', 'F<+>.', '^H<J.'] },
+  /*  39 */ { start: 2, taps: 2, map: ['F->H<', 'vHvS|', 'HF<+<', 'vJH>7', '..^HJ'] },
+  /*  40 */ { start: 3, taps: 2, map: ['F>^H>', '|L+S|', '>7<F<', 'F>HHJ', '>HvJ.'] },
+  /*  41 */ { start: 1, taps: 2, map: ['.F>Fv', 'F<+JH', 'vJHSv', 'L<v.|', '..vHJ'] },
+  /*  42 */ { start: 0, taps: 2, map: ['.F^H7', '.^+H^', 'F++H>', 'vS>7|', 'H--<<'] },
+  /*  43 */ { start: 1, taps: 2, map: ['>7^->', 'HL+-J', '^H>7.', 'HS<^.', 'v--J.'] },
+  /*  44 */ { start: 2, taps: 2, map: ['S><->', 'L+v.H', '><H.|', '||H-^', 'vH<-J'] },
+  /*  45 */ { start: 0, taps: 2, map: ['^H<^.', '<7H^7', '|>++v', '<HSHH', '^J.L^'] },
+  /*  46 */ { start: 3, taps: 2, map: ['H>-->', '^H>S|', '|.>Hv', '>-+>J', '..Lv.'] },
+  /*  47 */ { start: 2, taps: 2, map: ['...^^', 'SF7H|', '><+<^', 'HLH.|', '>H<H>'] },
+  /*  48 */ { start: 1, taps: 2, map: ['^H->7', 'H^vH|', 'v|^-v', '|H^.H', 'L<JSv'] },
+  /*  49 */ { start: 3, taps: 2, map: ['F-v->', '|F+SH', 'L>+H<', '.L^H<', '..LH<'] },
+  /*  50 */ { start: 1, taps: 2, map: ['>H7<^', 'HFvH|', '>+^vH', 'S^H|.', '.L>J.'] },
+  /*  51 */ { start: 2, taps: 2, map: ['S^7..', '^H>7.', '|vJ^H', '<+H^^', '.<HH<'] },
+  /*  52 */ { start: 0, taps: 2, map: ['>>7..', '|HS..', 'H+<>^', 'L>+JH', '.L<Hv'] },
+  /*  53 */ { start: 1, taps: 2, map: ['SH>7.', '.>>v7', '^J^+<', 'H.|v.', '<-JH.'] },
+  /*  54 */ { start: 2, taps: 2, map: ['.F<7.', 'H<<+7', 'S^J^|', 'HH-HH', 'Lv.^>'] },
+  /*  55 */ { start: 1, taps: 2, map: ['^--v.', '|S><7', 'H.|H|', '>H+v|', 'LH>vJ'] },
+  /*  56 */ { start: 0, taps: 2, map: ['^-7..', '>-+>H', '^>H<7', 'HS|.|', '<H^-v'] },
+  /*  57 */ { start: 3, taps: 2, map: ['>Hv7.', 'v.H|.', 'H-H^S', '<7<+>', 'H<->v'] },
+  /*  58 */ { start: 2, taps: 2, map: ['SvH<7', '^+vH^', '^<L<J', 'H|F<v', 'LH<.H'] },
+  /*  59 */ { start: 1, taps: 2, map: ['.<--7', '.H..|', 'S<>Hv', 'v-+Hv', 'LH<H<'] },
+  /*  60 */ { start: 2, taps: 2, map: ['.S^H>', 'F>H<v', '|HvH^', 'L<+^J', '..H..'] },
+  /*  61 */ { start: 1, taps: 2, map: ['F7.S7', '|>.F>', 'vHv+>', 'HH<>H', '<-vLv'] },
+  /*  62 */ { start: 2, taps: 2, map: ['>HS..', 'L>>-7', '>++->', '|HHvH', '^v<Hv'] },
+  /*  63 */ { start: 0, taps: 2, map: ['H-->7', '>Hv>v', 'H.v+<', 'HF-vS', '^H-<.'] },
+  /*  64 */ { start: 2, taps: 2, map: ['...H7', '>7<H<', 'Hv+>S', '<>vHv', '..LvJ'] },
+  /*  65 */ { start: 3, taps: 2, map: ['...>7', '<H^+<', '^H+v.', '<H<..', 'LHvS.'] },
+  /*  66 */ { start: 2, taps: 2, map: ['>7...', 'H|S..', 'v+>H7', '>+H<>', 'L>>-J'] },
+  /*  67 */ { start: 0, taps: 2, map: ['<HF<v', '^->H|', '<-+^v', 'S.|.H', '..^-<'] },
+  /*  68 */ { start: 2, taps: 2, map: ['FvS>>', 'v+>H^', '.LH+^', '.H>H<', '..Lv.'] },
+  /*  69 */ { start: 0, taps: 2, map: ['.....', '^--^7', 'L<^+v', 'HSHH|', '<H<>v'] },
+  /*  70 */ { start: 2, taps: 2, map: ['....S', 'Fvv-<', '^+>.|', 'HH>H^', '^<J.H'] },
+  /*  71 */ { start: 0, taps: 2, map: ['..F>H', '>-<<v', 'L>-HH', '<+H<v', 'SLvHJ'] },
+  /*  72 */ { start: 1, taps: 2, map: ['.S>7.', '.<+>H', 'Fv>H^', '^-HvH', '..Lv>'] },
+  /*  73 */ { start: 2, taps: 2, map: ['SHF>.', '>^+<.', 'H|||.', 'v>Hv.', '^H<J.'] },
+  /*  74 */ { start: 0, taps: 2, map: ['F>-v7', 'v>H+<', '<HH+v', 'H<-vS', '.....'] },
+  /*  75 */ { start: 2, taps: 2, map: ['.v-<7', '>HH^H', 'v<>+J', 'H.|HS', 'L-<vJ'] },
+  /*  76 */ { start: 0, taps: 2, map: ['F>.Hv', 'Hv.FJ', 'HHFv<', '|^v+v', 'L-<<S'] },
+  /*  77 */ { start: 1, taps: 2, map: ['>Hvv7', '^<+H<', '^Hv>|', '|H7S<', '^-<..'] },
+  /*  78 */ { start: 2, taps: 2, map: ['SFvF7', '^^+<H', 'Lv>H|', '.H^Hv', '.<J..'] },
+  /*  79 */ { start: 0, taps: 2, map: ['<-7H7', '|F<^>', '^>HvH', 'H^+-J', 'L<S..'] },
+  /*  80 */ { start: 1, taps: 2, map: ['F>7..', '>H<.H', '>H+-v', 'S^+^>', '.L<H<'] },
+  /*  81 */ { start: 0, taps: 2, map: ['<>F7.', 'v+H<.', '^+vHH', 'H^|S|', '<v<-^'] },
+  /*  82 */ { start: 1, taps: 2, map: ['S^.H.', '<+^^v', 'H>+vH', 'L<>+v', '.^Hv.'] },
+  /*  83 */ { start: 0, taps: 2, map: ['.FHv.', '.HF+^', 'F<v>H', '<<H.>', 'S<>-<'] },
+  /*  84 */ { start: 2, taps: 2, map: ['^<--7', 'H|S.v', '^++H|', '^<>H^', '^--Hv'] },
+  /*  85 */ { start: 0, taps: 2, map: ['HF>H>', '^>|^J', '>+<<.', 'H|Lv<', '>J..S'] },
+  /*  86 */ { start: 1, taps: 2, map: ['>-->7', '|.S^H', '<H>>>', '^H>+J', '...<H'] },
+  /*  87 */ { start: 3, taps: 2, map: ['.F-<7', '>>H+v', 'LHvHJ', '>-vv.', '>H^vS'] },
+  /*  88 */ { start: 2, taps: 2, map: ['.<HvH', '<^>+v', '|S|H|', 'v<HvJ', 'L-<<.'] },
+  /*  89 */ { start: 3, taps: 2, map: ['^H^-^', 'vSH-v', '^HvH|', '||^+v', '^HvLJ'] },
+  /*  90 */ { start: 2, taps: 2, map: ['HS^Hv', '^vHF<', '^++v.', '|H^|.', 'L<<J.'] },
+  /*  91 */ { start: 0, taps: 2, map: ['F>v<>', '|..H|', 'vH<<v', '|.|SH', '<H<<J'] },
+  /*  92 */ { start: 2, taps: 2, map: ['^H.S.', '|v-H.', '^Hvv.', '^>++7', '<H<<v'] },
+  /*  93 */ { start: 1, taps: 2, map: ['S^-^7', '^H-<|', '<+HF^', '^<-vH', '<--vJ'] },
+  /*  94 */ { start: 0, taps: 2, map: ['>v>HH', 'HH^>>', '^+^+v', 'F^J^H', 'S..L>'] },
+  /*  95 */ { start: 1, taps: 2, map: ['.^7..', '><Hvv', '|H^Hv', 'v++<v', 'L^HSJ'] },
+  /*  96 */ { start: 3, taps: 2, map: ['FH>>S', '<7>+v', '|L>HH', '^H<>.', '<H>J.'] },
+  /*  97 */ { start: 1, taps: 2, map: ['^>>Hv', 'HHH.|', '<+vFv', 'S^^v.', '..<-H'] },
+  /*  98 */ { start: 2, taps: 2, map: ['.<v->', '^HvS|', 'LvF<v', 'FHvHv', 'L<H>v'] },
+  /*  99 */ { start: 1, taps: 2, map: ['vvH>.', 'HH^<7', '<+<+v', 'F>S^|', '>-H>v'] },
+  /* 100 */ { start: 1, taps: 2, map: ['^H<<7', 'H^HHv', 'L><+v', 'H>S+^', '...LJ'] }
+];
+
+/* ===== 2) OYUN MANTIĞI (ekranla ilgisi yok) ===== */
+const STEP = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+const ARROWS = '^>v<';
+// Her karenin açık kenarları: yukarı 1, sağ 2, aşağı 4, sol 8
+const OPEN = { '.': 0, '-': 10, '|': 5, '+': 15, L: 3, J: 9, F: 6, 7: 12, H: 15, '^': 15, '>': 15, v: 15, '<': 15 };
+
+function createBoard(level) {
+  return level.map.map(row => [...row].map(ch => ({
+    ch, open: ch === 'S' ? 1 << level.start : OPEN[ch],
+    dir: ch === 'S' ? level.start : Math.max(0, ARROWS.indexOf(ch)),
+    isArrow: ARROWS.includes(ch), left: level.taps
+  })));
+}
+
+// Bütün yolu animasyondan ÖNCE hesaplar.
+function simulate(board) {
+  const targets = board.flat().filter(c => c.ch === 'H').length;
+  const seen = new Set(), hit = new Set();
+  let y = board.findIndex(r => r.some(c => c.ch === 'S'));
+  let x = board[y].findIndex(c => c.ch === 'S');
+  let dir = board[y][x].dir;
+  const path = [[x, y]];
+  const end = result => ({ result, path, dir });
+  for (;;) {
+    const nx = x + STEP[dir][0], ny = y + STEP[dir][1], cell = board[ny]?.[nx], from = (dir + 2) % 4;
+    if (!cell) return end('out');
+    if (!(cell.open >> from & 1)) return end('dead');
+    const key = nx + ',' + ny + ',' + dir;
+    if (seen.has(key)) return end('loop');           // sonsuz döngü kontrolü
+    seen.add(key); x = nx; y = ny; path.push([x, y]);
+    if (cell.ch === 'H' && hit.add(x + ',' + y).size === targets) return end('win');
+    if (cell.isArrow) {
+      dir = cell.dir;
+      if (dir === from) return end('back');
+    } else {
+      const exit = [dir, (dir + 1) % 4, (dir + 3) % 4].find(d => cell.open >> d & 1);
+      if (exit === undefined) return end('dead');
+      dir = exit;
+    }
+  }
+}
+
+/* ===== 3) GÖRÜNTÜ VE AKIŞ ===== */
+const WHY = {
+  out: 'Enerji oyun alanının dışına çıktı.', dead: 'Enerji çıkmaz sokağa girdi.',
+  back: 'Bir ok enerjiyi geri gönderdi.', loop: 'Enerji aynı yolda dönüp duruyor.'
+};
+const NAMES = ['yukarı', 'sağ', 'aşağı', 'sol'];
+const EDGE = ['M50 50V0', 'M50 50H100', 'M50 50V100', 'M50 50H0'];
+const $ = id => document.getElementById(id);
+const wait = ms => new Promise(r => setTimeout(r, ms));
+// Açılan bölümler ve son bölüm bu tarayıcıda hatırlanır; kayıt yoksa 1. bölümden başlar.
+const KEY = 'zincir-ilerleme-2';
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
+const clamp = n => Math.min(LEVELS.length - 1, Math.max(0, n | 0));
+let opened = clamp(saved.opened), index = Math.min(opened, clamp(saved.index));
+let board, views, turns, state = 'edit', run = 0, history = [];
+function save() { try { localStorage.setItem(KEY, JSON.stringify({ opened, index })); } catch {} }
+
+function build() {
+  board = createBoard(LEVELS[index]);
+  turns = board.map(r => r.map(c => c.dir));         // görsel açı hep ileri döner
+  $('cells').replaceChildren();
+  views = board.map((row, y) => row.map((c, x) => {
+    const kind = c.isArrow ? 'arrow' : c.ch === 'S' ? 'start' : c.ch === 'H' ? 'target' : c.ch === '.' ? '' : 'pipe';
+    const el = document.createElement(c.isArrow || c.ch === 'S' ? 'button' : 'div');
+    const art = {
+      pipe: () => `<path d="${EDGE.filter((_, d) => c.open >> d & 1).join('')}"/>`,
+      arrow: () => `<g><path d="M50 14 74 41H59V69H41V41H26Z"/></g>` + Array.from({ length: c.left }, (_, i) =>
+        `<circle cx="${50 + (i - (c.left - 1) / 2) * 19}" cy="81" r="6.5"/>`).join(''),
+      start: () => `<path fill="#fff" transform="rotate(${c.dir * 90} 50 50)" d="M50 27 73 67H27Z"/>`,
+      target: () => '<circle cx="50" cy="50" r="23" fill="none" stroke="#fff" stroke-width="9"/><circle cx="50" cy="50" r="9" fill="#fff"/>'
+    }[kind];
+    el.className = 'c ' + kind;
+    el.innerHTML = '<i></i>' + (art ? `<svg viewBox="0 0 100 100" aria-hidden="true">${art()}</svg>` : '');
+    if (c.isArrow) el.onclick = () => tap(x, y);
+    if (c.ch === 'S') { el.onclick = start; el.setAttribute('aria-label', 'Başlangıç: enerjiyi başlat'); }
+    $('cells').append(el);
+    return el;
+  }));
+  board.forEach((r, y) => r.forEach((c, x) => c.isArrow && paint(x, y)));
+}
+
+function paint(x, y) {
+  const c = board[y][x], el = views[y][x];
+  el.querySelector('g').style.transform = `rotate(${turns[y][x] * 90}deg)`;
+  el.querySelectorAll('circle').forEach((d, i) => d.classList.toggle('used', i >= c.left));
+  el.classList.toggle('lock', c.left === 0);
+  el.setAttribute('aria-label', `Ok, yön ${NAMES[c.dir]}, kalan hak ${c.left}`);
+}
+
+function effect(el, name) { el.classList.remove('pop', 'no'); void el.offsetWidth; el.classList.add(name); }
+
+function tap(x, y) {
+  if (state !== 'edit') return;
+  const c = board[y][x];
+  if (!c.left) return effect(views[y][x], 'no');
+  c.dir = (c.dir + 1) % 4; c.left--; turns[y][x]++;
+  history.push([x, y]);
+  paint(x, y); showUndo();
+}
+
+function undo() {                                    // son dokunuşu ve hakkını geri verir
+  if (state !== 'edit' || !history.length) return;
+  const [x, y] = history.pop(), c = board[y][x];
+  c.dir = (c.dir + 3) % 4; c.left++; turns[y][x]--;
+  paint(x, y); showUndo();
+}
+function showUndo() { $('undo').disabled = state !== 'edit' || !history.length; }
+
+function reset() {
+  run++; state = 'edit';                             // süren animasyonu iptal eder
+  history = [];
+  build(); showUndo();
+  $('level').textContent = 'BÖLÜM ' + (index + 1);
+  $('orb').hidden = $('win').hidden = $('fail').hidden = true;
+  $('go').disabled = false;
+  $('prev').disabled = index === 0;
+  $('fwd').disabled = index >= opened;
+}
+
+function moveOrb(x, y) {                             // tahtanın 2.5% kenar boşluğu hesaba katılır
+  $('orb').style.left = 2.5 + (x + .5) * 19 + '%';
+  $('orb').style.top = 2.5 + (y + .5) * 19 + '%';
+}
+
+async function start() {
+  if (state !== 'edit') return;
+  state = 'run'; $('go').disabled = true; showUndo();
+  const id = ++run, { result, path, dir } = simulate(board), orb = $('orb');
+  orb.className = ''; orb.style.transition = 'none'; moveOrb(...path[0]); orb.hidden = false;
+  void orb.offsetWidth; orb.style.transition = '';
+  for (const [x, y] of path.slice(1)) {
+    moveOrb(x, y);
+    await wait(220); if (id !== run) return;
+    views[y][x].classList.add('on');
+    if (!views[y][x].matches('.pipe')) effect(views[y][x], 'pop');
+  }
+  if (result !== 'win') {
+    const [x, y] = path.at(-1);
+    moveOrb(x + STEP[dir][0] / 2, y + STEP[dir][1] / 2);
+    await wait(220); if (id !== run) return;
+    orb.className = 'bad';
+  }
+  await wait(500); if (id !== run) return;
+  state = 'done';
+  if (result === 'win') {
+    const more = index + 1 < LEVELS.length;
+    if (more) opened = Math.max(opened, index + 1);
+    save();
+    $('next').disabled = !more; $('next').textContent = more ? 'SONRAKİ BÖLÜM' : 'YENİ BÖLÜM YAKINDA';
+    $('win').hidden = false; $(more ? 'next' : 'again').focus({ focusVisible: false });
+  } else {
+    $('why').textContent = WHY[result];
+    $('skip').hidden = index + 1 >= LEVELS.length;
+    $('fail').hidden = false; $('retry').focus({ focusVisible: false });
+  }
+}
+
+$('go').onclick = start;
+$('undo').onclick = undo;
+for (const id of ['reset', 'again', 'retry']) $(id).onclick = reset;
+// REKLAM: şimdilik 5 saniyelik deneme ekranı. Uygulamaya geçince yalnızca bu fonksiyonun içi
+// gerçek ödüllü reklamla değişecek. Reklam sonuna kadar izlenirse true döner.
+async function showRewardedAd() {
+  let cancelled = false;
+  $('adclose').onclick = () => { cancelled = true; $('ad').hidden = true; };
+  $('ad').hidden = false; $('adclose').focus({ focusVisible: false });
+  for (let left = 5; left > 0 && !cancelled; left--) {
+    $('count').textContent = left + ' saniye kaldı';
+    for (let i = 0; i < 10 && !cancelled; i++) await wait(100);
+  }
+  $('ad').hidden = true;
+  return !cancelled;
+}
+$('skip').onclick = async () => {
+  if (!$('ad').hidden || !await showRewardedAd()) return;
+  opened = Math.max(opened, index + 1);
+  goTo(index + 1);
+};
+const goTo = n => { index = n; save(); reset(); };
+$('next').onclick = $('fwd').onclick = () => goTo(index + 1);
+$('prev').onclick = () => goTo(index - 1);
+reset();
+}
+</script>
+</body>
+</html>
