@@ -181,7 +181,7 @@ input::placeholder{color:#5a6d9c}
 #daily{overflow-y:auto}
 #daily .in{display:grid;gap:16px;max-width:480px;margin:auto}
 #daily header{justify-content:flex-start}#daily header h2{padding-right:52px}
-#joinForm{display:grid;gap:12px}
+#joinForm,#countryBox{display:grid;gap:12px}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:18px;background:#dcebf2}
 .tabs button{min-height:46px;border-radius:14px;background:none;font-size:clamp(13px,4vw,16px);line-height:1.2;padding:6px;overflow-wrap:anywhere}
 .tabs button[aria-selected=true]{background:var(--turq);background:#0b8f88;color:#fff}
@@ -209,9 +209,8 @@ ol li.me{background:var(--sun)}ol bdi{overflow:hidden;text-overflow:ellipsis;whi
       <button role="tab" id="tabCountry"></button>
       <button role="tab" id="tabWorld" data-t="world"></button>
     </div>
+    <div id="countryBox"><label for="country" id="countryLabel" data-t="country"></label><select id="country" data-a="country"></select></div>
     <div id="joinForm">
-      <label for="country" data-t="country"></label>
-      <select id="country"></select>
       <p data-t="worldText"></p>
       <button class="b sun" id="joinWorld" data-t="joinWorld"></button>
     </div>
@@ -1352,14 +1351,17 @@ function countryName(code) {
 function renderCountries() {
   const names = COUNTRIES.map(code => [code, countryName(code)]).sort((a, b) => a[1].localeCompare(b[1], lang));
   $('country').replaceChildren(...names.map(([code, name]) => new Option(flag(code) + ' ' + name, code)));
-  $('country').value = myCountry();
+  viewed = null;
+  $('country').value = dailyState().sentCountry || myCountry();
 }
-let worldTab = 'country', worldAsk = 0;
+let worldTab = 'country', worldAsk = 0, viewed = null;   // viewed: listesine bakılan ülke
 async function renderWorld() {
   $('worldBox').hidden = !DB_URL;
   if (!DB_URL) return;
-  const d = dailyState(), mine = d.sentCountry || myCountry(), local = worldTab === 'country', ask = ++worldAsk;
+  const d = dailyState(), mine = viewed || d.sentCountry || myCountry(), local = worldTab === 'country', ask = ++worldAsk;
   $('joinForm').hidden = d.mine === undefined || !!d.sent;
+  $('countryBox').hidden = !local && $('joinForm').hidden;
+  $('countryLabel').hidden = !!d.sent;             // katıldıktan sonra kutu yalnızca başka ülkelere bakmak içindir
   $('joinWorld').disabled = false;
   $('worldMsg').textContent = '';
   $('tabCountry').textContent = flag(mine) + ' ' + countryName(mine);
@@ -1427,7 +1429,7 @@ click('dailyGo', startDaily);
 click('joinWorld', joinWorld);
 click('tabCountry', () => { worldTab = 'country'; renderWorld(); });
 click('tabWorld', () => { worldTab = 'world'; renderWorld(); });
-$('country').onchange = () => { settings.country = $('country').value; saveSettings(); renderWorld(); };
+$('country').onchange = () => { viewed = $('country').value; if (!dailyState().sent) { settings.country = viewed; saveSettings(); } renderWorld(); };
 click('dailyShare', () => copy(T('dailyShare', { t: exactTime(dailyState().mine), l: link(makeCode('ZNG', settings.id, dailyState().day, Math.max(1, dailyState().mine), settings.name)) }), $('dailyShare')));
 click('hint', () => {
   if (state !== 'edit' || race) return;
