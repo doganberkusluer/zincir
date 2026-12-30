@@ -4,47 +4,89 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ZİNCİR</title>
-<meta name="claude:search" content="ZİNCİR, dokunmatik bir mobil puzzle oyunu prototipi; 100 bölümü var, 20. bölümden sonra yavaş yavaş zorlaşır. Oyuncu 5×5 alandaki okları döndürür, BAŞLAT'a basar ve enerjiyi bütün hedeflere ulaştırmaya çalışır. Son dokunuş geri alınabilir. Turkuaz, sarı, mercan ve pastel mavi renkli, dikey ekran. Arrow routing puzzle game, pipe puzzle.">
+<meta name="claude:search" content="ZİNCİR, ok döndürmeli mobil puzzle oyunu. 300 bölümü, ana menüsü, sesleri ve giriş gerektirmeyen süreli arkadaş yarışı var. Oyuncu 5×5 alandaki okları döndürür, BAŞLAT'a basar ve enerjiyi bütün hedeflere ulaştırır. Turkuaz, sarı, mercan ve pastel mavi renkli. Arrow routing puzzle, pipe puzzle.">
 <meta name="theme-color" content="#8fdcec">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ZİNCİR">
 <link rel="apple-touch-icon" href="icon-only.png">
 <script>
-// Yazı tipi: uygulamada paketin içinden, internet sayfasında Google Fonts'tan gelir.
-if (location.hostname.endsWith('github.io')) {
-  const l = document.createElement('link');
-  l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&display=swap';
-  document.head.append(l);
+// Yazı tipi: uygulamada paketin içinden (internetsiz), internet sayfasında Google Fonts'tan gelir.
+for (const href of location.hostname === 'localhost' ? ['fonts/700.css', 'fonts/800.css']
+  : ['https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&display=swap']) {
+  const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; document.head.append(l);
 }
 </script>
-<link rel="stylesheet" href="fonts/700.css">
-<link rel="stylesheet" href="fonts/800.css">
 <style>
-:root{--ink:#274690;--turq:#14bdb4;--sun:#ffd25a;--coral:#ff7f6b}
+:root{--ink:#274690;--turq:#14bdb4;--sun:#ffd25a;--coral:#ff7f6b;--top:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px));--bot:max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px))}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;color-scheme:light;background:linear-gradient(#8fdcec,#dff4f7 70%,#ffe9c9);color:var(--ink);font:700 17px/1.35 'Baloo 2',ui-rounded,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}
-button:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
+.screen{height:100%;max-width:640px;margin:auto;padding:calc(12px + var(--top)) 16px calc(18px + var(--bot))}
+.b{min-height:56px;border-radius:20px;color:#fff;font-size:22px;line-height:1.15;padding:8px 16px;background:#0b8f88;box-shadow:0 5px 0 #076661}
+.b:active,.nav:active{transform:translateY(4px);box-shadow:none}
+.b.blue{background:#3d6fd1;box-shadow:0 5px 0 #28509f}
+.b.red{background:#c9432f;box-shadow:0 5px 0 #942c1c}
+.b.sun{background:var(--sun);color:var(--ink);box-shadow:0 5px 0 #dca122}
+.b:disabled{background:#64748f;color:#fff;box-shadow:none;cursor:default;transform:none}
+.nav{flex:none;width:46px;height:46px;border-radius:15px;background:#fff;box-shadow:0 4px 0 #57a9bf;padding:10px}
+.nav svg{display:block;width:100%;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.nav:disabled{opacity:.35;box-shadow:none;cursor:default;transform:none}
+.sound .off,.muted .sound .on{display:none}.muted .sound .off{display:inline}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+
+<!-- ===== ANA MENÜ ===== -->
 <style>
-#app{height:100%;max-width:640px;margin:auto;padding:calc(12px + max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px))) 16px calc(18px + max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px)));display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px}
-h1{margin:0;text-align:center;font-size:min(46px,6vh,10vw);white-space:nowrap;line-height:1.1;font-weight:800}
-header{display:flex;justify-content:space-between;align-items:center}
-.nav{width:48px;height:48px;border-radius:16px;background:#fff;box-shadow:0 4px 0 #57a9bf;padding:10px}
-.nav svg{display:block;width:100%;fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
-.nav:disabled{opacity:.35;box-shadow:none;cursor:default}
+#menu{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:14px}
+#menu .top{display:flex;justify-content:flex-end}
+.hero{display:grid;align-content:center;justify-items:center;gap:10px}
+.hero h1{margin:0;font-size:min(84px,20vw,14vh);line-height:.95;font-weight:800;color:#fff;-webkit-text-stroke:10px var(--ink);paint-order:stroke fill;letter-spacing:.02em}
+.hero svg{width:min(100%,430px);max-height:36vh}
+.list{display:grid;gap:14px}
+.list .b{min-height:62px}.list .play{min-height:78px;font-size:30px}.list small{display:block;font-size:16px}
+.ad{height:56px;border-radius:12px;display:grid;place-items:center;background:#ffffffb0;border:2px dashed #5b86a8;color:#33507c;font-size:15px}
+.pulse{animation:go 4s linear infinite}
+@keyframes go{0%{transform:translate(50px,150px)}25%{transform:translate(50px,50px)}62%{transform:translate(250px,50px)}85%,100%{transform:translate(250px,150px)}}
+</style>
+<main class="screen" id="menu">
+  <div class="top"><button class="nav sound" data-sound aria-label="Sesi aç veya kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500Z"/><path class="on" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg></button></div>
+  <div class="hero">
+    <h1>ZİNCİR</h1>
+    <svg viewBox="0 0 300 200" aria-hidden="true">
+      <rect y="6" width="300" height="194" rx="26" fill="#57a9bf"/><rect width="300" height="194" rx="26" fill="#7cc8da"/>
+      <path d="M50 150V50H250V150" fill="none" stroke="#fff" stroke-width="34" stroke-linejoin="round"/>
+      <path d="M50 150V50H250V150" fill="none" stroke="#14bdb4" stroke-width="13"/>
+      <g id="tiles"></g>
+      <g class="pulse"><circle r="13" fill="#fff"/><circle r="10" fill="#ffb800"/></g>
+    </svg>
+  </div>
+  <div class="list">
+    <button class="b play" id="play">OYNA<small id="playInfo">Bölüm 1</small></button>
+    <button class="b sun" id="toRace">ARKADAŞINLA YARIŞ</button>
+    <button class="b blue" id="toShop">REKLAMSIZ OYNA</button>
+  </div>
+  <div class="ad" id="banner">Reklam yeri (banner)</div>
+</main>
+
+<!-- ===== OYUN ===== -->
+<style>
+#game{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px}
+header{display:flex;justify-content:space-between;align-items:center;gap:6px}
+header h2{margin:0;flex:1;text-align:center;font-size:min(36px,6vw);line-height:1.1;font-weight:800;white-space:nowrap}
+header h2 small{display:block;font-size:20px;font-variant-numeric:tabular-nums}
 #area{container-type:size;display:grid;place-items:center}
 #board{position:relative;width:min(100cqw,100cqh);aspect-ratio:1;padding:2.5%;background:#7cc8da;border-radius:7%;box-shadow:0 8px 0 #57a9bf}
 #cells{position:relative;width:100%;height:100%;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr)}
 .c{position:relative;padding:0;background:none}
 .c i{position:absolute;inset:3.5%;border-radius:22%;background:#a5dbe7}
 .c svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.pipe i{background:#fff}.pipe path{stroke:#9db8e8;stroke-width:18;fill:none;transition:stroke .15s}
+.pipe i{background:#fff}.pipe path{stroke:#9db8e8;stroke-width:18;fill:none;stroke-linejoin:round;transition:stroke .15s}
 .pipe.on path{stroke:var(--turq)}
 .arrow i{background:var(--sun);box-shadow:inset 0 -5px 0 #e9b02e}
 .arrow g{fill:var(--ink);transform-origin:50px 43px;transition:transform .16s}
@@ -59,25 +101,19 @@ header{display:flex;justify-content:space-between;align-items:center}
 @keyframes no{25%{transform:translateX(-5%)}75%{transform:translateX(5%)}}
 #orb{position:absolute;z-index:3;width:7.4%;height:7.4%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7cf,#ffb800 65%);box-shadow:0 0 0 3px #fff,0 0 18px 6px #ffcf4d;transform:translate(-50%,-50%);transition:left .22s linear,top .22s linear}
 #orb.bad{background:#e5484d;transform:translate(-50%,-50%) scale(0);transition:transform .4s .05s}
+.btns{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:2fr 3fr;gap:12px}
+.row .b{font-size:clamp(15px,4.4vw,20px);padding:8px 6px}
 </style>
-<main id="app">
+<main class="screen" id="game" hidden>
   <header>
+    <button class="nav" id="home" aria-label="Ana menü"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.500 11.500 8.500-7.500 8.500 7.500M6 10v9.500h12V10"/></svg></button>
     <button class="nav" id="prev" aria-label="Önceki bölüm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
-    <h1 id="level">BÖLÜM 1</h1>
+    <h2><span id="level">BÖLÜM 1</span><small id="clock" hidden>0:00</small></h2>
     <button class="nav" id="fwd" aria-label="Sonraki bölüm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    <button class="nav sound" data-sound aria-label="Sesi aç veya kapat"></button>
   </header>
   <div id="area"><div id="board"><div id="cells"></div><div id="orb" hidden></div></div></div>
-  <style>
-  .btns{display:grid;gap:12px}
-  .b{min-height:56px;border-radius:20px;color:#fff;font-size:22px;padding:8px 16px;background:#0b8f88;box-shadow:0 5px 0 #076661}
-  .row{display:grid;grid-template-columns:2fr 3fr;gap:12px}
-  .row .b{font-size:clamp(15px,4.4vw,20px);padding:8px 6px}
-  .b.sun{background:var(--sun);color:var(--ink);box-shadow:0 5px 0 #dca122}
-  .b:active{transform:translateY(4px);box-shadow:none}
-  .b.blue{background:#3d6fd1;box-shadow:0 5px 0 #28509f}
-  .b.red{background:#c9432f;box-shadow:0 5px 0 #942c1c}
-  .b:disabled{background:#64748f;color:#fff;box-shadow:none;cursor:default;transform:none}
-  </style>
   <div class="btns">
     <button class="b" id="go">BAŞLAT</button>
     <div class="row">
@@ -86,11 +122,50 @@ header{display:flex;justify-content:space-between;align-items:center}
     </div>
   </div>
 </main>
+
+<!-- ===== YARIŞ EKRANI ===== -->
+<style>
+#race{overflow-y:auto}
+#race .in{display:grid;gap:16px;max-width:480px;margin:auto}
+#race header{justify-content:flex-start}#race header h2{padding-right:52px}
+.box{background:#fff;border-radius:24px;padding:18px;display:grid;gap:12px;box-shadow:0 6px 0 #9fcfdc}
+.box h3,.box p{margin:0}.box h3{font-size:22px;line-height:1.2}.box p{font-size:16px;color:#3d5283}
+.id{font-size:34px;line-height:1.1;font-weight:800;letter-spacing:.04em;user-select:all;-webkit-user-select:all}
+input{font:inherit;width:100%;min-height:52px;border:3px solid #9db8e8;border-radius:16px;padding:8px 14px;color:var(--ink);background:#f5f9ff;user-select:text;-webkit-user-select:text}
+input::placeholder{color:#5a6d9c}
+.box .b{font-size:19px}
+.msg{color:#b03622!important}.msg:empty{display:none}
+</style>
+<main class="screen" id="race" hidden><div class="in">
+  <header>
+    <button class="nav" id="raceBack" aria-label="Ana menü"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
+    <h2>YARIŞ</h2>
+  </header>
+  <div class="box">
+    <h3>Arkadaşınla yarış</h3>
+    <p>Senin kimliğin:</p>
+    <div class="id" id="myId"></div>
+    <button class="b sun" id="copyId">KİMLİĞİMİ KOPYALA</button>
+    <label for="code">Arkadaşının kimliğini veya yarış kodunu yapıştır:</label>
+    <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ZN-ABC234">
+    <p class="msg" id="codeMsg" role="alert"></p>
+    <button class="b" id="join">YARIŞA BAŞLA</button>
+    <p>İkiniz de birbirinizin kimliğini yapıştırınca aynı 5 bölüm gelir. En kısa sürede bitiren kazanır.</p>
+  </div>
+  <div class="box">
+    <h3>Kendinle yarış</h3>
+    <p>Rastgele 5 zor bölüm, süreye karşı. <b id="best"></b></p>
+    <button class="b blue" id="solo">TEK BAŞINA YARIŞ</button>
+  </div>
+</div></main>
+
+<!-- ===== PENCERELER ===== -->
 <style>
 .pop-up{position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:20px;background:#14295ab0}
-.pop-up[hidden]{display:none}
-.card{width:min(100%,400px);display:grid;gap:14px;padding:26px 22px;text-align:center;background:#fff;border-radius:30px;animation:pop .28s}
+.card{width:min(100%,400px);max-height:100%;overflow:auto;display:grid;gap:14px;padding:26px 22px;text-align:center;background:#fff;border-radius:30px;animation:pop .28s}
 .card .b{font-size:19px}.card h2{margin:0;font-size:30px;line-height:1.1}.card p{margin:0;font-size:18px}
+.big{font-size:54px!important;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+.card ul{margin:0;padding-left:22px;text-align:left}
 </style>
 <div class="pop-up" id="win" role="dialog" aria-labelledby="wt" hidden><div class="card">
   <h2 id="wt">BÖLÜM TAMAMLANDI!</h2>
@@ -101,7 +176,7 @@ header{display:flex;justify-content:space-between;align-items:center}
   <h2 id="ft" style="color:#c9432f">BÖLÜM BAŞARISIZ</h2>
   <p id="why"></p>
   <button class="b red" id="retry">TEKRAR DENE</button>
-  <button class="b sun" id="skip">REKLAM İZLE, BÖLÜMÜ GEÇ</button>
+  <button class="b sun" id="skip"></button>
 </div></div>
 <div class="pop-up" id="ad" role="dialog" aria-labelledby="at" hidden><div class="card">
   <h2 id="at">REKLAM ALANI</h2>
@@ -109,116 +184,446 @@ header{display:flex;justify-content:space-between;align-items:center}
   <p id="count" role="status"></p>
   <button class="b blue" id="adclose">VAZGEÇ</button>
 </div></div>
+<div class="pop-up" id="leave" role="dialog" aria-labelledby="lt" hidden><div class="card">
+  <h2 id="lt">Yarıştan çıkılsın mı?</h2>
+  <p>Çıkarsan bu yarıştaki süren silinir.</p>
+  <button class="b" id="stay">YARIŞA DEVAM</button>
+  <button class="b red" id="quit">ÇIK</button>
+</div></div>
+<div class="pop-up" id="result" role="dialog" aria-labelledby="rt" hidden><div class="card">
+  <h2 id="rt">YARIŞ BİTTİ!</h2>
+  <p class="big" id="time"></p>
+  <p id="versus"></p>
+  <input id="myCode" readonly aria-label="Yarış kodun">
+  <button class="b sun" id="copyCode">SONUCU KOPYALA</button>
+  <p style="font-size:16px">Arkadaşına gönder. Kodu yapıştırınca aynı bölümleri oynar ve sizi karşılaştırır.</p>
+  <button class="b blue" id="closeResult">TAMAM</button>
+</div></div>
+<div class="pop-up" id="shop" role="dialog" aria-labelledby="st" hidden><div class="card">
+  <h2 id="st">REKLAMSIZ OYNA</h2>
+  <ul><li>Ana menüdeki reklam kalkar</li><li>Geçemediğin bölümü reklam izlemeden geçersin</li><li>Tek seferlik ödeme</li></ul>
+  <p id="shopMsg"></p>
+  <button class="b" id="buy"></button>
+  <button class="b blue" id="closeShop">KAPAT</button>
+</div></div>
 
 <script>
 {
 /* ===== 1) BÖLÜMLER =====
+   Her satır bir bölüm: başlangıç yönü (0 yukarı, 1 sağ, 2 aşağı, 3 sol) ve 5 satırlık harita.
    .  boş     - |  yol     +  kavşak     L J F 7  köşeler
    ^ > v <  döndürülebilir ok     S  başlangıç     H  hedef
-   1-20 kolay, 21'den sonra yavaş yavaş zorlaşır. Yeni bölüm için listeye ekle.
-   Yönler: 0 yukarı, 1 sağ, 2 aşağı, 3 sol */
-const LEVELS = [
-  /*   1 */ { start: 1, taps: 2, map: ['.....', '.....', 'S-^-H', '.....', '.....'] },
-  /*   2 */ { start: 3, taps: 2, map: ['FH>..', 'LJ|..', '..|..', '..|..', '..<-S'] },
-  /*   3 */ { start: 2, taps: 2, map: ['.S...', '.|...', 'F^--^', 'LJ..|', '....H'] },
-  /*   4 */ { start: 1, taps: 2, map: ['...FH', '...>J', '...|.', '...|.', 'S--<.'] },
-  /*   5 */ { start: 3, taps: 2, map: ['..>-S', '..|..', '.Fv..', '.HJ..', 'Hv...'] },
-  /*   6 */ { start: 1, taps: 2, map: ['..S>.', '...H.', '...|.', 'v--<7', 'H..LJ'] },
-  /*   7 */ { start: 2, taps: 2, map: ['S....', '|....', '<7...', '.|..H', '.<-H<'] },
-  /*   8 */ { start: 0, taps: 2, map: ['....H', '.<H-<', '<J...', '|....', 'S....'] },
-  /*   9 */ { start: 1, taps: 2, map: ['F-7..', 'L<H-<', '..|.|', '.>H-<', 'SJ...'] },
-  /*  10 */ { start: 2, taps: 2, map: ['....S', '....|', 'vHv-v', 'L^...', '.H...'] },
-  /*  11 */ { start: 0, taps: 2, map: ['F<...', '|S...', '^H->.', '...|.', '...>H'] },
-  /*  12 */ { start: 3, taps: 2, map: ['.<H..', '.H...', '.|...', 'F^...', '<--vS'] },
-  /*  13 */ { start: 0, taps: 2, map: ['...F<', '..F<|', 'F-HJ|', '|..F<', '^H-vS'] },
-  /*  14 */ { start: 3, taps: 2, map: ['>Hv-S', '|>...', '>J...', 'Lv...', '.H...'] },
-  /*  15 */ { start: 0, taps: 2, map: ['>H<->', '|<7.H', 'HJL7.', '^-vJ.', '..S..'] },
-  /*  16 */ { start: 1, taps: 2, map: ['F>-v.', '<H>H.', '.H.L<', '....|', '..S-v'] },
-  /*  17 */ { start: 2, taps: 2, map: ['>-v..', 'H7|.S', 'FJ|.v', '|.H.|', '^-<H>'] },
-  /*  18 */ { start: 2, taps: 2, map: ['HS...', '<+>-^', '.>H.|', '.|H>J', '.^J..'] },
-  /*  19 */ { start: 3, taps: 2, map: ['.<-<^', '.|.HH', '.^-+v', '.|.<S', 'HJ...'] },
-  /*  20 */ { start: 2, taps: 2, map: ['S.Fv7', '^->-<', '..|..', '^->-H', 'LHH-<'] },
-  /*  21 */ { start: 0, taps: 2, map: ['..>H>', '..|.|', 'F<+-v', '>H|.H', '.S>-J'] },
-  /*  22 */ { start: 2, taps: 2, map: ['.FH<.', '.|.H.', '>+^|.', 'LvHvS', '...L>'] },
-  /*  23 */ { start: 3, taps: 2, map: ['FS.Fv', 'L>-v|', 'v+--<', '|<HHJ', 'H....'] },
-  /*  24 */ { start: 0, taps: 2, map: ['F<FHv', '<+v.|', '.S>-v', '..H..', '.H<..'] },
-  /*  25 */ { start: 3, taps: 2, map: ['<H7..', '|.L7.', '^.FvS', '|.|L>', 'vH>H>'] },
-  /*  26 */ { start: 2, taps: 2, map: ['^-->.', 'HS.|.', '||.|.', 'v>-^7', '.>HH>'] },
-  /*  27 */ { start: 0, taps: 2, map: ['H....', '|^Hv7', 'v+->S', '|v.|.', 'L^Hv.'] },
-  /*  28 */ { start: 1, taps: 2, map: ['v7^7.', 'H<JH.', '||S<7', '<v.H^', '.L<vJ'] },
-  /*  29 */ { start: 0, taps: 2, map: ['.H...', '>v->7', 'H<v.|', '|L+-<', 'vH<.S'] },
-  /*  30 */ { start: 0, taps: 2, map: ['...v<', '..FHH', 'v->+^', 'L>+>J', 'HvS..'] },
-  /*  31 */ { start: 2, taps: 2, map: ['>H->.', '|F7|S', '^H>||', 'H<+<H', '.LvH<'] },
-  /*  32 */ { start: 1, taps: 2, map: ['.<>-7', '.H.S^', 'FvH<H', '^Hv+v', 'L^-<.'] },
-  /*  33 */ { start: 2, taps: 2, map: ['FH->.', '^H<+>', 'HS.>H', '||.Lv', 'v>--J'] },
-  /*  34 */ { start: 1, taps: 2, map: ['F^7F^', 'v+>+v', '|HSJ|', '>>7.|', 'LH^H<'] },
-  /*  35 */ { start: 0, taps: 2, map: ['>-7^7', 'S.vH<', '.F+<H', 'Fv<H^', 'L-H-v'] },
-  /*  36 */ { start: 3, taps: 2, map: ['^7>H^', 'H>+vH', 'HF^+>', '|vS<J', 'Lv...'] },
-  /*  37 */ { start: 2, taps: 2, map: ['F<HvS', '^+v+<', 'HH|>H', 'L<J||', '...v<'] },
-  /*  38 */ { start: 0, taps: 2, map: ['.^Hv7', 'FJ.HS', '<Hv|.', 'F<+>.', '^H<J.'] },
-  /*  39 */ { start: 2, taps: 2, map: ['F->H<', 'vHvS|', 'HF<+<', 'vJH>7', '..^HJ'] },
-  /*  40 */ { start: 3, taps: 2, map: ['F>^H>', '|L+S|', '>7<F<', 'F>HHJ', '>HvJ.'] },
-  /*  41 */ { start: 1, taps: 2, map: ['.F>Fv', 'F<+JH', 'vJHSv', 'L<v.|', '..vHJ'] },
-  /*  42 */ { start: 0, taps: 2, map: ['.F^H7', '.^+H^', 'F++H>', 'vS>7|', 'H--<<'] },
-  /*  43 */ { start: 1, taps: 2, map: ['>7^->', 'HL+-J', '^H>7.', 'HS<^.', 'v--J.'] },
-  /*  44 */ { start: 2, taps: 2, map: ['S><->', 'L+v.H', '><H.|', '||H-^', 'vH<-J'] },
-  /*  45 */ { start: 0, taps: 2, map: ['^H<^.', '<7H^7', '|>++v', '<HSHH', '^J.L^'] },
-  /*  46 */ { start: 3, taps: 2, map: ['H>-->', '^H>S|', '|.>Hv', '>-+>J', '..Lv.'] },
-  /*  47 */ { start: 2, taps: 2, map: ['...^^', 'SF7H|', '><+<^', 'HLH.|', '>H<H>'] },
-  /*  48 */ { start: 1, taps: 2, map: ['^H->7', 'H^vH|', 'v|^-v', '|H^.H', 'L<JSv'] },
-  /*  49 */ { start: 3, taps: 2, map: ['F-v->', '|F+SH', 'L>+H<', '.L^H<', '..LH<'] },
-  /*  50 */ { start: 1, taps: 2, map: ['>H7<^', 'HFvH|', '>+^vH', 'S^H|.', '.L>J.'] },
-  /*  51 */ { start: 2, taps: 2, map: ['S^7..', '^H>7.', '|vJ^H', '<+H^^', '.<HH<'] },
-  /*  52 */ { start: 0, taps: 2, map: ['>>7..', '|HS..', 'H+<>^', 'L>+JH', '.L<Hv'] },
-  /*  53 */ { start: 1, taps: 2, map: ['SH>7.', '.>>v7', '^J^+<', 'H.|v.', '<-JH.'] },
-  /*  54 */ { start: 2, taps: 2, map: ['.F<7.', 'H<<+7', 'S^J^|', 'HH-HH', 'Lv.^>'] },
-  /*  55 */ { start: 1, taps: 2, map: ['^--v.', '|S><7', 'H.|H|', '>H+v|', 'LH>vJ'] },
-  /*  56 */ { start: 0, taps: 2, map: ['^-7..', '>-+>H', '^>H<7', 'HS|.|', '<H^-v'] },
-  /*  57 */ { start: 3, taps: 2, map: ['>Hv7.', 'v.H|.', 'H-H^S', '<7<+>', 'H<->v'] },
-  /*  58 */ { start: 2, taps: 2, map: ['SvH<7', '^+vH^', '^<L<J', 'H|F<v', 'LH<.H'] },
-  /*  59 */ { start: 1, taps: 2, map: ['.<--7', '.H..|', 'S<>Hv', 'v-+Hv', 'LH<H<'] },
-  /*  60 */ { start: 2, taps: 2, map: ['.S^H>', 'F>H<v', '|HvH^', 'L<+^J', '..H..'] },
-  /*  61 */ { start: 1, taps: 2, map: ['F7.S7', '|>.F>', 'vHv+>', 'HH<>H', '<-vLv'] },
-  /*  62 */ { start: 2, taps: 2, map: ['>HS..', 'L>>-7', '>++->', '|HHvH', '^v<Hv'] },
-  /*  63 */ { start: 0, taps: 2, map: ['H-->7', '>Hv>v', 'H.v+<', 'HF-vS', '^H-<.'] },
-  /*  64 */ { start: 2, taps: 2, map: ['...H7', '>7<H<', 'Hv+>S', '<>vHv', '..LvJ'] },
-  /*  65 */ { start: 3, taps: 2, map: ['...>7', '<H^+<', '^H+v.', '<H<..', 'LHvS.'] },
-  /*  66 */ { start: 2, taps: 2, map: ['>7...', 'H|S..', 'v+>H7', '>+H<>', 'L>>-J'] },
-  /*  67 */ { start: 0, taps: 2, map: ['<HF<v', '^->H|', '<-+^v', 'S.|.H', '..^-<'] },
-  /*  68 */ { start: 2, taps: 2, map: ['FvS>>', 'v+>H^', '.LH+^', '.H>H<', '..Lv.'] },
-  /*  69 */ { start: 0, taps: 2, map: ['.....', '^--^7', 'L<^+v', 'HSHH|', '<H<>v'] },
-  /*  70 */ { start: 2, taps: 2, map: ['....S', 'Fvv-<', '^+>.|', 'HH>H^', '^<J.H'] },
-  /*  71 */ { start: 0, taps: 2, map: ['..F>H', '>-<<v', 'L>-HH', '<+H<v', 'SLvHJ'] },
-  /*  72 */ { start: 1, taps: 2, map: ['.S>7.', '.<+>H', 'Fv>H^', '^-HvH', '..Lv>'] },
-  /*  73 */ { start: 2, taps: 2, map: ['SHF>.', '>^+<.', 'H|||.', 'v>Hv.', '^H<J.'] },
-  /*  74 */ { start: 0, taps: 2, map: ['F>-v7', 'v>H+<', '<HH+v', 'H<-vS', '.....'] },
-  /*  75 */ { start: 2, taps: 2, map: ['.v-<7', '>HH^H', 'v<>+J', 'H.|HS', 'L-<vJ'] },
-  /*  76 */ { start: 0, taps: 2, map: ['F>.Hv', 'Hv.FJ', 'HHFv<', '|^v+v', 'L-<<S'] },
-  /*  77 */ { start: 1, taps: 2, map: ['>Hvv7', '^<+H<', '^Hv>|', '|H7S<', '^-<..'] },
-  /*  78 */ { start: 2, taps: 2, map: ['SFvF7', '^^+<H', 'Lv>H|', '.H^Hv', '.<J..'] },
-  /*  79 */ { start: 0, taps: 2, map: ['<-7H7', '|F<^>', '^>HvH', 'H^+-J', 'L<S..'] },
-  /*  80 */ { start: 1, taps: 2, map: ['F>7..', '>H<.H', '>H+-v', 'S^+^>', '.L<H<'] },
-  /*  81 */ { start: 0, taps: 2, map: ['<>F7.', 'v+H<.', '^+vHH', 'H^|S|', '<v<-^'] },
-  /*  82 */ { start: 1, taps: 2, map: ['S^.H.', '<+^^v', 'H>+vH', 'L<>+v', '.^Hv.'] },
-  /*  83 */ { start: 0, taps: 2, map: ['.FHv.', '.HF+^', 'F<v>H', '<<H.>', 'S<>-<'] },
-  /*  84 */ { start: 2, taps: 2, map: ['^<--7', 'H|S.v', '^++H|', '^<>H^', '^--Hv'] },
-  /*  85 */ { start: 0, taps: 2, map: ['HF>H>', '^>|^J', '>+<<.', 'H|Lv<', '>J..S'] },
-  /*  86 */ { start: 1, taps: 2, map: ['>-->7', '|.S^H', '<H>>>', '^H>+J', '...<H'] },
-  /*  87 */ { start: 3, taps: 2, map: ['.F-<7', '>>H+v', 'LHvHJ', '>-vv.', '>H^vS'] },
-  /*  88 */ { start: 2, taps: 2, map: ['.<HvH', '<^>+v', '|S|H|', 'v<HvJ', 'L-<<.'] },
-  /*  89 */ { start: 3, taps: 2, map: ['^H^-^', 'vSH-v', '^HvH|', '||^+v', '^HvLJ'] },
-  /*  90 */ { start: 2, taps: 2, map: ['HS^Hv', '^vHF<', '^++v.', '|H^|.', 'L<<J.'] },
-  /*  91 */ { start: 0, taps: 2, map: ['F>v<>', '|..H|', 'vH<<v', '|.|SH', '<H<<J'] },
-  /*  92 */ { start: 2, taps: 2, map: ['^H.S.', '|v-H.', '^Hvv.', '^>++7', '<H<<v'] },
-  /*  93 */ { start: 1, taps: 2, map: ['S^-^7', '^H-<|', '<+HF^', '^<-vH', '<--vJ'] },
-  /*  94 */ { start: 0, taps: 2, map: ['>v>HH', 'HH^>>', '^+^+v', 'F^J^H', 'S..L>'] },
-  /*  95 */ { start: 1, taps: 2, map: ['.^7..', '><Hvv', '|H^Hv', 'v++<v', 'L^HSJ'] },
-  /*  96 */ { start: 3, taps: 2, map: ['FH>>S', '<7>+v', '|L>HH', '^H<>.', '<H>J.'] },
-  /*  97 */ { start: 1, taps: 2, map: ['^>>Hv', 'HHH.|', '<+vFv', 'S^^v.', '..<-H'] },
-  /*  98 */ { start: 2, taps: 2, map: ['.<v->', '^HvS|', 'LvF<v', 'FHvHv', 'L<H>v'] },
-  /*  99 */ { start: 1, taps: 2, map: ['vvH>.', 'HH^<7', '<+<+v', 'F>S^|', '>-H>v'] },
-  /* 100 */ { start: 1, taps: 2, map: ['^H<<7', 'H^HHv', 'L><+v', 'H>S+^', '...LJ'] }
-];
+   Yeni bölüm eklemek için listenin sonuna satır ekle. */
+const TAPS = 2;
+const parse = text => text.trim().split('\n').map(line => {
+  const [start, ...map] = line.trim().split(' ');
+  return { start: +start, taps: TAPS, map };
+});
+const LEVELS = parse(`
+1 ..... ..... S-^-H ..... .....
+3 FH>.. LJ|.. ..|.. ..|.. ..<-S
+2 .S... .|... F^--^ LJ..| ....H
+1 ...FH ...>J ...|. ...|. S--<.
+3 ..>-S ..|.. .Fv.. .HJ.. Hv...
+1 ..S>. ...H. ...|. v--<7 H..LJ
+2 S.... |.... <7... .|..H .<-H<
+0 ....H .<H-< <J... |.... S....
+1 F-7.. L<H-< ..|.| .>H-< SJ...
+2 ....S ....| vHv-v L^... .H...
+0 F<... |S... ^H->. ...|. ...>H
+3 .<H.. .H... .|... F^... <--vS
+0 ...F< ..F<| F-HJ| |..F< ^H-vS
+3 >Hv-S |>... >J... Lv... .H...
+0 >H<-> |<7.H HJL7. ^-vJ. ..S..
+1 F>-v. <H>H. .H.L< ....| ..S-v
+2 >-v.. H7|.S FJ|.v |.H.| ^-<H>
+2 HS... <+>-^ .>H.| .|H>J .^J..
+3 .<-<^ .|.HH .^-+v .|.<S HJ...
+2 S.Fv7 ^->-< ..|.. ^->-H LHH-<
+0 ..>H> ..|.| F<+-v >H|.H .S>-J
+2 .FH<. .|.H. >+^|. LvHvS ...L>
+3 FS.Fv L>-v| v+--< |<HHJ H....
+0 F<FHv <+v.| .S>-v ..H.. .H<..
+3 <H7.. |.L7. ^.FvS |.|L> vH>H>
+2 ^-->. HS.|. ||.|. v>-^7 .>HH>
+0 H.... |^Hv7 v+->S |v.|. L^Hv.
+1 v7^7. H<JH. ||S<7 <v.H^ .L<vJ
+0 .H... >v->7 H<v.| |L+-< vH<.S
+0 ...v< ..FHH v->+^ L>+>J HvS..
+2 >H->. |F7|S ^H>|| H<+<H .LvH<
+1 .<>-7 .H.S^ FvH<H ^Hv+v L^-<.
+2 FH->. ^H<+> HS.>H ||.Lv v>--J
+1 F^7F^ v+>+v |HSJ| >>7.| LH^H<
+0 >-7^7 S.vH< .F+<H Fv<H^ L-H-v
+3 ^7>H^ H>+vH HF^+> |vS<J Lv...
+2 F<HvS ^+v+< HH|>H L<J|| ...v<
+0 .^Hv7 FJ.HS <Hv|. F<+>. ^H<J.
+2 F->H< vHvS| HF<+< vJH>7 ..^HJ
+3 F>^H> |L+S| >7<F< F>HHJ >HvJ.
+1 .F>Fv F<+JH vJHSv L<v.| ..vHJ
+0 .F^H7 .^+H^ F++H> vS>7| H--<<
+1 >7^-> HL+-J ^H>7. HS<^. v--J.
+2 S><-> L+v.H ><H.| ||H-^ vH<-J
+0 ^H<^. <7H^7 |>++v <HSHH ^J.L^
+3 H>--> ^H>S| |.>Hv >-+>J ..Lv.
+2 ...^^ SF7H| ><+<^ HLH.| >H<H>
+1 ^H->7 H^vH| v|^-v |H^.H L<JSv
+3 F-v-> |F+SH L>+H< .L^H< ..LH<
+1 >H7<^ HFvH| >+^vH S^H|. .L>J.
+2 S^7.. ^H>7. |vJ^H <+H^^ .<HH<
+0 >>7.. |HS.. H+<>^ L>+JH .L<Hv
+1 SH>7. .>>v7 ^J^+< H.|v. <-JH.
+2 .F<7. H<<+7 S^J^| HH-HH Lv.^>
+1 ^--v. |S><7 H.|H| >H+v| LH>vJ
+0 ^-7.. >-+>H ^>H<7 HS|.| <H^-v
+3 >Hv7. v.H|. H-H^S <7<+> H<->v
+2 SvH<7 ^+vH^ ^<L<J H|F<v LH<.H
+1 .<--7 .H..| S<>Hv v-+Hv LH<H<
+2 .S^H> F>H<v |HvH^ L<+^J ..H..
+1 F7.S7 |>.F> vHv+> HH<>H <-vLv
+2 >HS.. L>>-7 >++-> |HHvH ^v<Hv
+0 H-->7 >Hv>v H.v+< HF-vS ^H-<.
+2 ...H7 >7<H< Hv+>S <>vHv ..LvJ
+3 ...>7 <H^+< ^H+v. <H<.. LHvS.
+2 >7... H|S.. v+>H7 >+H<> L>>-J
+0 <HF<v ^->H| <-+^v S.|.H ..^-<
+2 FvS>> v+>H^ .LH+^ .H>H< ..Lv.
+0 ..... ^--^7 L<^+v HSHH| <H<>v
+2 ....S Fvv-< ^+>.| HH>H^ ^<J.H
+0 ..F>H >-<<v L>-HH <+H<v SLvHJ
+1 .S>7. .<+>H Fv>H^ ^-HvH ..Lv>
+2 SHF>. >^+<. H|||. v>Hv. ^H<J.
+0 F>-v7 v>H+< <HH+v H<-vS .....
+2 .v-<7 >HH^H v<>+J H.|HS L-<vJ
+0 F>.Hv Hv.FJ HHFv< |^v+v L-<<S
+1 >Hvv7 ^<+H< ^Hv>| |H7S< ^-<..
+2 SFvF7 ^^+<H Lv>H| .H^Hv .<J..
+0 <-7H7 |F<^> ^>HvH H^+-J L<S..
+1 F>7.. >H<.H >H+-v S^+^> .L<H<
+0 <>F7. v+H<. ^+vHH H^|S| <v<-^
+1 S^.H. <+^^v H>+vH L<>+v .^Hv.
+0 .FHv. .HF+^ F<v>H <<H.> S<>-<
+2 ^<--7 H|S.v ^++H| ^<>H^ ^--Hv
+0 HF>H> ^>|^J >+<<. H|Lv< >J..S
+1 >-->7 |.S^H <H>>> ^H>+J ...<H
+3 .F-<7 >>H+v LHvHJ >-vv. >H^vS
+2 .<HvH <^>+v |S|H| v<HvJ L-<<.
+3 ^H^-^ vSH-v ^HvH| ||^+v ^HvLJ
+2 HS^Hv ^vHF< ^++v. |H^|. L<<J.
+0 F>v<> |..H| vH<<v |.|SH <H<<J
+2 ^H.S. |v-H. ^Hvv. ^>++7 <H<<v
+1 S^-^7 ^H-<| <+HF^ ^<-vH <--vJ
+0 >v>HH HH^>> ^+^+v F^J^H S..L>
+1 .^7.. ><Hvv |H^Hv v++<v L^HSJ
+3 FH>>S <7>+v |L>HH ^H<>. <H>J.
+1 ^>>Hv HHH.| <+vFv S^^v. ..<-H
+2 .<v-> ^HvS| LvF<v FHvHv L<H>v
+1 vvH>. HH^<7 <+<+v F>S^| >-H>v
+1 ^H<<7 H^HHv L><+v H>S+^ ...LJ
+0 H^--7 ^H<>< L^HH< F+v^^ <JSLJ
+1 ^HH^> L>v+v <HH^| L>^-^ S^J..
+2 F^>>> |^H+J ^+<^v |HHSH <JLvH
+3 >-^>H vS<+7 ^-H<v ^H<HJ .....
+2 H>>-7 SH|.^ >+^Hv v+H>J ^<-J.
+1 v>>H7 L++>< S<H>. >-<>H ^HHJ.
+2 S>Hv. >^7^7 L<+H^ ..^^H ..>H<
+3 ..^H< vSH7H ^H^>J ><++v LH<<>
+2 FH... HSFH7 ^>>>v |L^+< ^-H<J
+0 ^v>-< L++H< F^v<H <>JH. SL-^.
+2 FH7SH Hv+v| L>H>J .><<v .LH-<
+3 F7FH. <H>v. <++v. ^vH|. ^Hv<S
+0 F-Hv< v7.H| |L>+v ^><vS H>H^.
+3 F<7H> |.^Hv v>+<^ <J<H< LH<S.
+1 F->-7 vHJ^v <H-+> HS><< ^H<J.
+3 ..... .Fv>S ^vH>v |^+vH ^H>J.
+2 ..H.. S<+v7 >^v+v L^Hv| .LH^v
+1 >^>7. v+Hv> .||vH F<<Hv HS^vJ
+0 F>^HH SL+>7 ..^+< F>HvH ^H><^
+2 F7^Hv ^+^>v SH>+^ >JHHH ..<<v
+0 ..^>7 H.|S| ^>>7| Hv+Hv ^><HJ
+2 >H><7 ^H++J ^-vv. <H7|S .Hv<J
+3 ^vF>^ |HvHH ^>H+^ |>^+< vS>vJ
+0 .<>F> .^+vH .^+^v HSHHH L-><^
+3 >vS.H |>-^^ >+H^| ^<.H| <H-v>
+2 ^<>H7 HHHFv <+>+> ^vS^> .L>-J
+3 >-^v7 ^.<-^ HF^-< ^H+<J LvH<S
+1 S>^>H .|H^> ><+J| |F+-> L<>Hv
+3 >H<v7 L^H<v .|^+< .L^vS ..^H.
+0 F7>>. H^H|. >+^>^ <^<JH SHvH>
+3 ^->H7 vHvSv vH<>J ^7.H. .^-J.
+1 v-H<H ^F^Hv L<H+v S^<+^ ...vv
+3 ^-H<. L>>vS .HvH. <+H+^ v<<<J
+1 Fv>>> >F<HH Hv-+< |HS+^ <>-vv
+2 ..SF> Fv<+v |L^+v ^HH|H <H<<^
+1 ^-^v> LvHHH <J>+v |S^^H v-v<>
+0 F<^>v ^-+vH SFv>H .HL>7 .<<H<
+1 Hv<^v .S+^H F><>H ^+v+> .<H^J
+2 >7S>H v+v|. ^+v^> HHH<| ^<>-<
+1 H.... ^F>H> L+><v S^H<v ..<HJ
+0 .>><. .<+Hv ^<^^H |S^+J <HJ^H
+1 ..>Hv F<^-v ^+HH> >+v-> S<<H.
+0 ^HvHv L^v>< ><+vS HFvH. ^J...
+3 >-7.. H-^>. <-<<> .F+Hv H<v<S
+0 .v>7. >++v. HH|^7 <^v>v .LHvS
+2 ^H>>H ^-<+v ^-H^^ |..SH L-><^
+3 FvS.H >H>vH Lv>+v .L^v7 ..<H^
+2 .Fv.. F<+>S v<H>H HH+<v <-<<v
+1 <vS^7 v+<HH |H^vv |>FHv L^^^J
+3 <>>-< H|H<J L+<<v .|vS| H<<Hv
+1 <->>v H>+>H L>H^J S^>+H .L^J.
+2 SF>-7 <<H^> .H>vH ^<H+> <H>v.
+1 >vv-v >v<>J HHH|. >>+<. .S<..
+0 ^>>>v H^+<H |SvH> |.>-v ^HJHv
+1 S^^>H vJ^^7 L-+vH .F^H> .L-v>
+0 F^^vH ^H^+^ S^<+> ...|H ...^v
+2 .F><> H>H-H ^>vS| ^<-+< L^H<J
+0 F<H^7 HH^vH ^+v<^ v<H|. .S<^.
+2 S.>v. ^^JH. >Hv|. |^+v. ^>^<H
+1 HH<.. |^+v7 ^<<+v HS<^H ^--<^
+3 ....H FS.Fv >^H+v L^HvH .<H<<
+1 >H>-v H<^.v <+<.H S^^-< .L<H.
+2 ^^--v ^H>SH vF^+> ^<H>| <H-<^
+0 ><v-7 |S^>H >H<+^ |.HLv L-<-<
+1 .H>^7 ..^H> S^^<v >++JH vJ^H>
+2 ^-<>v <H+vH .F^^< S^||. ^H<^H
+1 F-<v7 ^H+vv H>HFv |S^vH >^<J.
+0 F>.^> <+H<H ^<F>< Lv<Hv .H..S
+1 <>>^> H..|| vS^Hv ^H++v LH>^v
+2 vH>S. L>vJ. H+>Hv F^Hv| L<><<
+1 ..^Hv v-<<< LH<+7 .LH^< .S^^J
+0 .F>-7 >v+H> |>HvH ^H+^v S<^<H
+3 HvvHS ^H>.. ^v|.. ^>+<> .L>H^
+2 SvH<. >+H+7 ^>><> HH.v7 <^-^<
+3 .>Hv. >+<^^ <^H|| ^H+vH ^H<vS
+0 >7F>> H^>S| <^+Hv L<+Hv ..vH>
+3 FS.>v ^^>+J >H>v. LvH<7 .H^H>
+2 ...SH .^->v .<H^v F^>+v <H->J
+3 .F<H7 FH^>v ^S>+< ^.HHH L-<^<
+1 ^>>-< HHHS^ ||<H> >+v-H <^^-<
+2 .H-<S F->+> H-v+> >><vH .<H<J
+1 ^->v. H.|v7 S><H< F<H>> <HvvJ
+0 ><>H7 ^+-<v v<<Hv |SHHv ^-^..
+1 .<7F> .<+Hv S^+^^ .HH|H .v<<v
+0 ^->-v v<vHJ >+v.. |S<H^ <H^H<
+2 F>Hv. >J<|S HFH+v <>>v< H><-v
+0 <^^H> S^+>^ F>H^| HL<vJ H....
+3 ^H<>. <-v<7 ^>+SH |L^H^ >-H^<
+0 F-H7H <-><v ^v+<v H|^7S <Hv<.
+2 FH>7S ^>|^> .Hv+v .>^>| H<>H<
+0 ..>H> >vv>J H>H+7 ^<>+< HH>S.
+2 ^<H>7 Hvv7> >+H+^ Sv<<J <H^J.
+3 ^>vvS HL>+< ^H>vH .F<^J .<--H
+0 .>H>v FH><H ||>+< ^<^+H <HvS.
+1 ..F>. .>H<^ F<vHv <H+v< Hv>S<
+3 F>-7. ^H<vv |^<Hv |^S>7 <>HJH
+0 >H<<v ^>v|> H|^<| H<+vH >-^S.
+3 ^^^H< ^++S^ ^HvFv L<+J< H<>-J
+0 .F^^v ^^||^ <H>+J <^>H. SHL<.
+1 ..F^> ><H^| ^+v+> Hv<HH .S<^<
+2 .^>>. SH^H. >+^^H ><HJ. ^-v..
+1 ..S>v .^vHv .|>Hv .^H>J .^v^H
+2 .S>^> ^JHHH L^<<> .>+>v .L^HJ
+0 ^^>v< <^H+v S||HH .|L^| Hv-<v
+1 ^<^.. <v+<. HvvH7 <<H<< ..SHv
+0 F>>>> H|SH| >vvvH F>H|| <H<<<
+1 ><>v> >H|HH H^<-< <+<<. S<^J.
+2 .^H>S ><v+> vHv<> .L>HJ ..>-H
+3 ^vFv< Hv>7H ><<H^ <+--^ LvSH>
+2 H<^H^ S^+7H L<^<> ..^7| ..^>J
+0 H^v>< v|HHS |^+>. |^><^ LJ<-<
+3 FvHS. ^<>7. ^+vv. ^vHH. <->..
+1 .H<>7 F<^7v <+<+v S^<<H ..LH>
+3 <H>H. |.>v. ^H+<7 vH+<J <-v<S
+0 ^<<^H <vHH. L<+v. .<+v. .S^J.
+2 >-v7S vF+vJ H^>>H H^^v< <H>..
+0 F7FH> |v<^< |vH+< >^H^S HLvJ.
+1 <>>>H ^HH^7 ^++>H <v||H .S^<J
+3 ^H>>v ^H++J ^Hv|. <HvvS .HJ..
+1 .S>7. .^>^v FHH<| >>vH> L->^H
+2 <-<>v |.HH| <H+v< |S^>v L>vHv
+3 .H>.. v>+H> H^^>J vHv+S <^<v.
+1 F>>7. L+H<> ><v<H ^S+^. <Hv..
+2 >>H>S vvHvv H^^HJ Hv+7. <J^v.
+3 ^vv<S H^+v. v-<v7 >HvHJ LH^v.
+1 ..S^. .F>+> .^vvH >vH^< ^Hv>H
+3 v<H7H ^^H+< <+>vv LH^>J .^JLS
+2 .Sv>H Fv|v| H^vHH ^+^vv .L<^J
+0 >>>7. ^+Hv. <+H^. ^^-HH S^-<.
+2 ..SFv ^H+<H H-^v| <>v<v H->^J
+0 ..... H^-H< v<^>< ^Hv+v L<HvS
+2 .H.S. .vH+> ^H>+< H>^>^ ^<vHJ
+0 ^-v.H <v^-v <+^-v S<v7H ..vH<
+2 >>-v> LH^^H S<+<< L<<-v ....H
+0 .H<^< .><vH .|^+v .HS<v .<H<J
+1 ..S>> F<<H| |H<^v ^-+vH LH<<v
+2 .F-^7 H^H^> <+>H| Svv^v <<<HJ
+1 ^H>>^ H^+^| S^^v> ..vHH ..Lv<
+2 .>>Fv .H<v| H<^H^ S^+-^ <<^Hv
+3 F>Hv. v+SL< >+>-v ><<H< ^<HH.
+0 ><>>H HF+<7 >^Hvv Fv+JS <Hv..
+1 F>>-7 ^HJS^ v^v^> |HHvH ><<J.
+0 F->^H >^SH| F><vJ H^+>> L<<HJ
+2 .SFH7 F>^>< >>^v. L+J<. .>HH.
+0 ..<7. H>^H. F+^>v ^<H>H S.L<<
+3 >>>>v HH>JH v<<>S <H<+7 .L-^J
+0 ..v>< <H+v| vHvvv |.vHS L-<>H
+1 .^<Hv ^v<H^ H<+Hv |S+>| ^Hv><
+0 ^>^Hv S>+>v Hv<Hv F<.|| ^H-H<
+1 .>H<. S+>+> ><>^J ^H<JH >^-H<
+3 ..FvS ^H>>v H^+<H <>>^< ..H-J
+1 ^7v-< <+v-H v<^-v |HHSv >v<Hv
+0 .>H7H >+<<< ^<^Hv L^v|H .S>H<
+3 <H><> ^>vHJ <H^v. L<S|. H--<.
+1 <v-vH H>v<< Hv>+< H^+<| Lv<Sv
+2 S>7.. >v^H> ^v<HH Hv+H< L^<>.
+0 FHvv> ^>+>S ^<H^. H<>J. >H...
+2 .^Hv. .|S^7 H<+^v H^+>H vv<^J
+3 F>.H. H^v<7 <v<7H >+<^J <J<HS
+1 H<^-< ><v.| Fv<H^ >++H^ S<^H<
+0 v>^v< <++vH .HH^v .^^^J .S.H.
+2 .FH>7 Sv7HH >+^v> <vH^. <>>J.
+0 F>v>> ^v+H< HHH.| ^^<H| >^-vS
+1 .Fv>H .|HH> F^^v7 H<^v< <H<SJ
+2 .H..S ^+>v> H^v>v ^+H^H .<-vv
+3 ..^-H ^-^7. H><H^ |v+<v <<v<S
+0 F^^^< S>H|| F+^>^ v^^Hv LH>>H
+3 >-<^v H-^>H ^H^^| vSvH< ..L><
+0 F^H>> ^H^>H ^v|^v ^<+7. HS^>.
+1 FH^.H <<>^< |H><J ^<Hv7 LHvSv
+3 .<^v. >+v+S >v<>H HHF<. ><<J.
+1 >H^.. L><-v S+^>v .|HH| .<<>v
+0 F>F<< Hvv.| ><+Hv ^^^H< S>-H^
+2 H><>^ Fv++v ^^vL> HH.SH <<-<J
+0 .><H7 H+<H< .|v>^ .^vS| .<>Hv
+1 S7.H. .^^+7 .<^H> >J^<v vH>Hv
+0 .F^<7 ^^^Hv H<+Hv |v+-> <<<HS
+0 >HH-< >H^^v ^>^+^ |SLvH <H-J.
+3 ^vvH< H<+>v <<<Hv H^S.| <J..H
+2 <>S>H v+>^7 ^H->^ L<H+> ...<v
+1 .H<>v FHv-H Lv<<v .L+vH .S^<^
+3 >H<v. ^Hv<7 |^+Hv ^vHv. H.L<S
+1 .FvS7 .^+Hv Hv^H> .^<-v .^H-v
+2 H>HvS vv-+v ^+Hv< HL<vJ <-<>.
+1 S^^H> v><<v v>H+J |H||. >-Hv.
+3 ^H<-> <>^S| v+v.H H<<Hv >J^H<
+1 .S>^v .>++> .HHHH ><>^^ <--<^
+2 S.H^> ^H++v >-^H^ ^->^v ..<Hv
+3 F^-<. H^>v. <<+<S v<>Hv H^HvJ
+2 H7<Hv S<^>| >^+v< >^Hv. .Lv..
+3 <^>H7 H>+<< ^<<H. vH^S. Lv>..
+2 .SFH> .^+v| H>>v| .L^<v ..^H<
+0 ^-Hv7 H^><v <>^<H .Lv+< H->S.
+2 .^H-v F<>>H ^.>+^ ^H<<S <H^v>
+0 .^H<> F<>vv ^vHH. H^+7. L>vS.
+3 .^S^7 v<>+J >HvH< ^<v|| ^-<<H
+0 >Hvvv ^H+vS v->>> >H^<| .H--<
+3 >H<^7 HF+Hv ><J|H <v<<< L-vS.
+2 .FH>S .^v>> Fvv+< H^vJ. L<H..
+0 ...v> <H>vH ^<^+v v+>Lv HS^Hv
+`);
+// Yarış havuzu: 5 zorluk grubu, her grupta 20 bölüm. Normal bölümlerde yer almazlar.
+const RACE_POOL = parse(`
+0 F>--< v+H>^ H<H|| HJ|Sv ^->H<
+1 .S>^7 H.H|H vF<+^ |^-vJ <J...
+2 ><>7. >+H<7 F^7LH <HvSv LHH>J
+1 F->v7 |.HS^ ^H+-> |.|.H >H^-<
+3 <H<7. Lvv+S FH<+< ^JF<H H.<H^
+0 >-v<> HF>SH ^+-H> ||.H| L>-vJ
+2 H><H^ <+vSH |H<+v v+Hv. LvLJ.
+2 S.v-< H.<7H >^H+< L^-JH .^-^J
+1 .F>-H FvHSv H<|Fv <+<H< L<H<.
+3 Fv<HS >H>>7 Lv|H> <+H>H vJ.Lv
+0 ^v>Hv v++>S .>vL< .HH>| .L>H^
+3 F<H>7 ^+<J| H|H<H ><<HJ ..LS.
+0 >HvF7 <>+^H SL>-v .F<.| .^HH>
+0 <>-7. HH7|. v<Hv. HSF+v <-v^J
+1 .^H-7 ^+>7H |<J^J LH-^v S<HH^
+3 F^H>7 <+>H^ v+H>. Lv-vS .H...
+2 .^H.S F+>-v ^++H> L<+H< ..>HJ
+3 >HH>. L>SH. FvF>. <+>>H .<Hv.
+0 .F<7. .^H^7 v+v+> HS^JH ..<H^
+0 H7>-v F<H<J H|vS. ^H+v. L<<<.
+1 ^Hv7. |.|<H |^+J. ^HvS7 <<vHJ
+0 >v<H7 ||SF< <H>J. H<+7. ^-><H
+3 FHvS. ^-+v. ^7HH. LvJL7 .<H<<
+3 F^H^H |H^H> <J<^J ^-+J. L-v-S
+2 ^-v.. |S|.H <++Hv <H^>J L>H^.
+1 .H->7 S^>+v ^JH|H ^-++v ..^vJ
+1 ^vS>7 H^-+< |L>v| ^^H-H L->H^
+0 v-<H^ H.SF> ^H-+v ^->JH <--H^
+2 H<->. L<.H. SvH+v >+>+v L^H<J
+3 ^v-v< ^H>7| Hv.>v ^+SHH L<HJ.
+0 v->H7 L^H>v .L>+v H-vSH ..LH<
+1 ><S>7 HH.Fv ^^H>| ^H-+> L<H^.
+2 vH<>> L-++< >-<<H H.S|. LH<J.
+2 F>H>H >-^+v .^HvS ^+Hv| ^<-<J
+0 ^H-<7 H..S| L>Hv> ><H+H ^--<J
+3 .>H-v ^+H<| ^Jv+< HFH^J ^>>vS
+0 ..>-< v-+v< |Fv|S ^^HJH <H<-v
+1 S>->v ^+-+^ H>><7 ^HH-J LvH..
+2 v-7^7 <H^+v .S>J| F<H>^ ^H<-v
+1 <-^Fv H.L^| vH>-> H^vSv ^J<-<
+3 FH^.. vS>-7 |.HvH >-v+> <H^vJ
+0 F>H>. |L><7 ^-+vv |.H|H >-<S.
+1 .F>H> S>^vJ vvH+> HLH<| ^H>-<
+3 F7H^7 H^++> >H<<. v||H. L>vvS
+2 ^--Hv |..Hv ^-<-J ^H+7S ^HvvJ
+3 >H>7. HHH^7 ^++J| ^v<S| <H--v
+1 .F-vv >+>H| |^<Hv H^H+H <JS<^
+2 H><-v F++HJ |HH|S <vvH> LvJ..
+0 FH>.. |^+^. ^vvLv HHS.| ^<-Hv
+1 .^<-7 .L+Hv S7v7H F>H<7 >H<<<
+0 .^<>7 .H<Hv .<H>H ..<+v ..S>H
+0 F<Hv. ^Hv|. |H++v <H^^v S.<J.
+1 .H><. S-^+7 FHHvv ^7>HJ .L<v.
+1 S^7.. HH^v7 <Lv|< Hv+>H v><Hv
+3 F>-H7 ^SvHv L>+Hv F<vFJ HL^<.
+1 S^-Hv .|F>< F>^+> >H+vH <Hv..
+0 >7>H< |^HJS <+>7. ^v>>> LHJ.H
+0 ^^H>7 ^+>Hv H|H<J >>|S. >-v..
+2 H<-^7 .^.H| SH-<> >+H^| L<-v<
+3 ..>-^ ^-+SH H>vH> >H^v| L^>Hv
+3 v>F^7 H^+v| H<+vJ ^JHH. <-<S.
+1 FH7.. ^H+>> >>^HJ HL++v .S^<J
+3 .F>H> .<+H< v+<Hv H^<S| ^--^J
+0 ..>-H <-Jv> v->Hv ^H+vS ^H<J.
+1 >vH<7 H.SvH .F>+< .^H>v .LvH<
+2 <H7>7 HSL+^ ^>-H^ HL^>H <>>J.
+3 ^->^7 H-vS| H^>-> L++H> H<^>J
+0 ^-v>v H.|SH ^-+>| ^H||^ ^-><J
+2 F^FHv <+<>J S<H+^ >-<vH LHvJ.
+1 H>-^7 >|S+^ |<vHv ^|H<> L<<H>
+0 >7... <HH>7 S^H^^ ^H-+v L>>J.
+1 FHv>7 H|LJH ^>->< .|H+v S^-<v
+3 v>^H7 Hv+S^ >H^vJ L<JLv ...H>
+2 Fv7F7 ^+H>| ><H+< .SH<v .<H^J
+2 S^Hv. ^+^>H v++>7 H^<H< <J...
+0 v-vH< >-+Hv |.<<^ ^7HS| .^<Hv
+1 .Hv<7 .|^Hv SH+^J ><++v >H<>J
+0 F>>Hv ^+>.H |S|^v |H><7 vH>H<
+3 ^v>>. HHH|. L+v<S >+H-v L>vHv
+3 ...Fv .F>+J ^H>+v ><HvH LH<vS
+1 >H>H> |S+>^ |.H^7 <><+< .vHv.
+1 H^H>7 |||H| ^^H+< v<<J| S<--v
+0 F^... vHvHv ^>+HS H>+-> L>>H<
+3 F>>SH H|vFJ <^+<7 H^v.| ^H>-<
+0 F>>H7 H>H7S v+>H> ^+^.H Lv<-^
+3 >Sv7. >H+^. >>Hv. |<+H> HL<>J
+1 ..FH7 v-vSv |H<>> ^H+v| L-vH<
+2 F>H^S |L<+> |.^+> |.Hv< >H<>J
+0 ..<H> ^-+-v HF^^H >S>Hv <-^>J
+0 Fv->7 vHF+v v|SHH H^>v< L->J.
+0 ^--H< <^^7< <++vH S>^H< H<-v.
+0 ^<>H> <++-^ F^H7| S>vJ^ .HL-J
+3 ^-^.H v>H>| ^+<^J |^H+S <<H^.
+1 F->>H <7H^. .<H<7 Sv<+v .>HvJ
+3 .F>H7 vv+v< H|^vS .vHL^ .<<HJ
+3 H<H-v .^SFv ^+><> H>v.| <HH<v
+3 FvvSH ^++HJ >^<v. H^7H. ^J^J.
+0 ^Hv<7 vH+<^ H.HS> ^.L>J v--v.
+1 >>->> HHSvH ^+<<J ^+HJ. L<...
+1 ..<v. .HHH7 .S^^v >H++> ^-<<J
+`);
 
 /* ===== 2) OYUN MANTIĞI (ekranla ilgisi yok) ===== */
 const STEP = [[0, -1], [1, 0], [0, 1], [-1, 0]];
@@ -262,33 +667,176 @@ function simulate(board) {
   }
 }
 
-/* ===== 3) GÖRÜNTÜ VE AKIŞ ===== */
+/* ===== 3) YARIŞ MANTIĞI =====
+   Sunucu yoktur. Aynı "tohum" (seed) her telefonda aynı 5 bölümü verir. */
+const RACE_LENGTH = 5, SKIP_PENALTY = 60;
+const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';     // karışan I, O, 0, 1 yok
+
+function hash(text) {
+  let h = 2166136261;
+  for (const ch of text) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+  h = Math.imul(h ^ h >>> 15, 2246822507);
+  return (h ^ h >>> 13) >>> 0;
+}
+function randomFrom(seed) {
+  return () => {
+    seed = seed + 0x6D2B79F5 | 0;
+    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+// Bölümü 90 derece çevirir; zorluğu değişmez ama farklı görünür.
+const TURN = { '-': '|', '|': '-', '^': '>', '>': 'v', v: '<', '<': '^', L: 'F', F: '7', 7: 'J', J: 'L' };
+function rotate(level) {
+  const n = level.map.length;
+  return { ...level, start: (level.start + 1) % 4,
+    map: level.map.map((_, y) => level.map.map((_, x) => { const c = level.map[n - 1 - x][y]; return TURN[c] || c; }).join('')) };
+}
+function raceLevels(seed) {
+  const rnd = randomFrom(seed), group = RACE_POOL.length / RACE_LENGTH;
+  return Array.from({ length: RACE_LENGTH }, (_, i) => {
+    let level = RACE_POOL[i * group + Math.floor(rnd() * group)];
+    for (let k = Math.floor(rnd() * 4); k > 0; k--) level = rotate(level);
+    return level;
+  });
+}
+// İki kimlik + gün aynıysa tohum da aynıdır; kimin önce yapıştırdığı fark etmez.
+const seedForFriends = (a, b, day) => hash([a, b].sort().join('+') + day);
+
+const check = body => ALPHABET[hash(body) % 32];
+function makeCode(id, seed, tenths) {
+  const body = `${id}-${seed.toString(36)}-${tenths.toString(36)}`.toUpperCase();
+  return `ZNC-${body}-${check(body)}`;
+}
+// Uzun bir mesajın içinden de kimliği veya kodu bulur.
+function readCode(text) {
+  const t = text.toUpperCase();
+  const m = t.match(/ZNC-(([A-Z2-9]{6})-([A-Z0-9]{1,7})-([A-Z0-9]{1,6}))-([A-Z2-9])/);
+  if (m) {
+    const seed = parseInt(m[3], 36);
+    if (check(m[1]) !== m[5] || seed > 4294967295) return null;
+    return { id: m[2], seed, tenths: parseInt(m[4], 36) };
+  }
+  const id = t.match(/ZN-([A-Z2-9]{6})(?![A-Z0-9])/) || t.trim().match(/^([A-Z2-9]{6})$/);
+  return id ? { id: id[1] } : null;
+}
+const showTime = tenths => Math.floor(tenths / 600) + ':' + String(Math.floor(tenths / 10) % 60).padStart(2, '0');
+const exactTime = tenths => showTime(tenths) + ',' + tenths % 10;
+
+/* ===== 4) KAYIT (yalnızca bu cihazda) ===== */
+const load = key => { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; } };
+const store = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
+const clamp = n => Math.min(LEVELS.length - 1, Math.max(0, n | 0));
+const progress = load('zincir-ilerleme-2');
+let opened = clamp(progress.opened), index = Math.min(opened, clamp(progress.index));
+const saveProgress = () => store('zincir-ilerleme-2', { opened, index });
+
+const settings = { muted: false, adFree: false, best: 0, races: {}, ...load('zincir-ayarlar') };
+const saveSettings = () => store('zincir-ayarlar', settings);
+if (!/^[A-Z2-9]{6}$/.test(settings.id || '')) {            // ilk açılışta kimlik üretilir
+  settings.id = Array.from(crypto.getRandomValues(new Uint8Array(6)), n => ALPHABET[n % 32]).join('');
+  saveSettings();
+}
+
+/* ===== 5) SES: dosya yok, notalar o anda üretilir ===== */
+let audio;
+function note(freq, at = 0, length = .15, type = 'sine', volume = .2, slide = freq) {
+  if (settings.muted) return;
+  const Context = window.AudioContext || window.webkitAudioContext;
+  if (!Context) return;
+  audio ||= new Context();
+  if (audio.state !== 'running') audio.resume().catch(() => {});
+  const t = audio.currentTime + at, osc = audio.createOscillator(), gain = audio.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, t);
+  osc.frequency.exponentialRampToValueAtTime(slide, t + length);
+  gain.gain.setValueAtTime(.0001, t);
+  gain.gain.exponentialRampToValueAtTime(volume, t + .012);
+  gain.gain.exponentialRampToValueAtTime(.0001, t + length);
+  osc.connect(gain).connect(audio.destination);
+  osc.start(t); osc.stop(t + length + .02);
+}
+const SCALE = [262, 294, 330, 392, 440, 523, 587, 659, 784, 880];
+const sound = {
+  click: () => note(420, 0, .08, 'triangle', .16, 560),
+  turn: () => note(520, 0, .1, 'triangle', .24, 780),
+  undo: () => note(620, 0, .12, 'triangle', .2, 380),
+  locked: () => note(150, 0, .14, 'square', .06, 110),
+  start: () => note(240, 0, .3, 'sine', .22, 720),
+  step: i => note(SCALE[i % SCALE.length], 0, .13, 'sine', .13),
+  target: () => { note(988, 0, .3, 'sine', .22); note(1319, .07, .4, 'sine', .18); },
+  win: () => [523, 659, 784, 1047].forEach((f, i) => note(f, i * .1, .38, 'triangle', .22)),
+  fail: () => [392, 330, 247].forEach((f, i) => note(f, i * .14, .26, 'triangle', .2)),
+  finish: () => [523, 523, 659, 784, 1047, 1319].forEach((f, i) => note(f, i * .11, .42, 'triangle', .22))
+};
+
+/* ===== 6) REKLAM VE SATIN ALMA =====
+   Şimdilik deneme. Mağaza uygulamasında yalnızca bu üç fonksiyonun içi gerçek servislerle değişecek. */
+const $ = id => document.getElementById(id);
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+function showBanner() { $('banner').hidden = settings.adFree; }
+
+async function showRewardedAd() {                    // sonuna kadar izlenirse true döner
+  let cancelled = false;
+  $('adclose').onclick = () => { cancelled = true; $('ad').hidden = true; };
+  $('ad').hidden = false; $('adclose').focus({ focusVisible: false });
+  for (let left = 5; left > 0 && !cancelled; left--) {
+    $('count').textContent = left + ' saniye kaldı';
+    for (let i = 0; i < 10 && !cancelled; i++) await wait(100);
+  }
+  $('ad').hidden = true;
+  return !cancelled;
+}
+
+async function buyAdFree() { return true; }          // gerçek ödeme buraya gelecek
+
+function renderShop() {
+  $('shopMsg').textContent = settings.adFree ? 'Reklamsız sürüm açık (deneme).' : 'Test sürümü: para alınmaz. Gerçek fiyat mağazada görünecek.';
+  $('buy').textContent = settings.adFree ? 'DENEMEYİ KAPAT' : 'SATIN AL (DENEME)';
+  $('toShop').textContent = settings.adFree ? 'REKLAMSIZ SÜRÜM AÇIK' : 'REKLAMSIZ OYNA';
+  showBanner();
+}
+
+/* ===== 7) OYUN EKRANI ===== */
 const WHY = {
   out: 'Enerji oyun alanının dışına çıktı.', dead: 'Enerji çıkmaz sokağa girdi.',
   back: 'Bir ok enerjiyi geri gönderdi.', loop: 'Enerji aynı yolda dönüp duruyor.'
 };
 const NAMES = ['yukarı', 'sağ', 'aşağı', 'sol'];
 const EDGE = ['M50 50V0', 'M50 50H100', 'M50 50V100', 'M50 50H0'];
-const $ = id => document.getElementById(id);
-const wait = ms => new Promise(r => setTimeout(r, ms));
-// Açılan bölümler ve son bölüm bu tarayıcıda hatırlanır; kayıt yoksa 1. bölümden başlar.
-const KEY = 'zincir-ilerleme-2';
-let saved = {};
-try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
-const clamp = n => Math.min(LEVELS.length - 1, Math.max(0, n | 0));
-let opened = clamp(saved.opened), index = Math.min(opened, clamp(saved.index));
-let board, views, turns, state = 'edit', run = 0, history = [];
-function save() { try { localStorage.setItem(KEY, JSON.stringify({ opened, index })); } catch {} }
+const SCREENS = ['menu', 'game', 'race'], POPUPS = ['win', 'fail', 'ad', 'leave', 'result', 'shop'];
+let board, views, turns, state = 'edit', run = 0, moves = [];
+let race = null;                                     // yarış yoksa null
+
+const level = () => race ? race.levels[race.at] : LEVELS[index];
+
+function show(name) {
+  run++;                                             // süren animasyonu iptal eder
+  for (const s of SCREENS) $(s).hidden = s !== name;
+  for (const p of POPUPS) $(p).hidden = true;
+  if (name === 'menu') {
+    race = null;
+    $('playInfo').textContent = 'Bölüm ' + (index + 1);
+    renderShop();
+  }
+  if (name === 'race') {
+    $('myId').textContent = 'ZN-' + settings.id;
+    $('best').textContent = settings.best ? 'Rekorun: ' + exactTime(settings.best) : '';
+    $('codeMsg').textContent = '';
+  }
+}
 
 function build() {
-  board = createBoard(LEVELS[index]);
+  board = createBoard(level());
   turns = board.map(r => r.map(c => c.dir));         // görsel açı hep ileri döner
   $('cells').replaceChildren();
   views = board.map((row, y) => row.map((c, x) => {
     const kind = c.isArrow ? 'arrow' : c.ch === 'S' ? 'start' : c.ch === 'H' ? 'target' : c.ch === '.' ? '' : 'pipe';
     const el = document.createElement(c.isArrow || c.ch === 'S' ? 'button' : 'div');
     const art = {
-      pipe: () => `<path d="${EDGE.filter((_, d) => c.open >> d & 1).join('')}"/>`,
+      pipe: () => `<path d="${EDGE.filter((_, d) => c.open >> d & 1).join('')}"/><path d="M41 50H59"/>`,
       arrow: () => `<g><path d="M50 14 74 41H59V69H41V41H26Z"/></g>` + Array.from({ length: c.left }, (_, i) =>
         `<circle cx="${50 + (i - (c.left - 1) / 2) * 19}" cy="81" r="6.5"/>`).join(''),
       start: () => `<path fill="#fff" transform="rotate(${c.dir * 90} 50 50)" d="M50 27 73 67H27Z"/>`,
@@ -313,29 +861,30 @@ function paint(x, y) {
 }
 
 function effect(el, name) { el.classList.remove('pop', 'no'); void el.offsetWidth; el.classList.add(name); }
+function showUndo() { $('undo').disabled = state !== 'edit' || !moves.length; }
 
 function tap(x, y) {
   if (state !== 'edit') return;
   const c = board[y][x];
-  if (!c.left) return effect(views[y][x], 'no');
+  if (!c.left) { sound.locked(); return effect(views[y][x], 'no'); }
   c.dir = (c.dir + 1) % 4; c.left--; turns[y][x]++;
-  history.push([x, y]);
-  paint(x, y); showUndo();
+  moves.push([x, y]);
+  sound.turn(); paint(x, y); showUndo();
 }
 
 function undo() {                                    // son dokunuşu ve hakkını geri verir
-  if (state !== 'edit' || !history.length) return;
-  const [x, y] = history.pop(), c = board[y][x];
+  if (state !== 'edit' || !moves.length) return;
+  const [x, y] = moves.pop(), c = board[y][x];
   c.dir = (c.dir + 3) % 4; c.left++; turns[y][x]--;
-  paint(x, y); showUndo();
+  sound.undo(); paint(x, y); showUndo();
 }
-function showUndo() { $('undo').disabled = state !== 'edit' || !history.length; }
 
 function reset() {
-  run++; state = 'edit';                             // süren animasyonu iptal eder
-  history = [];
+  run++; state = 'edit'; moves = [];
   build(); showUndo();
-  $('level').textContent = 'BÖLÜM ' + (index + 1);
+  $('level').textContent = race ? `YARIŞ ${race.at + 1}/${RACE_LENGTH}` : 'BÖLÜM ' + (index + 1);
+  $('clock').hidden = !race;
+  $('prev').hidden = $('fwd').hidden = !!race;
   $('orb').hidden = $('win').hidden = $('fail').hidden = true;
   $('go').disabled = false;
   $('prev').disabled = index === 0;
@@ -349,62 +898,181 @@ function moveOrb(x, y) {                             // tahtanın 2.5% kenar bo�
 
 async function start() {
   if (state !== 'edit') return;
-  state = 'run'; $('go').disabled = true; showUndo();
+  state = 'run'; $('go').disabled = true; showUndo(); sound.start();
   const id = ++run, { result, path, dir } = simulate(board), orb = $('orb');
   orb.className = ''; orb.style.transition = 'none'; moveOrb(...path[0]); orb.hidden = false;
   void orb.offsetWidth; orb.style.transition = '';
+  let i = 0;
   for (const [x, y] of path.slice(1)) {
     moveOrb(x, y);
     await wait(220); if (id !== run) return;
-    views[y][x].classList.add('on');
-    if (!views[y][x].matches('.pipe')) effect(views[y][x], 'pop');
+    const el = views[y][x];
+    if (el.matches('.target:not(.on)')) sound.target(); else sound.step(i);
+    i++;
+    el.classList.add('on');
+    if (!el.matches('.pipe')) effect(el, 'pop');
   }
   if (result !== 'win') {
     const [x, y] = path.at(-1);
     moveOrb(x + STEP[dir][0] / 2, y + STEP[dir][1] / 2);
     await wait(220); if (id !== run) return;
-    orb.className = 'bad';
-  }
+    orb.className = 'bad'; sound.fail();
+  } else if (!race || race.at + 1 < RACE_LENGTH) sound.win();
+  if (race && result === 'win' && race.at + 1 === RACE_LENGTH) race.end = Date.now();
   await wait(500); if (id !== run) return;
   state = 'done';
-  if (result === 'win') {
-    const more = index + 1 < LEVELS.length;
-    if (more) opened = Math.max(opened, index + 1);
-    save();
-    $('next').disabled = !more; $('next').textContent = more ? 'SONRAKİ BÖLÜM' : 'YENİ BÖLÜM YAKINDA';
-    $('win').hidden = false; $(more ? 'next' : 'again').focus({ focusVisible: false });
-  } else {
-    $('why').textContent = WHY[result];
-    $('skip').hidden = index + 1 >= LEVELS.length;
-    $('fail').hidden = false; $('retry').focus({ focusVisible: false });
-  }
+  if (result === 'win') levelWon(); else levelFailed(result);
 }
+
+function levelWon() {
+  if (race) return nextRaceLevel();
+  const more = index + 1 < LEVELS.length;
+  if (more) opened = Math.max(opened, index + 1);
+  saveProgress();
+  $('next').disabled = !more; $('next').textContent = more ? 'SONRAKİ BÖLÜM' : 'YENİ BÖLÜM YAKINDA';
+  $('win').hidden = false; $(more ? 'next' : 'again').focus({ focusVisible: false });
+}
+
+function levelFailed(result) {
+  $('why').textContent = WHY[result];
+  $('skip').hidden = !race && index + 1 >= LEVELS.length;
+  $('skip').textContent = race ? `PAS GEÇ (+${SKIP_PENALTY} SN CEZA)` : settings.adFree ? 'BÖLÜMÜ GEÇ' : 'REKLAM İZLE, BÖLÜMÜ GEÇ';
+  $('fail').hidden = false; $('retry').focus({ focusVisible: false });
+}
+
+function goTo(n) { index = n; saveProgress(); reset(); }
+
+async function skipLevel() {
+  if (race) {
+    race.penalty += SKIP_PENALTY * 10;
+    if (race.at + 1 === RACE_LENGTH) race.end = Date.now();
+    return nextRaceLevel();
+  }
+  if (!$('ad').hidden || !settings.adFree && !await showRewardedAd()) return;
+  opened = Math.max(opened, index + 1);
+  goTo(index + 1);
+}
+
+/* ===== 8) YARIŞ AKIŞI ===== */
+const elapsed = () => Math.floor(((race.end || Date.now()) - race.from) / 100) + race.penalty;
+
+function startRace(seed, rival = null) {
+  race = { seed, rival, levels: raceLevels(seed), at: 0, penalty: 0, from: Date.now(), end: 0 };
+  show('game'); reset(); tick();
+}
+function tick() { if (race) $('clock').textContent = showTime(elapsed()); }
+setInterval(tick, 250);
+
+function nextRaceLevel() {
+  if (++race.at < RACE_LENGTH) return reset();
+  const tenths = elapsed(), { seed, rival } = race;
+  const record = !settings.best || tenths < settings.best;
+  if (record) settings.best = tenths;
+  settings.races[seed] = tenths;
+  const keys = Object.keys(settings.races);
+  if (keys.length > 100) delete settings.races[keys[0]];
+  saveSettings();
+  sound.finish();
+  show('race'); race = null;
+  showResult(seed, tenths, rival, record);
+}
+
+function showResult(seed, mine, rival, record = false) {
+  $('time').textContent = exactTime(mine);
+  let title = record ? 'YENİ REKOR!' : 'YARIŞ BİTTİ!', text = record ? 'Şimdiye kadarki en iyi süren.' : '';
+  if (rival && rival.tenths !== undefined) {
+    const diff = rival.tenths - mine;
+    title = diff > 0 ? 'KAZANDIN!' : diff < 0 ? 'RAKİBİN KAZANDI' : 'BERABERE!';
+    text = `ZN-${rival.id}: ${exactTime(rival.tenths)}` + (diff ? ` (${exactTime(Math.abs(diff))} fark)` : '');
+  } else if (rival) text = `ZN-${rival.id} de kendi sonucunu gönderince burada karşılaştırabilirsin.`;
+  $('rt').textContent = title; $('versus').textContent = text; $('versus').hidden = !text;
+  $('myCode').value = makeCode(settings.id, seed, mine);
+  $('copyCode').textContent = 'SONUCU KOPYALA';
+  $('result').hidden = false;
+}
+
+function joinRace() {
+  const found = readCode($('code').value), msg = $('codeMsg');
+  msg.textContent = '';
+  if (!found) { msg.textContent = 'Kimlik veya kod okunamadı. Eksiksiz kopyaladığından emin ol.'; return sound.locked(); }
+  if (found.id === settings.id) { msg.textContent = 'Bu senin kendi kimliğin. Arkadaşınınkini yapıştır.'; return sound.locked(); }
+  const seed = found.seed ?? seedForFriends(settings.id, found.id, new Date().toISOString().slice(0, 10));
+  $('code').value = '';
+  const mine = settings.races[seed];                 // bu yarışı zaten oynadıysan hemen karşılaştırır
+  if (mine !== undefined) return showResult(seed, mine, found);
+  startRace(seed, found);
+}
+
+async function copy(text, button, input) {
+  try { await navigator.clipboard.writeText(text); }
+  catch {
+    const box = input || document.createElement('input');
+    if (!input) { box.value = text; document.body.append(box); }
+    box.select(); let ok = false;
+    try { ok = document.execCommand('copy'); } catch {}
+    if (!input) box.remove();
+    if (!ok) { button.textContent = 'KOPYALANAMADI, ELLE SEÇ'; return; }
+  }
+  const old = button.textContent;
+  button.textContent = 'KOPYALANDI';
+  setTimeout(() => { if (button.textContent === 'KOPYALANDI') button.textContent = old; }, 1500);
+}
+
+/* ===== 9) BUTONLAR ===== */
+const goMenu = () => race ? $('leave').hidden = false : show('menu');
+const click = (id, action) => $(id).onclick = () => { sound.click(); action(); };
 
 $('go').onclick = start;
 $('undo').onclick = undo;
-for (const id of ['reset', 'again', 'retry']) $(id).onclick = reset;
-// REKLAM: şimdilik 5 saniyelik deneme ekranı. Uygulamaya geçince yalnızca bu fonksiyonun içi
-// gerçek ödüllü reklamla değişecek. Reklam sonuna kadar izlenirse true döner.
-async function showRewardedAd() {
-  let cancelled = false;
-  $('adclose').onclick = () => { cancelled = true; $('ad').hidden = true; };
-  $('ad').hidden = false; $('adclose').focus({ focusVisible: false });
-  for (let left = 5; left > 0 && !cancelled; left--) {
-    $('count').textContent = left + ' saniye kaldı';
-    for (let i = 0; i < 10 && !cancelled; i++) await wait(100);
-  }
-  $('ad').hidden = true;
-  return !cancelled;
+click('play', () => { show('game'); reset(); });
+click('toRace', () => show('race'));
+click('toShop', () => { renderShop(); $('shop').hidden = false; });
+click('home', goMenu);
+click('raceBack', () => show('menu'));
+for (const id of ['reset', 'again', 'retry']) click(id, reset);
+for (const id of ['next', 'fwd']) click(id, () => goTo(index + 1));
+click('prev', () => goTo(index - 1));
+click('skip', skipLevel);
+click('stay', () => $('leave').hidden = true);
+click('quit', () => { race = null; show('race'); });
+click('solo', () => startRace(crypto.getRandomValues(new Uint32Array(1))[0]));
+click('join', joinRace);
+click('copyId', () => copy('ZN-' + settings.id, $('copyId')));
+click('copyCode', () => copy(`ZİNCİR yarışında 5 bölümü ${$('time').textContent} sürede bitirdim. Beni geçebilir misin? Kodum: ${$('myCode').value}`, $('copyCode')));
+click('closeResult', () => show('race'));
+click('closeShop', () => $('shop').hidden = true);
+click('buy', async () => {
+  settings.adFree = settings.adFree ? false : await buyAdFree();
+  saveSettings(); renderShop();
+});
+$('code').onkeydown = e => { if (e.key === 'Enter') joinRace(); };
+
+const soundButtons = document.querySelectorAll('[data-sound]');
+soundButtons[1].innerHTML = soundButtons[0].innerHTML;
+function renderSound() {
+  document.body.classList.toggle('muted', settings.muted);
+  soundButtons.forEach(b => b.setAttribute('aria-pressed', !settings.muted));
 }
-$('skip').onclick = async () => {
-  if (!$('ad').hidden || !await showRewardedAd()) return;
-  opened = Math.max(opened, index + 1);
-  goTo(index + 1);
-};
-const goTo = n => { index = n; save(); reset(); };
-$('next').onclick = $('fwd').onclick = () => goTo(index + 1);
-$('prev').onclick = () => goTo(index - 1);
-reset();
+soundButtons.forEach(b => b.onclick = () => { settings.muted = !settings.muted; saveSettings(); renderSound(); sound.click(); });
+
+// Menüdeki süs: ZİNCİR'in kareleri
+$('tiles').innerHTML = [[50, 150, '#14bdb4', '#0b8f88', '<path fill="#fff" d="M0-13 13 10H-13Z"/>'],
+  [50, 50, '#ffd25a', '#e9b02e', '<path fill="#274690" transform="rotate(90)" d="M0-18 16 0H6V17H-6V0H-16Z"/>'],
+  [150, 50, '#ff7f6b', '#d9503c', '<circle r="13" fill="none" stroke="#fff" stroke-width="6"/><circle r="5" fill="#fff"/>'],
+  [250, 50, '#ffd25a', '#e9b02e', '<path fill="#274690" transform="rotate(180)" d="M0-18 16 0H6V17H-6V0H-16Z"/>'],
+  [250, 150, '#ff7f6b', '#d9503c', '<circle r="13" fill="none" stroke="#fff" stroke-width="6"/><circle r="5" fill="#fff"/>']]
+  .map(([x, y, c, d, art]) => `<g transform="translate(${x} ${y})"><rect x="-32" y="-28" width="64" height="64" rx="16" fill="${d}"/><rect x="-32" y="-32" width="64" height="64" rx="16" fill="${c}"/>${art}</g>`).join('');
+
+// Android geri tuşu: oyundan çıkmak yerine ana menüye döner.
+if (location.hostname === 'localhost') {
+  window.history.pushState({}, '');
+  window.addEventListener('popstate', () => {
+    if ($('menu').hidden) { window.history.pushState({}, ''); goMenu(); } else window.history.back();
+  });
+}
+
+renderSound();
+show('menu');
 }
 </script>
 </body>
