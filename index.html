@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ZİNCİR</title>
-<meta name="claude:search" content="ZİNCİR (yurt dışında ZINKO), ok döndürmeli mobil puzzle oyunu. 30 dilde 300 bölümü, ana menüsü, sesleri ve günlük bölümü, ipuçları ve giriş gerektirmeyen süreli arkadaş yarışı ve sıralamalar var. Portal, anahtar ve kapı kareleri de bulunur. Oyuncu 5×5 alandaki okları döndürür, BAŞLAT'a basar ve enerjiyi bütün hedeflere ulaştırır. Turkuaz, sarı, mercan ve pastel mavi renkli. Arrow routing puzzle, pipe puzzle.">
+<meta name="claude:search" content="ZİNCİR (yurt dışında ZINKO), ok döndürmeli mobil puzzle oyunu. 30 dilde 300 bölümü, ana menüsü, sesleri ve günlük bölümü, ipuçları ve giriş gerektirmeyen, ikiye bölünmüş ekranda canlı arkadaş yarışı ve sıralamalar var. Portal, anahtar ve kapı kareleri de bulunur. Oyuncu 5×5 alandaki okları döndürür, BAŞLAT'a basar ve enerjiyi bütün hedeflere ulaştırır. Turkuaz, sarı, mercan ve pastel mavi renkli. Arrow routing puzzle, pipe puzzle.">
 <meta name="theme-color" content="#8fdcec">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -97,9 +97,9 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--ink);outline-of
 header{direction:ltr;display:flex;justify-content:space-between;align-items:center;gap:6px}
 header h2{margin:0;flex:1;text-align:center;font-size:min(36px,6vw);line-height:1.1;font-weight:800;white-space:nowrap}
 header h2 small{display:block;font-size:20px;font-variant-numeric:tabular-nums}
-#area{container-type:size;display:grid;place-items:center}
-#board{direction:ltr;position:relative;width:min(100cqw,100cqh);aspect-ratio:1;padding:2.5%;background:#7cc8da;border-radius:7%;box-shadow:0 8px 0 #57a9bf}
-#cells{position:relative;width:100%;height:100%;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr)}
+.boardBox{container-type:size;display:grid;place-items:center}
+.board{direction:ltr;position:relative;width:min(100cqw,100cqh);aspect-ratio:1;padding:2.5%;background:#7cc8da;border-radius:7%;box-shadow:0 8px 0 #57a9bf}
+.cells{position:relative;width:100%;height:100%;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr)}
 .c{position:relative;padding:0;background:none}
 .c i{position:absolute;inset:3.5%;border-radius:22%;background:#a5dbe7}
 .c svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -116,8 +116,8 @@ header h2 small{display:block;font-size:20px;font-variant-numeric:tabular-nums}
 .pop{animation:pop .28s}.no{animation:no .25s}
 @keyframes pop{50%{transform:scale(1.16)}}
 @keyframes no{25%{transform:translateX(-5%)}75%{transform:translateX(5%)}}
-#orb{position:absolute;z-index:3;width:7.4%;height:7.4%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7cf,#ffb800 65%);box-shadow:0 0 0 3px #fff,0 0 18px 6px #ffcf4d;transform:translate(-50%,-50%);transition:left .22s linear,top .22s linear}
-#orb.bad{background:#e5484d;transform:translate(-50%,-50%) scale(0);transition:transform .4s .05s}
+.orb{position:absolute;z-index:3;width:7.4%;height:7.4%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7cf,#ffb800 65%);box-shadow:0 0 0 3px #fff,0 0 18px 6px #ffcf4d;transform:translate(-50%,-50%);transition:left .22s linear,top .22s linear}
+.orb.bad{background:#e5484d;transform:translate(-50%,-50%) scale(0);transition:transform .4s .05s}
 .btns{display:grid;gap:12px}
 .row{display:grid;grid-template-columns:2fr 56px 3fr;gap:10px}.row.nohint{grid-template-columns:2fr 3fr}
 #hint{padding:12px;background:#fff;box-shadow:0 5px 0 #57a9bf}#hint svg{display:block;width:100%;fill:var(--sun);stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -133,7 +133,7 @@ header h2 small{display:block;font-size:20px;font-variant-numeric:tabular-nums}
     <button class="nav" data-settings data-a="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.500"/><circle cx="9" cy="17" r="2.500"/></svg></button>
   </header>
   <p id="tip" hidden></p>
-  <div id="area"><div id="board"><div id="cells"></div><div id="orb" hidden></div></div></div>
+  <div id="area" class="boardBox"><div class="board"><div class="cells" id="cells"></div><div class="orb" id="orb" hidden></div></div></div>
   <div class="btns">
     <button class="b" id="go" data-t="start">BAŞLAT</button>
     <div class="row" id="tools">
@@ -169,7 +169,7 @@ header h2 small{display:block;font-size:20px;font-variant-numeric:tabular-nums}
 #race header{justify-content:flex-start}#race header h2{padding-right:52px}
 .box{background:#fff;border-radius:24px;padding:18px;display:grid;gap:12px;box-shadow:0 6px 0 #9fcfdc}
 .box h3,.box p{margin:0}.box h3{font-size:22px;line-height:1.2}.box p{font-size:16px;color:#3d5283}
-#myId{width:max-content}.id{font-size:34px;line-height:1.1;font-weight:800;letter-spacing:.04em;user-select:all;-webkit-user-select:all}
+.id{font-size:34px;line-height:1.1;font-weight:800;letter-spacing:.04em;user-select:all;-webkit-user-select:all}
 input,select{font:inherit;width:100%;min-height:52px;border:3px solid #9db8e8;border-radius:16px;padding:8px 14px;color:var(--ink);background:#f5f9ff;user-select:text;-webkit-user-select:text}
 input::placeholder{color:#5a6d9c}
 .box .b{font-size:19px}
@@ -181,29 +181,72 @@ input::placeholder{color:#5a6d9c}
     <h2 data-t="raceTitle">YARIŞ</h2>
   </header>
   <div class="box">
-    <h3 data-t="invite"></h3>
+    <h3 data-t="race">Arkadaşınla yarış</h3>
+    <p data-t="liveText"></p>
     <label for="name1" data-t="yourName"></label>
     <input id="name1" data-name maxlength="12" autocomplete="off" spellcheck="false">
-    <p data-t="inviteText"></p>
     <button class="b sun" id="invite" data-t="invite"></button>
+    <p class="msg" id="inviteMsg" role="alert"></p>
   </div>
   <div class="box">
-    <h3 data-t="race">Arkadaşınla yarış</h3>
-    <p data-t="yourId">Senin kimliğin:</p>
-    <div class="id" id="myId" dir="ltr"></div>
-    <button class="b sun" id="copyId" data-t="copy">KİMLİĞİMİ KOPYALA</button>
-    <label for="code" data-t="paste">Arkadaşının kimliğini veya yarış kodunu yapıştır:</label>
-    <input id="code" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ZN-ABC234">
+    <label for="code" data-t="roomCode"></label>
+    <input id="code" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC234">
     <p class="msg" id="codeMsg" role="alert"></p>
-    <button class="b" id="join" data-t="join">YARIŞA BAŞLA</button>
-    <p data-t="how">İkiniz de birbirinizin kimliğini yapıştırınca aynı 5 bölüm gelir. En kısa sürede bitiren kazanır.</p>
-  </div>
-  <div class="box">
-    <h3 data-t="solo">Kendinle yarış</h3>
-    <p><span data-t="soloText"></span> <b id="best"></b></p>
-    <button class="b blue" id="solo" data-t="join">TEK BAŞINA YARIŞ</button>
+    <button class="b" id="join" data-t="joinRoom"></button>
   </div>
 </div></main>
+
+<!-- ===== CANLI YARIŞ ===== -->
+<style>
+#duel{display:flex;flex-direction:column;gap:8px;max-width:640px}#duel h2{font-size:min(36px,5.2vw)}
+#arena{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.side{flex:1;min-height:0;display:flex;flex-direction:column;gap:4px}#sideMe{flex:1.3}
+.side p{display:flex;justify-content:center;gap:8px;margin:0;font-size:16px;line-height:1.2}.side p bdi{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.side .boardBox{flex:1;min-height:0}
+#sideRival .board{background:#f0a79a;box-shadow:0 6px 0 #cf7f72}#sideRival .cells{pointer-events:none}
+.side.winner .board{outline:5px solid #ffc22e;outline-offset:2px}
+#arena hr{width:100%;margin:0;border:0;border-top:3px dashed #5b9fb4}
+#lobby{position:absolute;inset:0;z-index:4;display:grid;place-content:center}#lobby .box{width:min(88vw,400px);text-align:center}#lobby .id{justify-self:center}
+#lobby .box p{font-size:18px}
+#three{position:absolute;inset:0;z-index:6;display:grid;place-items:center;font-size:130px;font-weight:800;color:#fff;-webkit-text-stroke:14px var(--ink);paint-order:stroke fill;pointer-events:none}
+#duelMsg{margin:0;min-height:22px;text-align:center;font-size:16px;line-height:1.35}
+#duelMsg.bigger{font-size:26px;line-height:1.15;text-transform:uppercase}
+#duelNote{margin:0;text-align:center;font-size:16px;line-height:1.3;color:#b03622}#duelNote:empty{display:none}
+#duelBtns{display:grid;grid-template-columns:60px minmax(0,1fr) 60px;gap:10px}#duelBtns .icon{padding:14px}
+#duelBtns svg{display:block;width:100%;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#duelEnd{display:grid;grid-template-columns:1fr 1fr;gap:10px}#duelEnd .b{font-size:clamp(15px,4.6vw,20px)}
+@media(min-aspect-ratio:1/1){#duel{max-width:1100px}#arena{flex-direction:row-reverse}#sideMe{flex:1}#arena hr{width:0;height:100%;border-top:0;border-left:3px dashed #5b9fb4}}
+</style>
+<main class="screen" id="duel" hidden>
+  <header>
+    <button class="nav" id="duelHome" data-a="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.500 11.500 8.500-7.500 8.500 7.500M6 10v9.500h12V10"/></svg></button>
+    <h2><span data-t="raceTitle"></span> <span id="score" dir="ltr"></span></h2>
+    <button class="nav" data-settings data-a="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.500"/><circle cx="9" cy="17" r="2.500"/></svg></button>
+  </header>
+  <div id="arena">
+    <section class="side" id="sideRival"><p><bdi id="nameRival"></bdi></p><div class="boardBox"><div class="board"><div class="cells"></div><div class="orb" hidden></div></div></div></section>
+    <hr>
+    <section class="side" id="sideMe"><p><bdi id="nameMe"></bdi><span id="solutionTag" hidden></span></p><div class="boardBox"><div class="board"><div class="cells"></div><div class="orb" hidden></div></div></div></section>
+    <div id="three" hidden></div>
+    <div id="lobby"><div class="box">
+      <p data-t="waiting"></p>
+      <p data-t="roomCode"></p>
+      <div class="id" id="roomId" dir="ltr"></div>
+      <button class="b sun" id="shareRoom" data-t="invite"></button>
+    </div></div>
+  </div>
+  <p id="duelMsg" role="status"></p>
+  <p id="duelNote" role="alert"></p>
+  <div id="duelBtns">
+    <button class="b sun icon" id="duelUndo" data-a="undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 4 10l5 5M4 10h10a5 5 0 0 1 0 10h-3"/></svg></button>
+    <button class="b" id="duelGo" data-t="start"></button>
+    <button class="b blue icon" id="duelReset" data-a="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.200-5.100M19 3v5h-5"/></svg></button>
+  </div>
+  <div id="duelEnd" hidden>
+    <button class="b" id="rematch" data-t="rematch"></button>
+    <button class="b blue" id="duelMenu" data-t="menu"></button>
+  </div>
+</main>
 
 <!-- ===== GÜNLÜK BÖLÜM ===== -->
 <style>
@@ -282,18 +325,9 @@ ol li.me{background:var(--sun)}ol bdi{overflow:hidden;text-overflow:ellipsis;whi
   <button class="b blue" id="adclose" data-t="cancel">VAZGEÇ</button>
 </div></div>
 <div class="pop-up" id="leave" role="dialog" aria-labelledby="lt" hidden><div class="card">
-  <h2 id="lt" data-t="leave">Yarıştan çıkılsın mı?</h2>
+  <h2 id="lt" data-t="leaveRace">Yarıştan çıkılsın mı?</h2>
   <button class="b" id="stay" data-t="stay">YARIŞA DEVAM</button>
   <button class="b red" id="quit" data-t="quit">ÇIK</button>
-</div></div>
-<div class="pop-up" id="result" role="dialog" aria-labelledby="rt" hidden><div class="card">
-  <h2 id="rt">YARIŞ BİTTİ!</h2>
-  <p class="big" id="time"></p>
-  <p id="versus"></p>
-  <input id="myCode" dir="ltr" readonly aria-label="Yarış kodun">
-  <button class="b sun" id="copyCode" data-t="copy">SONUCU KOPYALA</button>
-  <p style="font-size:16px" data-t="hint">Arkadaşına gönder. Kodu yapıştırınca aynı bölümleri oynar ve sizi karşılaştırır.</p>
-  <button class="b blue" id="closeResult" data-t="ok">TAMAM</button>
 </div></div>
 <style>
 .switch{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:8px 16px;border-radius:18px;background:#eef7fa;font-size:19px;text-align:start}
@@ -324,19 +358,10 @@ ol li.me{background:var(--sun)}ol bdi{overflow:hidden;text-overflow:ellipsis;whi
   <button class="b sun" id="watch" data-t="watch"></button>
   <button class="b blue" id="closeHint" data-t="cancel"></button>
 </div></div>
-<div class="pop-up" id="inviteBox" role="dialog" aria-labelledby="vt" hidden><div class="card">
-  <h2 id="vt" data-t="invite"></h2>
-  <p data-t="inviteText"></p>
-  <input id="inviteLink" dir="ltr" readonly aria-labelledby="vt">
-  <button class="b sun" id="copyInvite" data-t="copy"></button>
-  <button class="b" id="startInvite" data-t="join"></button>
-  <button class="b blue" id="closeInvite" data-t="cancel"></button>
-</div></div>
 <div class="pop-up" id="callBox" role="dialog" aria-labelledby="ct" hidden><div class="card">
   <h2 id="ct" data-t="raceTitle"></h2>
   <p class="big" id="callName" style="overflow-wrap:anywhere;font-size:34px!important"></p>
-  <p id="callTime"></p>
-  <button class="b" id="accept" data-t="join"></button>
+  <button class="b" id="accept" data-t="joinRoom"></button>
   <button class="b blue" id="closeCall" data-t="cancel"></button>
 </div></div>
 <div class="pop-up" id="langBox" role="dialog" aria-labelledby="gt" hidden><div class="card">
@@ -667,7 +692,7 @@ const LEVELS = parse(`
 3 ^Kv>. ^>>^S ^>vO. ODHHH .L>>v
 0 ...v> <H>vH ^<^+v v+>Lv HS^Hv
 `);
-// Yarış havuzu: 5 zorluk grubu, her grupta 20 bölüm. Normal bölümlerde yer almazlar.
+// Günlük bölümün havuzu. Normal bölümlerde yer almazlar.
 const RACE_POOL = parse(`
 0 F>--< v+H>^ H<H|| HJ|Sv ^->H<
 1 .S>^7 H.H|H vF<+^ |^-vJ <J...
@@ -770,6 +795,129 @@ const RACE_POOL = parse(`
 1 >>->> HHSvH ^+<<J ^+HJ. L<...
 1 ..<v. .HHH7 .S^^v >H++> ^-<<J
 `);
+// Canlı yarışın havuzu: günlük bölümden daha kolay.
+const DUEL_POOL = parse(`
+2 ...F^ ..FvH .Fv|S .<H>H .L<H<
+1 .^HO. .H<-H Fv7F^ >H|v7 S^JO^
+2 ..^>. F^J|. vH-^S H^HH< ^J...
+2 .F--> .v-<| .|.H< <<S|. LH>J.
+1 FO-O< vH<HJ >^H.. .L<.. SHJ..
+2 H.S.. |.H.. <.>H> |.|.H v-<-v
+1 ..vH< ..|Sv ..|>H ..>+> ...vJ
+3 .>-^7 ^HvH< |L+<S O.O.. H^J..
+2 v--H. L<-<7 .S.|H ^+Hv| Lv.L^
+2 F>7.S |HvHv HvJ.. ^J... H....
+0 ..F<7 H.<H^ |O+vH |<SL> vO...
+0 ^-^7. S.H^. F-^H7 v--<J H....
+3 .Fv.. .^+-> ..|.H .>H-v .LvSH
+1 <--^. |O>Hv H||.v <OH.| .S^-J
+3 ^HvS. |.H.. ^-v.. H.|.. ^-^..
+2 .S<-> .||.H .L^-v ..H.| ..v-v
+1 ..S-^ ..O-O >->H< |.H.| L->-^
+2 ....S .F<H> .>-7H .LHv| ...Lv
+2 ...H. SF-<< LH>.| .<H>H .L<-^
+3 H>... .|.Ov F^O^H vS||| L>HH<
+3 >HS.. HJ^H. >H+-> |.^-J ^-<..
+2 ..S.. >H>H7 |.|.| ^->-> .....
+2 S>HH> |HH>J >+O|. O<|<. ..LJ.
+0 .Fv>7 .|HH| .L^+H ..F+v ..<JS
+2 ..S.. vH<>. L<HH> .LH<| ...L<
+1 .S^F^ O^+JH ^Hv.. Hv|.. ^O<..
+1 <<-v. |S>H7 <7H|| .v<|| ..L^J
+0 ..><. F>HJ. ^+vH> H|..H <^..S
+3 vS.HO H.F^v <Hv|. |>H<. >JO..
+1 F-vS^ H.|vH >H^Hv ..LvJ .....
+0 v--H< |...| vH>-< |<..S ><...
+2 ..>>. O.L+> <.SHO |.H<. ^H>J.
+0 ^---7 v-v7> ..H^H ..^H< ..LvS
+3 .v7.. .Lvv. ^->H. |.LH. ^H-<S
+2 ..OHv .<-^| S^HHv <+Ov. H<-^.
+2 ...S. ..F>7 ..^.H .vHH< .^^HJ
+2 ..F^. ..||S F-vHv >7HFH .>vHv
+1 F>-vO O<-7< ...HH .S-^| ...Lv
+1 F->H^ |SH7H vH<v| ..||v ..L^J
+1 ^HF7. |F<|. ^^H<. |HvH. L>Sv.
+3 FHvHO |<H.. v-v.. O>J.. .vH-S
+1 S^H7. .vL^7 .H.|H .>-vH ...Lv
+3 F-^H> |.vS> v-H.| |.>-v <-J..
+2 ..... ..S.. ..HO> vH>H< >-O>J
+1 .S7.. ^H>-7 ^-H-< H.>7. ^-HJ.
+0 ^-^.. |.H.. <Hv.. ^HJ.. S....
+0 ..... F^7.. SHH.. O<+-v <->vO
+0 F<7.. HS<7. <>F<. H+<J. .<J..
+0 .H>7. v<HJ. |Hv.. |SH.. <-<..
+1 .OvS> .vH>J .|>H. F>OH. vH->.
+2 ..S.. ..^Hv F<|.H H||.H .^>-v
+2 ..v7. ..<^. Fv<JS |LH.H >H<H<
+3 Fv... HL>O> vSHHJ |.H.. >-<O.
+0 >v7H< |H|<| ^+HH^ .<J.. .S...
+3 ..... F>->7 vS..| |.FH^ >HvH>
+0 ..^H> F>+HH LO<-^ ..SOH ...L>
+0 ..H.. F-v-< <-^7| S..^H ...L^
+1 .F<Hv .LH.H .^+>. .H<J. S<J..
+1 ...^> .vO|H .H<H^ .SH^| ...O>
+1 .<-7. SH7|. ^^<>. |H.H. vH-J.
+2 .v>7S H<H^H .|^-> .vJ.. .....
+2 .S.H< F>HO| |FH<^ vH>|. O^LJ.
+3 ....H v-vSv H.|.| <-<-< .....
+3 F<-<H >H7|. |F+^. L<vS. .....
+0 ^H<7. L>H>. .OH-O ..Sv< ...H.
+0 vHH<7 ^-vS| ..|.| H.|.| <-v-<
+0 <HH>. S.^+> ..L>H .FH<< .L^..
+3 O^7H. ^S<^7 H>OL> H|... >J...
+3 H.... v-vS. H.|.. v.>-v L-HHv
+0 ..><7 ..HFv ..vJ| ..H<H .H>JS
+1 >H<-> |.|.H HS^-^ O.FO. ..L>H
+3 .^-Hv FvS.| ^H-Hv |.... >H...
+1 v-<.. |S+>7 |.HH| ^H<<J .....
+2 <H.S. O>H>. .HJ|. F>Ov. <HvJ.
+2 ..... .F<7H S^LH| >H-<v L<...
+0 <-<H^ |.H.| ^-Jv> |..H. S....
+0 ..>v7 O.>H^ |.H>O vH<H< ..L<S
+0 ..... .F7.H F<>-v ^S..H L^HH<
+2 .F>-> HJH.| ^-<.| ..|SH ..L>^
+3 >>--^ |H.^J LHOH. .^H.. .OvS.
+2 .<^H7 .H|Hv .Hv7| S|L<J <<...
+2 vHvH< |..SH >H<<J |.F^. L>J..
+1 SH->7 .v7O> H-vv| ...Hv ...vO
+2 ..... H>S.. >+v.. H<H<. >H>J.
+1 ...Sv ....H v-H>v |.F-H L<>-<
+1 O->-> H.O.H vHH-< |.>.| >-JS^
+2 ..>H< ..HSH H.v<J v7|.. .L>..
+1 ^H<.H |Sv.| <-HHv ..v.| ..L^J
+3 .>H>S .|LH. F<.|O ^7.>v .O...
+2 ..>-< ..<H| .SHF^ .^+vH ..^H<
+3 ..... F->H. ^S|^< H.|.H LH<-<
+1 v->.. |.H.. vS^Hv vO.LO Lv...
+1 ..<-7 ..HF^ ..^v| ..^H> .SH^H
+2 SH>v> H||.| LH^H^ ..L>J .....
+0 .F<.. OvL>. ^HvS. HvH.. vOJ..
+0 v>7.. HH^-> vS|.H L-<.. .....
+3 .F>S. .|H-^ FHv.| v<7<H <J>J.
+0 ^7... O<-7. .LH<O ..|SH H-<-v
+3 ^7... HvS.. ^H^.. LvH.. .Hv..
+2 .F<^7 S^H.| >+^-J L^7.. ..<H.
+0 ..>-> .HSvH Ov>HJ L^H^. ..>O.
+3 .vHS. F<HvH v-J|< |.F+v L-vJ.
+2 ..... >HH>7 ^--Hv |S.|H ^J.>^
+1 .F7Fv .^H<H .|.H< .O..O S^--<
+3 v-S.. L>>>. .HH|. FH^|. L>H^.
+3 v-->. HF-<. >H.|. F^H<. ^S...
+3 <HH>O |^7O| ^H<S^ <-->J ...H.
+3 ..... ..Hv7 F^^Hv <+S.H .>--<
+0 .vH>. <+H^7 ^+v.| LHH-v ..S..
+2 <-<H. H.||. <OJv. <H^JS OvH-<
+1 SH>>7 ..H.| H.L<> v-7.| ..v->
+1 ...F^ ...|| ..SvH H..Lv ^-v->
+3 F^O.. H.... vS^7. H.Ov. <--v.
+2 ..... ..F>7 .S^H< H<+-< <->..
+0 .^HH> .H^7| .<J<^ ...SH .....
+1 H7>Hv |vHSv ||H.| O<LvO LJ.L<
+2 ..... F<->. ^<H|S |..^H <<HH>
+2 .^v.. .H|.. .F<Hv S||.| ^H^H<
+0 <7... vOF>. H-<O> <HH^H S..L^
+1 ..F-v .F>vv .|.LH .|SHv .vH>J
+`);
 
 /* ===== 2) OYUN MANTIĞI (ekranla ilgisi yok) ===== */
 const STEP = [[0, -1], [1, 0], [0, 1], [-1, 0]];
@@ -848,9 +996,7 @@ function solve(level) {
   return walk(sx, sy, level.start, new Map(), new Set(), new Set(), false);
 }
 
-/* ===== 3) YARIŞ MANTIĞI =====
-   Sunucu yoktur. Aynı "tohum" (seed) her telefonda aynı 5 bölümü verir. */
-const RACE_LENGTH = 5, SKIP_PENALTY = 60;
+/* ===== 3) ORTAK BÖLÜM SEÇİMİ VE KODLAR ===== */
 const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';     // karışan I, O, 0, 1 yok
 
 function hash(text) {
@@ -874,38 +1020,30 @@ function rotate(level) {
   return { ...level, start: (level.start + 1) % 4,
     map: level.map.map((_, y) => level.map.map((_, x) => { const c = level.map[n - 1 - x][y]; return TURN[c] || c; }).join('')) };
 }
-function raceLevels(seed) {
-  const rnd = randomFrom(seed), group = RACE_POOL.length / RACE_LENGTH;
-  return Array.from({ length: RACE_LENGTH }, (_, i) => {
-    let level = RACE_POOL[i * group + Math.floor(rnd() * group)];
-    for (let k = Math.floor(rnd() * 4); k > 0; k--) level = rotate(level);
-    return level;
-  });
+// Canlı yarışta oda kodu ve tur numarası iki telefonda da aynı bölümü verir; 120 tur boyunca tekrar etmez.
+function duelLevel(room, round) {
+  let level = DUEL_POOL[(hash(room) + round * 37) % DUEL_POOL.length];
+  for (let k = hash(room + round) % 4; k > 0; k--) level = rotate(level);
+  return level;
 }
-// İki kimlik + gün aynıysa tohum da aynıdır; kimin önce yapıştırdığı fark etmez.
-const seedForFriends = (a, b, day) => hash([a, b].sort().join('+') + day);
 
 const check = body => ALPHABET[hash(body) % 32];
 const cleanName = text => String(text).replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u2069]/g, '').trim().slice(0, 12);
-// Yarış: ZNC-kimlik-tohum-süre (süre 0 = davet). Günlük: ZNG-kimlik-gün-süre. Sona ~isim eklenir.
-function makeCode(kind, id, number, tenths, name = '') {
-  const body = `${id}-${number.toString(36)}-${tenths.toString(36)}`.toUpperCase();
-  return `${kind}-${body}-${check(kind === 'ZNC' ? body : kind + body)}` + (name ? '~' + encodeURIComponent(name) : '');
+// Günlük sonuç: ZNG-kimlik-gün-süre-kontrol. Canlı yarış odası: ZNO-kod. Sona ~isim eklenebilir.
+const withName = (code, name) => code + (name ? '~' + encodeURIComponent(name) : '');
+function makeCode(id, day, tenths, name = '') {
+  const body = `${id}-${day.toString(36)}-${tenths.toString(36)}`.toUpperCase();
+  return withName(`ZNG-${body}-${check('ZNG' + body)}`, name);
 }
-// Uzun bir mesajın veya bağlantının içinden de kimliği ya da kodu bulur.
+// Uzun bir mesajın veya bağlantının içinden de kodu bulur.
 function readCode(text) {
-  const m = text.match(/(ZN[CG])-(([A-Z2-9]{6})-([A-Z0-9]{1,7})-([A-Z0-9]{1,6}))-([A-Z2-9])(?:~([^\s]{1,120}))?/i);
-  if (m) {
-    const kind = m[1].toUpperCase(), number = parseInt(m[4], 36), tenths = parseInt(m[5], 36);
-    if (check((kind === 'ZNC' ? '' : kind) + m[2].toUpperCase()) !== m[6].toUpperCase() || number > 4294967295) return null;
-    let name = '';
-    try { name = cleanName(decodeURIComponent(m[7] || '')); } catch {}
-    const found = { id: m[3].toUpperCase(), name, tenths: tenths || undefined };
-    if (kind === 'ZNC') return { ...found, seed: number };
-    return tenths ? { ...found, day: number } : null;
-  }
-  const t = text.toUpperCase(), id = t.match(/ZN-([A-Z2-9]{6})(?![A-Z0-9])/) || t.trim().match(/^([A-Z2-9]{6})$/);
-  return id ? { id: id[1], name: '' } : null;
+  const nameOf = part => { try { return cleanName(decodeURIComponent(part || '')); } catch { return ''; } };
+  const room = text.match(/ZNO-([A-Z2-9]{6})(?![A-Z0-9])(?:~([^\s]{1,120}))?/i) || text.trim().match(/^([A-Z2-9]{6})$/i);
+  if (room) return { room: room[1].toUpperCase(), name: nameOf(room[2]) };
+  const m = text.match(/ZNG-(([A-Z2-9]{6})-([A-Z0-9]{1,7})-([A-Z0-9]{1,6}))-([A-Z2-9])(?:~([^\s]{1,120}))?/i);
+  if (!m || check('ZNG' + m[1].toUpperCase()) !== m[5].toUpperCase()) return null;
+  const tenths = parseInt(m[4], 36);
+  return tenths ? { id: m[2].toUpperCase(), name: nameOf(m[6]), day: parseInt(m[3], 36), tenths } : null;
 }
 const today = () => Math.floor(Date.now() / 86400000);     // bütün dünyada aynı gün numarası
 function dailyLevel(day) {
@@ -925,7 +1063,7 @@ const progress = load('zincir-ilerleme-2');
 let opened = clamp(progress.opened), index = Math.min(opened, clamp(progress.index));
 const saveProgress = () => store('zincir-ilerleme-2', { opened, index });
 
-const settings = { muted: false, music: true, vibration: true, streak: null, adFree: false, best: 0, races: {}, name: '', hints: null, daily: null, ...load('zincir-ayarlar') };
+const settings = { muted: false, music: true, vibration: true, streak: null, adFree: false, name: '', hints: null, daily: null, ...load('zincir-ayarlar') };
 const saveSettings = () => store('zincir-ayarlar', settings);
 if (!/^[A-Z2-9]{6}$/.test(settings.id || '')) {            // ilk açılışta kimlik üretilir
   settings.id = Array.from(crypto.getRandomValues(new Uint8Array(6)), n => ALPHABET[n % 32]).join('');
@@ -934,38 +1072,38 @@ if (!/^[A-Z2-9]{6}$/.test(settings.id || '')) {            // ilk açılışta k
 
 /* ===== DİLLER =====
    Her satır bir dil: kod | dilin kendi adı | KEYS sırasıyla yazılar. Yeni dil için bir satır eklemek yeterli. */
-const KEYS = 'play level race adfree ad start undo reset won next again soon failed out dead back loop retry skipAd skip cancel raceTitle yourId copy copied paste bad own join how solo soloText best leave stay quit done record win lose tie wait hint share shop1 shop2 shop3 ok buy lang sound menu daily dailyText yourName tip hintText watch invite inviteText inviteShare dailyShare ranking old world worldText joinWorld offline country locked tip1 tip2 tipPortal tipKey levels progress progressText streak music vibration settings'.split(' ');
+const KEYS = 'play level race adfree ad start undo reset won next again soon failed out dead back loop retry skipAd skip cancel raceTitle copy copied bad stay quit win lose shop1 shop2 shop3 ok buy lang sound menu daily dailyText yourName tip hintText watch invite dailyShare ranking old world worldText joinWorld offline country locked tip1 tip2 tipPortal tipKey levels progress progressText streak music vibration settings liveText roomCode joinRoom waiting you rival rematch askRematch rivalLeft rivalLost solution roomFull noNet liveShare leaveRace'.split(' ');
 const LANGS = Object.fromEntries(`
-tr|Türkçe|Oyna|Bölüm {n}|Arkadaşınla yarış|Reklamsız oyna|Reklam|Başlat|Geri al|Yeniden düzenle|Bölüm tamamlandı!|Sonraki bölüm|Tekrar oyna|Yeni bölüm yakında|Bölüm başarısız|Enerji oyun alanının dışına çıktı.|Enerji çıkmaz sokağa girdi.|Bir ok enerjiyi geri gönderdi.|Enerji aynı yolda dönüp duruyor.|Tekrar dene|Reklam izle, bölümü geç|Bölümü geç|Vazgeç|Yarış|Senin kimliğin:|Kopyala|Kopyalandı|Arkadaşının kimliğini veya yarış kodunu yapıştır:|Kimlik veya kod okunamadı. Eksiksiz kopyaladığından emin ol.|Bu senin kendi kimliğin. Arkadaşınınkini yapıştır.|Yarışa başla|İkiniz de birbirinizin kimliğini yapıştırınca aynı 5 bölüm gelir. En kısa sürede bitiren kazanır.|Kendinle yarış|Rastgele 5 zor bölüm, süreye karşı.|Rekorun:|Yarıştan çıkılsın mı? Süren silinir.|Devam et|Çık|Yarış bitti!|Yeni rekor!|Kazandın!|Rakibin kazandı|Berabere!|{id} sonucunu gönderince buraya yapıştır ve karşılaştır.|Arkadaşına gönder. Kodu yapıştırınca aynı bölümleri oynar ve süreleriniz karşılaştırılır.|{g} yarışında 5 bölümü {t} sürede bitirdim. Beni geçebilir misin? Kodum: {c}|Ana menüdeki reklam kalkar|Geçemediğin bölümü reklam izlemeden geçersin|Tek seferlik ödeme|Tamam|Satın al|Dil|Ses|Ana menü|Günlük bölüm|Her gün herkese aynı bölüm. Süre bir kez başlar ve durmaz.|Adın:|İpucu|Bir ok doğru yönüne döner ve sabitlenir.|Reklam izle|Arkadaşını davet et|Bağlantıyı gönder, ikiniz de aynı 5 bölümü oynayın.|{g} oyununda benimle yarış! 5 bölüm, en hızlı olan kazanır: {l}|{g} günlük bölümünü {t} sürede çözdüm. Sen ne kadar sürede çözersin? {l}|Arkadaş sıralaması|Bu sonuç başka bir güne ait.|Dünya sıralaması|Adın, ülken ve süren herkese görünür. Gerçek adın yerine takma ad kullan.|Sıralamaya katıl|Sıralamaya ulaşılamadı. İnterneti kontrol edip tekrar dene.|Ülken:|Kapı kilitli: önce anahtarı al.|Sarı oka dokun, sonra Başlat'a bas.|Enerjiyi bütün hedeflere ulaştır. Her oka en çok 2 kez dokunabilirsin.|Yeni: Portal! Bir portala giren enerji diğerinden aynı yönde çıkar.|Yeni: Kapı! Enerji önce anahtardan geçerse kapı açılır.|Bölümler|İlerleme kodu|Bu kodu başka bir cihazda yapıştır, kaldığın bölümden devam et.|Seri: {n}|Müzik|Titreşim|Ayarlar
-en|English|Play|Level {n}|Race a friend|Play ad-free|Ad|Start|Undo|Reset|Level complete!|Next level|Play again|New levels coming soon|Level failed|The energy left the board.|The energy hit a dead end.|An arrow sent the energy back.|The energy is stuck in a loop.|Try again|Watch an ad to skip level|Skip level|Cancel|Race|Your ID:|Copy|Copied|Paste your friend's ID or race code:|Couldn't read that ID or code. Make sure you copied all of it.|That's your own ID. Paste your friend's.|Start race|When you both paste each other's ID, you get the same 5 levels. The fastest time wins.|Race yourself|5 random hard levels against the clock.|Your best:|Leave the race? Your time will be lost.|Keep going|Leave|Race finished!|New record!|You win!|Your rival wins|It's a tie!|When {id} sends a result, paste it here to compare.|Send it to your friend. When they paste the code, they play the same levels and your times are compared.|I finished 5 levels in {t} in a {g} race. Can you beat me? My code: {c}|Removes the ad on the main menu|Skip levels without watching ads|One-time payment|OK|Buy|Language|Sound|Main menu|Daily level|The same level for everyone, every day. The clock starts once and doesn't stop.|Your name:|Hint|One arrow turns the right way and locks.|Watch ad|Invite a friend|Send the link and you both play the same 5 levels.|Race me in {g}! 5 levels, fastest wins: {l}|I solved today's {g} level in {t}. How fast can you do it? {l}|Friends ranking|This result is from another day.|World ranking|Your name, country and time are visible to everyone. Use a nickname, not your real name.|Join the ranking|Couldn't reach the ranking. Check your internet and try again.|Your country:|The door is locked: get the key first.|Tap the yellow arrow, then press Start.|Send the energy to every target. You can tap each arrow up to 2 times.|New: Portals! Energy that enters one portal leaves the other in the same direction.|New: Doors! A door opens once the energy passes through the key.|Levels|Progress code|Paste this code on another device to continue where you left off.|Streak: {n}|Music|Vibration|Settings
-de|Deutsch|Spielen|Level {n}|Freunde herausfordern|Werbefrei spielen|Werbung|Start|Zurück|Neu ordnen|Level geschafft!|Nächstes Level|Nochmal spielen|Neue Level folgen bald|Level verloren|Die Energie hat das Spielfeld verlassen.|Die Energie ist in einer Sackgasse gelandet.|Ein Pfeil hat die Energie zurückgeschickt.|Die Energie läuft im Kreis.|Nochmal versuchen|Werbung ansehen und Level überspringen|Level überspringen|Abbrechen|Rennen|Deine ID:|Kopieren|Kopiert|Füge die ID oder den Renncode deines Freundes ein:|ID oder Code nicht lesbar. Hast du alles kopiert?|Das ist deine eigene ID. Füge die deines Freundes ein.|Rennen starten|Wenn ihr gegenseitig eure IDs einfügt, bekommt ihr dieselben 5 Level. Die schnellste Zeit gewinnt.|Gegen dich selbst|5 zufällige schwere Level gegen die Uhr.|Deine Bestzeit:|Rennen verlassen? Deine Zeit geht verloren.|Weiterspielen|Verlassen|Rennen beendet!|Neuer Rekord!|Gewonnen!|Dein Gegner gewinnt|Unentschieden!|Wenn {id} ein Ergebnis schickt, füge es hier zum Vergleich ein.|Schick es deinem Freund. Mit dem Code spielt er dieselben Level und eure Zeiten werden verglichen.|Ich habe 5 Level im {g}-Rennen in {t} geschafft. Schlägst du mich? Mein Code: {c}|Keine Werbung mehr im Hauptmenü|Level ohne Werbung überspringen|Einmalige Zahlung|OK|Kaufen|Sprache|Ton|Hauptmenü|Tageslevel|Jeden Tag dasselbe Level für alle. Die Uhr startet einmal und hält nicht an.|Dein Name:|Tipp|Ein Pfeil dreht sich richtig und bleibt fest.|Werbung ansehen|Freund einladen|Schick den Link und ihr spielt beide dieselben 5 Level.|Tritt in {g} gegen mich an! 5 Level, der Schnellste gewinnt: {l}|Ich habe das Tageslevel in {g} in {t} gelöst. Wie schnell bist du? {l}|Freunde-Rangliste|Dieses Ergebnis ist von einem anderen Tag.|Weltrangliste|Name, Land und Zeit sind für alle sichtbar. Nutze einen Spitznamen, nicht deinen echten Namen.|In die Rangliste|Rangliste nicht erreichbar. Prüfe dein Internet und versuche es erneut.|Dein Land:|Die Tür ist verschlossen: Hol zuerst den Schlüssel.|Tippe auf den gelben Pfeil und dann auf Start.|Bring die Energie zu allen Zielen. Jeden Pfeil kannst du bis zu 2-mal antippen.|Neu: Portale! Energie, die in ein Portal fließt, kommt aus dem anderen in gleicher Richtung heraus.|Neu: Türen! Eine Tür öffnet sich, sobald die Energie durch den Schlüssel fließt.|Level|Fortschrittscode|Füge diesen Code auf einem anderen Gerät ein, um dort weiterzuspielen.|Serie: {n}|Musik|Vibration|Einstellungen
-fr|Français|Jouer|Niveau {n}|Défier un ami|Jouer sans pub|Pub|Démarrer|Annuler|Réinitialiser|Niveau réussi !|Niveau suivant|Rejouer|Nouveaux niveaux bientôt|Niveau raté|L'énergie est sortie du plateau.|L'énergie est arrivée dans une impasse.|Une flèche a renvoyé l'énergie en arrière.|L'énergie tourne en rond.|Réessayer|Voir une pub et passer le niveau|Passer le niveau|Abandonner|Course|Ton identifiant :|Copier|Copié|Colle l'identifiant ou le code de course de ton ami :|Identifiant ou code illisible. Vérifie que tu as tout copié.|C'est ton propre identifiant. Colle celui de ton ami.|Lancer la course|Quand vous collez chacun l'identifiant de l'autre, vous avez les 5 mêmes niveaux. Le plus rapide gagne.|Course en solo|5 niveaux difficiles au hasard contre la montre.|Ton record :|Quitter la course ? Ton temps sera perdu.|Continuer|Quitter|Course terminée !|Nouveau record !|Gagné !|Ton rival a gagné|Égalité !|Quand {id} t'envoie son résultat, colle-le ici pour comparer.|Envoie-le à ton ami. Avec le code, il joue les mêmes niveaux et vos temps sont comparés.|J'ai fini 5 niveaux en {t} dans une course {g}. Tu peux me battre ? Mon code : {c}|Plus de pub dans le menu principal|Passe les niveaux sans regarder de pub|Paiement unique|OK|Acheter|Langue|Son|Menu principal|Niveau du jour|Le même niveau pour tous, chaque jour. Le chrono démarre une fois et ne s'arrête pas.|Ton nom :|Indice|Une flèche se tourne dans le bon sens et se bloque.|Voir une pub|Inviter un ami|Envoie le lien et vous jouez tous les deux les 5 mêmes niveaux.|Affronte-moi dans {g} ! 5 niveaux, le plus rapide gagne : {l}|J'ai résolu le niveau du jour de {g} en {t}. Et toi ? {l}|Classement des amis|Ce résultat date d'un autre jour.|Classement mondial|Ton nom, ton pays et ton temps sont visibles par tous. Utilise un pseudo, pas ton vrai nom.|Rejoindre le classement|Classement inaccessible. Vérifie ta connexion et réessaie.|Ton pays :|La porte est verrouillée : prends d'abord la clé.|Touche la flèche jaune, puis appuie sur Démarrer.|Envoie l'énergie vers toutes les cibles. Tu peux toucher chaque flèche 2 fois au plus.|Nouveau : les portails ! L'énergie entre dans l'un et sort de l'autre dans la même direction.|Nouveau : les portes ! Une porte s'ouvre quand l'énergie passe par la clé.|Niveaux|Code de progression|Colle ce code sur un autre appareil pour reprendre où tu en étais.|Série : {n}|Musique|Vibration|Réglages
-es|Español|Jugar|Nivel {n}|Reta a un amigo|Jugar sin anuncios|Anuncio|Iniciar|Deshacer|Reiniciar|¡Nivel completado!|Siguiente nivel|Jugar otra vez|Pronto habrá más niveles|Nivel fallido|La energía salió del tablero.|La energía llegó a un callejón sin salida.|Una flecha devolvió la energía.|La energía da vueltas sin parar.|Reintentar|Ver un anuncio y saltar nivel|Saltar nivel|Cancelar|Carrera|Tu ID:|Copiar|Copiado|Pega el ID o el código de carrera de tu amigo:|No se pudo leer el ID o el código. Comprueba que lo copiaste entero.|Ese es tu propio ID. Pega el de tu amigo.|Empezar carrera|Si cada uno pega el ID del otro, os tocan los mismos 5 niveles. Gana el tiempo más rápido.|Compite contra ti|5 niveles difíciles al azar contrarreloj.|Tu récord:|¿Salir de la carrera? Perderás tu tiempo.|Seguir|Salir|¡Carrera terminada!|¡Nuevo récord!|¡Has ganado!|Gana tu rival|¡Empate!|Cuando {id} te envíe su resultado, pégalo aquí para comparar.|Envíaselo a tu amigo. Con el código jugará los mismos niveles y se compararán vuestros tiempos.|Terminé 5 niveles en {t} en una carrera de {g}. ¿Puedes superarme? Mi código: {c}|Sin anuncio en el menú principal|Salta niveles sin ver anuncios|Pago único|Aceptar|Comprar|Idioma|Sonido|Menú principal|Nivel del día|El mismo nivel para todos, cada día. El reloj empieza una vez y no se detiene.|Tu nombre:|Pista|Una flecha gira a su dirección correcta y se bloquea.|Ver anuncio|Invitar a un amigo|Envía el enlace y ambos jugaréis los mismos 5 niveles.|¡Compite conmigo en {g}! 5 niveles, gana el más rápido: {l}|Resolví el nivel del día de {g} en {t}. ¿Cuánto tardas tú? {l}|Ranking de amigos|Este resultado es de otro día.|Ranking mundial|Tu nombre, tu país y tu tiempo son visibles para todos. Usa un apodo, no tu nombre real.|Entrar en el ranking|No se pudo abrir el ranking. Revisa tu internet e inténtalo de nuevo.|Tu país:|La puerta está cerrada: consigue antes la llave.|Toca la flecha amarilla y luego pulsa Iniciar.|Lleva la energía a todos los objetivos. Puedes tocar cada flecha hasta 2 veces.|Nuevo: ¡portales! La energía entra por uno y sale por el otro en la misma dirección.|Nuevo: ¡puertas! Una puerta se abre cuando la energía pasa por la llave.|Niveles|Código de progreso|Pega este código en otro dispositivo para seguir donde lo dejaste.|Racha: {n}|Música|Vibración|Ajustes
-pt|Português|Jogar|Nível {n}|Desafie um amigo|Jogar sem anúncios|Anúncio|Iniciar|Desfazer|Reiniciar|Nível concluído!|Próximo nível|Jogar de novo|Novos níveis em breve|Nível falhou|A energia saiu do tabuleiro.|A energia chegou a um beco sem saída.|Uma seta mandou a energia de volta.|A energia está andando em círculos.|Tentar de novo|Ver um anúncio e pular o nível|Pular nível|Cancelar|Corrida|Seu ID:|Copiar|Copiado|Cole o ID ou o código de corrida do seu amigo:|Não foi possível ler o ID ou o código. Confira se copiou tudo.|Esse é o seu próprio ID. Cole o do seu amigo.|Começar corrida|Quando cada um cola o ID do outro, vocês recebem os mesmos 5 níveis. Vence o tempo mais rápido.|Corrida solo|5 níveis difíceis aleatórios contra o relógio.|Seu recorde:|Sair da corrida? Seu tempo será perdido.|Continuar|Sair|Corrida concluída!|Novo recorde!|Você venceu!|Seu rival venceu|Empate!|Quando {id} enviar o resultado, cole aqui para comparar.|Envie para seu amigo. Com o código, ele joga os mesmos níveis e os tempos são comparados.|Terminei 5 níveis em {t} em uma corrida de {g}. Consegue me vencer? Meu código: {c}|Remove o anúncio do menu principal|Pule níveis sem ver anúncios|Pagamento único|OK|Comprar|Idioma|Som|Menu principal|Nível do dia|O mesmo nível para todos, todos os dias. O relógio começa uma vez e não para.|Seu nome:|Dica|Uma seta vira para o lado certo e fica travada.|Ver anúncio|Convidar um amigo|Envie o link e vocês dois jogam os mesmos 5 níveis.|Corra contra mim no {g}! 5 níveis, o mais rápido vence: {l}|Resolvi o nível do dia do {g} em {t}. E você, em quanto tempo? {l}|Ranking de amigos|Este resultado é de outro dia.|Ranking mundial|Seu nome, país e tempo ficam visíveis para todos. Use um apelido, não seu nome real.|Entrar no ranking|Não foi possível abrir o ranking. Verifique a internet e tente de novo.|Seu país:|A porta está trancada: pegue a chave primeiro.|Toque na seta amarela e depois em Iniciar.|Leve a energia a todos os alvos. Você pode tocar em cada seta até 2 vezes.|Novo: portais! A energia entra em um e sai do outro na mesma direção.|Novo: portas! Uma porta se abre quando a energia passa pela chave.|Níveis|Código de progresso|Cole este código em outro aparelho para continuar de onde parou.|Sequência: {n}|Música|Vibração|Configurações
-it|Italiano|Gioca|Livello {n}|Sfida un amico|Gioca senza pubblicità|Pubblicità|Avvia|Annulla|Ricomincia|Livello completato!|Livello successivo|Gioca ancora|Nuovi livelli in arrivo|Livello fallito|L'energia è uscita dal tabellone.|L'energia è finita in un vicolo cieco.|Una freccia ha rimandato indietro l'energia.|L'energia gira in tondo.|Riprova|Guarda una pubblicità e salta il livello|Salta livello|Annulla|Gara|Il tuo ID:|Copia|Copiato|Incolla l'ID o il codice gara del tuo amico:|ID o codice non leggibile. Controlla di averlo copiato tutto.|Questo è il tuo ID. Incolla quello del tuo amico.|Inizia la gara|Se ognuno incolla l'ID dell'altro, avrete gli stessi 5 livelli. Vince il tempo migliore.|Gara in solitaria|5 livelli difficili casuali contro il tempo.|Il tuo record:|Uscire dalla gara? Perderai il tuo tempo.|Continua|Esci|Gara finita!|Nuovo record!|Hai vinto!|Ha vinto il tuo rivale|Pareggio!|Quando {id} ti invia il risultato, incollalo qui per confrontarlo.|Invialo al tuo amico. Con il codice giocherà gli stessi livelli e i vostri tempi saranno confrontati.|Ho finito 5 livelli in {t} in una gara di {g}. Riesci a battermi? Il mio codice: {c}|Niente pubblicità nel menu principale|Salta i livelli senza guardare pubblicità|Pagamento unico|OK|Acquista|Lingua|Audio|Menu principale|Livello del giorno|Lo stesso livello per tutti, ogni giorno. Il tempo parte una volta e non si ferma.|Il tuo nome:|Aiuto|Una freccia si gira nel verso giusto e si blocca.|Guarda pubblicità|Invita un amico|Invia il link e giocherete entrambi gli stessi 5 livelli.|Sfidami in {g}! 5 livelli, vince il più veloce: {l}|Ho risolto il livello del giorno di {g} in {t}. Tu quanto ci metti? {l}|Classifica amici|Questo risultato è di un altro giorno.|Classifica mondiale|Nome, paese e tempo sono visibili a tutti. Usa un soprannome, non il tuo vero nome.|Entra in classifica|Classifica non raggiungibile. Controlla la connessione e riprova.|Il tuo paese:|La porta è chiusa: prendi prima la chiave.|Tocca la freccia gialla, poi premi Avvia.|Porta l'energia a tutti i bersagli. Puoi toccare ogni freccia fino a 2 volte.|Novità: i portali! L'energia entra in uno ed esce dall'altro nella stessa direzione.|Novità: le porte! Una porta si apre quando l'energia passa dalla chiave.|Livelli|Codice progressi|Incolla questo codice su un altro dispositivo per riprendere da dove eri.|Serie: {n}|Musica|Vibrazione|Impostazioni
-nl|Nederlands|Spelen|Level {n}|Daag een vriend uit|Speel zonder reclame|Reclame|Start|Ongedaan|Opnieuw|Level gehaald!|Volgend level|Nog een keer|Binnenkort nieuwe levels|Level mislukt|De energie is van het bord gegaan.|De energie liep dood.|Een pijl stuurde de energie terug.|De energie draait rondjes.|Probeer opnieuw|Bekijk reclame en sla level over|Level overslaan|Annuleren|Race|Jouw ID:|Kopiëren|Gekopieerd|Plak de ID of racecode van je vriend:|ID of code niet leesbaar. Controleer of je alles hebt gekopieerd.|Dit is je eigen ID. Plak die van je vriend.|Start race|Als jullie elkaars ID plakken, krijgen jullie dezelfde 5 levels. De snelste tijd wint.|Race tegen jezelf|5 willekeurige moeilijke levels tegen de klok.|Jouw record:|Race verlaten? Je tijd gaat verloren.|Doorgaan|Verlaten|Race voorbij!|Nieuw record!|Je wint!|Je rivaal wint|Gelijkspel!|Als {id} een resultaat stuurt, plak het hier om te vergelijken.|Stuur het naar je vriend. Met de code speelt die dezelfde levels en worden jullie tijden vergeleken.|Ik heb 5 levels in {t} gehaald in een {g}-race. Kun jij me verslaan? Mijn code: {c}|Geen reclame meer in het hoofdmenu|Sla levels over zonder reclame|Eenmalige betaling|OK|Kopen|Taal|Geluid|Hoofdmenu|Level van de dag|Elke dag hetzelfde level voor iedereen. De klok start één keer en stopt niet.|Jouw naam:|Hint|Eén pijl draait de goede kant op en zit vast.|Bekijk reclame|Vriend uitnodigen|Stuur de link en jullie spelen allebei dezelfde 5 levels.|Race tegen mij in {g}! 5 levels, de snelste wint: {l}|Ik heb het level van de dag in {g} opgelost in {t}. Hoe snel ben jij? {l}|Ranglijst van vrienden|Dit resultaat is van een andere dag.|Wereldranglijst|Je naam, land en tijd zijn voor iedereen zichtbaar. Gebruik een bijnaam, niet je echte naam.|Doe mee|Ranglijst niet bereikbaar. Controleer je internet en probeer het opnieuw.|Jouw land:|De deur is op slot: pak eerst de sleutel.|Tik op de gele pijl en druk dan op Start.|Breng de energie naar alle doelen. Je kunt elke pijl maximaal 2 keer aantikken.|Nieuw: portalen! Energie die in het ene portaal gaat, komt in dezelfde richting uit het andere.|Nieuw: deuren! Een deur gaat open zodra de energie door de sleutel gaat.|Levels|Voortgangscode|Plak deze code op een ander apparaat om daar verder te gaan.|Reeks: {n}|Muziek|Trillen|Instellingen
-pl|Polski|Graj|Poziom {n}|Ścigaj się ze znajomym|Graj bez reklam|Reklama|Start|Cofnij|Od nowa|Poziom ukończony!|Następny poziom|Zagraj ponownie|Nowe poziomy wkrótce|Poziom nieudany|Energia opuściła planszę.|Energia trafiła w ślepy zaułek.|Strzałka zawróciła energię.|Energia krąży w kółko.|Spróbuj ponownie|Obejrzyj reklamę i pomiń poziom|Pomiń poziom|Anuluj|Wyścig|Twój identyfikator:|Kopiuj|Skopiowano|Wklej identyfikator lub kod wyścigu znajomego:|Nie udało się odczytać identyfikatora lub kodu. Sprawdź, czy został skopiowany w całości.|To twój własny identyfikator. Wklej identyfikator znajomego.|Rozpocznij wyścig|Gdy wkleicie nawzajem swoje identyfikatory, dostaniecie te same 5 poziomów. Wygrywa najkrótszy czas.|Wyścig solo|5 losowych trudnych poziomów na czas.|Twój rekord:|Opuścić wyścig? Twój czas przepadnie.|Graj dalej|Wyjdź|Koniec wyścigu!|Nowy rekord!|Wygrywasz!|Wygrywa rywal|Remis!|Gdy {id} wyśle wynik, wklej go tutaj, aby porównać.|Wyślij znajomemu. Po wklejeniu kodu zagra te same poziomy, a wasze czasy zostaną porównane.|Mam ukończone 5 poziomów w wyścigu {g}, czas: {t}. Pobijesz mnie? Mój kod: {c}|Bez reklamy w menu głównym|Pomijaj poziomy bez oglądania reklam|Jednorazowa płatność|OK|Kup|Język|Dźwięk|Menu główne|Poziom dnia|Codziennie ten sam poziom dla wszystkich. Zegar rusza raz i się nie zatrzymuje.|Twoje imię:|Podpowiedź|Jedna strzałka obróci się we właściwą stronę i zablokuje.|Obejrzyj reklamę|Zaproś znajomego|Wyślij link, a oboje zagracie te same 5 poziomów.|Ścigaj się ze mną w {g}! 5 poziomów, wygrywa najszybszy: {l}|Poziom dnia w {g} rozwiązany, mój czas: {t}. A twój? {l}|Ranking znajomych|Ten wynik jest z innego dnia.|Ranking światowy|Twoja nazwa, kraj i czas są widoczne dla wszystkich. Użyj pseudonimu, nie prawdziwego imienia.|Dołącz do rankingu|Brak połączenia z rankingiem. Sprawdź internet i spróbuj ponownie.|Twój kraj:|Drzwi są zamknięte: najpierw zdobądź klucz.|Dotknij żółtej strzałki, potem naciśnij Start.|Doprowadź energię do wszystkich celów. Każdą strzałkę możesz dotknąć najwyżej 2 razy.|Nowość: portale! Energia wchodzi w jeden i wychodzi z drugiego w tym samym kierunku.|Nowość: drzwi! Otwierają się, gdy energia przejdzie przez klucz.|Poziomy|Kod postępu|Wklej ten kod na innym urządzeniu, aby grać dalej od tego miejsca.|Seria: {n}|Muzyka|Wibracje|Ustawienia
-ro|Română|Joacă|Nivelul {n}|Provoacă un prieten|Joacă fără reclame|Reclamă|Start|Anulează|Resetează|Nivel terminat!|Nivelul următor|Joacă din nou|Niveluri noi în curând|Nivel ratat|Energia a ieșit de pe tablă.|Energia a ajuns într-o fundătură.|O săgeată a trimis energia înapoi.|Energia se învârte în cerc.|Încearcă din nou|Vezi o reclamă și sari nivelul|Sari nivelul|Renunță|Cursă|ID-ul tău:|Copiază|Copiat|Lipește ID-ul sau codul de cursă al prietenului:|ID-ul sau codul nu a putut fi citit. Verifică dacă l-ai copiat complet.|Acesta este ID-ul tău. Lipește-l pe al prietenului.|Începe cursa|Când fiecare lipește ID-ul celuilalt, primiți aceleași 5 niveluri. Câștigă cel mai bun timp.|Cursă solo|5 niveluri grele la întâmplare, contra cronometru.|Recordul tău:|Părăsești cursa? Timpul tău se pierde.|Continuă|Ieși|Cursă încheiată!|Record nou!|Ai câștigat!|Rivalul a câștigat|Egalitate!|Când {id} trimite rezultatul, lipește-l aici pentru comparație.|Trimite-l prietenului. Cu acest cod joacă aceleași niveluri și timpii voștri sunt comparați.|Am terminat 5 niveluri în {t} într-o cursă {g}. Mă poți întrece? Codul meu: {c}|Fără reclamă în meniul principal|Sari niveluri fără reclame|Plată unică|OK|Cumpără|Limbă|Sunet|Meniu principal|Nivelul zilei|Același nivel pentru toți, în fiecare zi. Cronometrul pornește o dată și nu se oprește.|Numele tău:|Indiciu|O săgeată se întoarce corect și se blochează.|Vezi reclama|Invită un prieten|Trimite linkul și jucați amândoi aceleași 5 niveluri.|Întrece-te cu mine în {g}! 5 niveluri, câștigă cel mai rapid: {l}|Am rezolvat nivelul zilei din {g} în {t}. Tu cât faci? {l}|Clasamentul prietenilor|Acest rezultat este din altă zi.|Clasament mondial|Numele, țara și timpul tău sunt vizibile tuturor. Folosește o poreclă, nu numele real.|Intră în clasament|Clasamentul nu poate fi accesat. Verifică internetul și încearcă din nou.|Țara ta:|Ușa este încuiată: ia mai întâi cheia.|Atinge săgeata galbenă, apoi apasă Start.|Trimite energia la toate țintele. Poți atinge fiecare săgeată de cel mult 2 ori.|Nou: portaluri! Energia intră într-unul și iese din celălalt în aceeași direcție.|Nou: uși! O ușă se deschide când energia trece prin cheie.|Niveluri|Cod de progres|Lipește acest cod pe alt dispozitiv ca să continui de unde ai rămas.|Serie: {n}|Muzică|Vibrații|Setări
-cs|Čeština|Hrát|Úroveň {n}|Závod s kamarádem|Hrát bez reklam|Reklama|Start|Zpět|Znovu uspořádat|Úroveň dokončena!|Další úroveň|Hrát znovu|Nové úrovně již brzy|Úroveň se nezdařila|Energie opustila herní plochu.|Energie skončila ve slepé uličce.|Šipka poslala energii zpět.|Energie se točí v kruhu.|Zkusit znovu|Zhlédnout reklamu a přeskočit úroveň|Přeskočit úroveň|Zrušit|Závod|Tvoje ID:|Kopírovat|Zkopírováno|Vlož ID nebo závodní kód kamaráda:|ID nebo kód nelze přečíst. Zkontroluj, že je zkopírovaný celý.|To je tvoje vlastní ID. Vlož ID kamaráda.|Začít závod|Když si navzájem vložíte svá ID, dostanete stejných 5 úrovní. Vyhrává nejrychlejší čas.|Závod se sebou|5 náhodných těžkých úrovní na čas.|Tvůj rekord:|Opustit závod? Tvůj čas se ztratí.|Pokračovat|Odejít|Konec závodu!|Nový rekord!|Vyhráváš!|Vyhrává soupeř|Remíza!|Až {id} pošle výsledek, vlož ho sem a porovnej.|Pošli to kamarádovi. S kódem zahraje stejné úrovně a vaše časy se porovnají.|Mám hotových 5 úrovní v závodě {g}, čas: {t}. Překonáš mě? Můj kód: {c}|Bez reklamy v hlavním menu|Přeskakování úrovní bez reklam|Jednorázová platba|OK|Koupit|Jazyk|Zvuk|Hlavní menu|Úroveň dne|Každý den stejná úroveň pro všechny. Čas se spustí jednou a nezastaví se.|Tvoje jméno:|Nápověda|Jedna šipka se otočí správně a zamkne se.|Zhlédnout reklamu|Pozvat kamaráda|Pošli odkaz a oba budete hrát stejných 5 úrovní.|Závoď se mnou v {g}! 5 úrovní, vyhrává nejrychlejší: {l}|Úroveň dne v {g} vyřešena, můj čas: {t}. Jak rychle to dáš ty? {l}|Žebříček kamarádů|Tento výsledek je z jiného dne.|Světový žebříček|Tvoje jméno, zemi a čas uvidí všichni. Použij přezdívku, ne skutečné jméno.|Zapojit se|Žebříček není dostupný. Zkontroluj internet a zkus to znovu.|Tvoje země:|Dveře jsou zamčené: nejdřív získej klíč.|Klepni na žlutou šipku a pak na Start.|Doveď energii ke všem cílům. Na každou šipku můžeš klepnout nejvýš 2krát.|Novinka: portály! Energie vejde do jednoho a vyjde z druhého stejným směrem.|Novinka: dveře! Otevřou se, když energie projde klíčem.|Úrovně|Kód postupu|Vlož tento kód na jiném zařízení a pokračuj tam, kde jsi teď.|Série: {n}|Hudba|Vibrace|Nastavení
-hu|Magyar|Játék|{n}. szint|Verseny baráttal|Játék reklám nélkül|Reklám|Indítás|Vissza|Újrakezdés|Szint teljesítve!|Következő szint|Újrajátszás|Hamarosan új szintek|Sikertelen szint|Az energia elhagyta a pályát.|Az energia zsákutcába jutott.|Egy nyíl visszaküldte az energiát.|Az energia körbe-körbe jár.|Próbáld újra|Reklám megnézése és szint átugrása|Szint átugrása|Mégse|Verseny|Azonosítód:|Másolás|Másolva|Illeszd be a barátod azonosítóját vagy versenykódját:|Az azonosító vagy a kód nem olvasható. Ellenőrizd, hogy a teljeset másoltad-e.|Ez a saját azonosítód. A barátodét illeszd be.|Verseny indítása|Ha beillesztitek egymás azonosítóját, ugyanazt az 5 szintet kapjátok. A leggyorsabb idő nyer.|Verseny önmagaddal|5 véletlenszerű nehéz szint időre.|Rekordod:|Kilépsz a versenyből? Az időd elvész.|Folytatás|Kilépés|Vége a versenynek!|Új rekord!|Nyertél!|Az ellenfeled nyert|Döntetlen!|Ha {id} elküldi az eredményét, illeszd be ide az összehasonlításhoz.|Küldd el a barátodnak. A kóddal ugyanazokat a szinteket játssza, és összevetjük az időtöket.|5 szintet teljesítettem egy {g} versenyen, időm: {t}. Le tudsz győzni? Kódom: {c}|Nincs reklám a főmenüben|Szintek átugrása reklám nélkül|Egyszeri fizetés|OK|Vásárlás|Nyelv|Hang|Főmenü|Napi szint|Minden nap ugyanaz a szint mindenkinek. Az óra egyszer indul, és nem áll meg.|Neved:|Tipp|Egy nyíl a jó irányba fordul, és rögzül.|Reklám megnézése|Barát meghívása|Küldd el a linket, és mindketten ugyanazt az 5 szintet játsszátok.|Versenyezz velem a {g} játékban! 5 szint, a leggyorsabb nyer: {l}|A {g} napi szintjét megoldottam, időm: {t}. Te milyen gyors vagy? {l}|Barátok ranglistája|Ez az eredmény egy másik napról való.|Világranglista|A neved, az országod és az időd mindenki számára látható. Becenevet használj, ne a valódi neved.|Felkerülök a listára|A ranglista nem érhető el. Ellenőrizd az internetet, és próbáld újra.|Országod:|Az ajtó zárva van: előbb szerezd meg a kulcsot.|Koppints a sárga nyílra, majd az Indítás gombra.|Juttasd el az energiát minden célhoz. Minden nyílra legfeljebb 2-szer koppinthatsz.|Új: portálok! Az energia az egyikbe belép, a másikból ugyanabba az irányba lép ki.|Új: ajtók! Az ajtó kinyílik, ha az energia áthalad a kulcson.|Szintek|Haladási kód|Illeszd be ezt a kódot egy másik eszközön, és folytasd onnan, ahol tartasz.|Sorozat: {n}|Zene|Rezgés|Beállítások
-el|Ελληνικά|Παίξε|Επίπεδο {n}|Αγώνας με φίλο|Χωρίς διαφημίσεις|Διαφήμιση|Έναρξη|Αναίρεση|Επαναφορά|Το επίπεδο ολοκληρώθηκε!|Επόμενο επίπεδο|Παίξε ξανά|Νέα επίπεδα σύντομα|Αποτυχία|Η ενέργεια βγήκε από το ταμπλό.|Η ενέργεια έφτασε σε αδιέξοδο.|Ένα βέλος έστειλε πίσω την ενέργεια.|Η ενέργεια κάνει κύκλους.|Δοκίμασε ξανά|Δες διαφήμιση και προσπέρασε το επίπεδο|Προσπέραση επιπέδου|Άκυρο|Αγώνας|Το ID σου:|Αντιγραφή|Αντιγράφηκε|Επικόλλησε το ID ή τον κωδικό αγώνα του φίλου σου:|Το ID ή ο κωδικός δεν διαβάζεται. Βεβαιώσου ότι τα αντέγραψες όλα.|Αυτό είναι το δικό σου ID. Επικόλλησε του φίλου σου.|Ξεκίνα τον αγώνα|Όταν επικολλήσετε ο ένας το ID του άλλου, παίρνετε τα ίδια 5 επίπεδα. Κερδίζει ο ταχύτερος χρόνος.|Αγώνας με τον εαυτό σου|5 τυχαία δύσκολα επίπεδα με χρονόμετρο.|Το ρεκόρ σου:|Έξοδος από τον αγώνα; Ο χρόνος σου θα χαθεί.|Συνέχεια|Έξοδος|Τέλος αγώνα!|Νέο ρεκόρ!|Κέρδισες!|Κέρδισε ο αντίπαλος|Ισοπαλία!|Όταν στείλει αποτέλεσμα ο παίκτης {id}, επικόλλησέ το εδώ για σύγκριση.|Στείλ' το στον φίλο σου. Με τον κωδικό παίζει τα ίδια επίπεδα και συγκρίνονται οι χρόνοι σας.|Τελείωσα 5 επίπεδα σε {t} σε αγώνα {g}. Μπορείς να με νικήσεις; Ο κωδικός μου: {c}|Χωρίς διαφήμιση στο κύριο μενού|Προσπέρασε επίπεδα χωρίς διαφημίσεις|Εφάπαξ πληρωμή|OK|Αγορά|Γλώσσα|Ήχος|Κύριο μενού|Επίπεδο ημέρας|Κάθε μέρα το ίδιο επίπεδο για όλους. Ο χρόνος ξεκινά μία φορά και δεν σταματά.|Το όνομά σου:|Βοήθεια|Ένα βέλος γυρίζει σωστά και κλειδώνει.|Δες διαφήμιση|Κάλεσε έναν φίλο|Στείλε τον σύνδεσμο και παίζετε και οι δύο τα ίδια 5 επίπεδα.|Παίξε εναντίον μου στο {g}! 5 επίπεδα, κερδίζει ο ταχύτερος: {l}|Έλυσα το επίπεδο ημέρας του {g} σε {t}. Εσύ πόσο γρήγορα το λύνεις; {l}|Κατάταξη φίλων|Αυτό το αποτέλεσμα είναι από άλλη μέρα.|Παγκόσμια κατάταξη|Το όνομα, η χώρα και ο χρόνος σου φαίνονται σε όλους. Βάλε ψευδώνυμο, όχι το πραγματικό σου όνομα.|Μπες στην κατάταξη|Η κατάταξη δεν είναι διαθέσιμη. Έλεγξε το ίντερνετ και δοκίμασε ξανά.|Η χώρα σου:|Η πόρτα είναι κλειδωμένη: πάρε πρώτα το κλειδί.|Πάτησε το κίτρινο βέλος και μετά Έναρξη.|Στείλε την ενέργεια σε όλους τους στόχους. Μπορείς να πατήσεις κάθε βέλος έως 2 φορές.|Νέο: πύλες! Η ενέργεια μπαίνει στη μία και βγαίνει από την άλλη στην ίδια κατεύθυνση.|Νέο: πόρτες! Η πόρτα ανοίγει όταν η ενέργεια περάσει από το κλειδί.|Επίπεδα|Κωδικός προόδου|Επικόλλησε αυτόν τον κωδικό σε άλλη συσκευή για να συνεχίσεις από εδώ.|Σερί: {n}|Μουσική|Δόνηση|Ρυθμίσεις
-sv|Svenska|Spela|Nivå {n}|Utmana en vän|Spela utan reklam|Reklam|Starta|Ångra|Börja om|Nivån klar!|Nästa nivå|Spela igen|Nya nivåer kommer snart|Nivån misslyckades|Energin lämnade spelplanen.|Energin hamnade i en återvändsgränd.|En pil skickade tillbaka energin.|Energin går runt i cirklar.|Försök igen|Se reklam och hoppa över nivån|Hoppa över nivån|Avbryt|Tävling|Ditt ID:|Kopiera|Kopierat|Klistra in din väns ID eller tävlingskod:|Kunde inte läsa ID:t eller koden. Kontrollera att du kopierade allt.|Det är ditt eget ID. Klistra in din väns.|Starta tävlingen|När ni klistrar in varandras ID får ni samma 5 nivåer. Snabbast tid vinner.|Tävla mot dig själv|5 slumpade svåra nivåer på tid.|Ditt rekord:|Lämna tävlingen? Din tid försvinner.|Fortsätt|Lämna|Tävlingen är klar!|Nytt rekord!|Du vann!|Din rival vann|Oavgjort!|När {id} skickar sitt resultat klistrar du in det här för att jämföra.|Skicka det till din vän. Med koden spelar vännen samma nivåer och era tider jämförs.|Jag klarade 5 nivåer på {t} i en {g}-tävling. Kan du slå mig? Min kod: {c}|Ingen reklam i huvudmenyn|Hoppa över nivåer utan reklam|Engångsbetalning|OK|Köp|Språk|Ljud|Huvudmeny|Dagens nivå|Samma nivå för alla, varje dag. Klockan startar en gång och stannar inte.|Ditt namn:|Ledtråd|En pil vrids åt rätt håll och låses.|Se reklam|Bjud in en vän|Skicka länken så spelar ni båda samma 5 nivåer.|Tävla mot mig i {g}! 5 nivåer, snabbast vinner: {l}|Jag löste dagens nivå i {g} på {t}. Hur snabb är du? {l}|Vänner på topplistan|Det här resultatet är från en annan dag.|Världsranking|Ditt namn, ditt land och din tid syns för alla. Använd ett smeknamn, inte ditt riktiga namn.|Gå med i rankingen|Rankingen kunde inte nås. Kontrollera internet och försök igen.|Ditt land:|Dörren är låst: ta nyckeln först.|Tryck på den gula pilen och sedan på Starta.|Led energin till alla mål. Du kan trycka på varje pil högst 2 gånger.|Nytt: portaler! Energin går in i den ena och ut ur den andra i samma riktning.|Nytt: dörrar! En dörr öppnas när energin har passerat nyckeln.|Nivåer|Framstegskod|Klistra in koden på en annan enhet för att fortsätta där du är.|Svit: {n}|Musik|Vibration|Inställningar
-da|Dansk|Spil|Bane {n}|Udfordr en ven|Spil uden reklamer|Reklame|Start|Fortryd|Nulstil|Bane klaret!|Næste bane|Spil igen|Nye baner på vej|Bane mislykkedes|Energien forlod brættet.|Energien endte i en blindgyde.|En pil sendte energien tilbage.|Energien kører i ring.|Prøv igen|Se en reklame og spring banen over|Spring banen over|Annuller|Kapløb|Dit ID:|Kopiér|Kopieret|Indsæt din vens ID eller kapløbskode:|ID'et eller koden kunne ikke læses. Tjek, at du kopierede det hele.|Det er dit eget ID. Indsæt din vens.|Start kapløb|Når I indsætter hinandens ID, får I de samme 5 baner. Den hurtigste tid vinder.|Kapløb mod dig selv|5 tilfældige svære baner på tid.|Din rekord:|Forlad kapløbet? Din tid går tabt.|Fortsæt|Forlad|Kapløbet er slut!|Ny rekord!|Du vandt!|Din rival vandt|Uafgjort!|Når {id} sender et resultat, så indsæt det her for at sammenligne.|Send det til din ven. Med koden spiller din ven de samme baner, og jeres tider sammenlignes.|Jeg klarede 5 baner på {t} i et {g}-kapløb. Kan du slå mig? Min kode: {c}|Ingen reklame i hovedmenuen|Spring baner over uden reklamer|Engangsbetaling|OK|Køb|Sprog|Lyd|Hovedmenu|Dagens bane|Den samme bane til alle, hver dag. Uret starter én gang og stopper ikke.|Dit navn:|Tip|En pil drejer den rigtige vej og låses.|Se reklame|Inviter en ven|Send linket, så spiller I begge de samme 5 baner.|Dyst mod mig i {g}! 5 baner, den hurtigste vinder: {l}|Jeg løste dagens bane i {g} på {t}. Hvor hurtig er du? {l}|Venners rangliste|Dette resultat er fra en anden dag.|Verdensrangliste|Dit navn, land og din tid kan ses af alle. Brug et kaldenavn, ikke dit rigtige navn.|Kom på ranglisten|Ranglisten kunne ikke hentes. Tjek internettet, og prøv igen.|Dit land:|Døren er låst: hent nøglen først.|Tryk på den gule pil og derefter på Start.|Før energien til alle mål. Du kan trykke på hver pil op til 2 gange.|Nyt: portaler! Energien går ind i den ene og ud af den anden i samme retning.|Nyt: døre! En dør åbner, når energien har passeret nøglen.|Baner|Fremskridtskode|Indsæt koden på en anden enhed for at fortsætte, hvor du slap.|Stime: {n}|Musik|Vibration|Indstillinger
-nb|Norsk|Spill|Brett {n}|Utfordre en venn|Spill uten reklame|Reklame|Start|Angre|Nullstill|Brett fullført!|Neste brett|Spill igjen|Nye brett kommer snart|Brettet mislyktes|Energien forlot spillområdet.|Energien havnet i en blindvei.|En pil sendte energien tilbake.|Energien går i ring.|Prøv igjen|Se reklame og hopp over brettet|Hopp over brettet|Avbryt|Kappløp|Din ID:|Kopier|Kopiert|Lim inn ID-en eller kappløpskoden til vennen din:|Kunne ikke lese ID-en eller koden. Sjekk at du kopierte alt.|Dette er din egen ID. Lim inn vennens.|Start kappløpet|Når dere limer inn hverandres ID, får dere de samme 5 brettene. Raskeste tid vinner.|Kappløp mot deg selv|5 tilfeldige vanskelige brett på tid.|Din rekord:|Forlate kappløpet? Tiden din går tapt.|Fortsett|Forlat|Kappløpet er over!|Ny rekord!|Du vant!|Rivalen din vant|Uavgjort!|Når {id} sender et resultat, lim det inn her for å sammenligne.|Send det til vennen din. Med koden spiller vennen de samme brettene, og tidene deres sammenlignes.|Jeg fullførte 5 brett på {t} i et {g}-kappløp. Klarer du å slå meg? Min kode: {c}|Ingen reklame i hovedmenyen|Hopp over brett uten reklame|Engangsbetaling|OK|Kjøp|Språk|Lyd|Hovedmeny|Dagens brett|Samme brett for alle, hver dag. Klokken starter én gang og stopper ikke.|Navnet ditt:|Hint|En pil snur riktig vei og låses.|Se reklame|Inviter en venn|Send lenken, så spiller dere begge de samme 5 brettene.|Konkurrer mot meg i {g}! 5 brett, den raskeste vinner: {l}|Jeg løste dagens brett i {g} på {t}. Hvor rask er du? {l}|Venners rangliste|Dette resultatet er fra en annen dag.|Verdensrangliste|Navnet, landet og tiden din er synlig for alle. Bruk et kallenavn, ikke det ekte navnet ditt.|Bli med på listen|Fikk ikke kontakt med ranglisten. Sjekk internett og prøv igjen.|Landet ditt:|Døren er låst: ta nøkkelen først.|Trykk på den gule pilen og så på Start.|Før energien til alle målene. Du kan trykke på hver pil opptil 2 ganger.|Nytt: portaler! Energien går inn i den ene og ut av den andre i samme retning.|Nytt: dører! En dør åpnes når energien har passert nøkkelen.|Brett|Fremdriftskode|Lim inn koden på en annen enhet for å fortsette der du slapp.|Rekke: {n}|Musikk|Vibrasjon|Innstillinger
-fi|Suomi|Pelaa|Taso {n}|Haasta ystävä|Pelaa ilman mainoksia|Mainos|Aloita|Kumoa|Nollaa|Taso läpäisty!|Seuraava taso|Pelaa uudelleen|Uusia tasoja tulossa|Taso epäonnistui|Energia poistui pelilaudalta.|Energia päätyi umpikujaan.|Nuoli lähetti energian takaisin.|Energia kiertää kehää.|Yritä uudelleen|Katso mainos ja ohita taso|Ohita taso|Peruuta|Kisa|Tunnuksesi:|Kopioi|Kopioitu|Liitä ystäväsi tunnus tai kisakoodi:|Tunnusta tai koodia ei voitu lukea. Tarkista, että kopioit sen kokonaan.|Tämä on oma tunnuksesi. Liitä ystäväsi tunnus.|Aloita kisa|Kun liitätte toistenne tunnukset, saatte samat 5 tasoa. Nopein aika voittaa.|Kisaa itseäsi vastaan|5 satunnaista vaikeaa tasoa aikaa vastaan.|Ennätyksesi:|Poistutaanko kisasta? Aikasi menetetään.|Jatka|Poistu|Kisa päättyi!|Uusi ennätys!|Voitit!|Vastustajasi voitti|Tasapeli!|Kun {id} lähettää tuloksensa, liitä se tähän vertailua varten.|Lähetä se ystävällesi. Koodilla hän pelaa samat tasot ja aikojanne verrataan.|Läpäisin 5 tasoa {g}-kisassa ajassa {t}. Voitatko minut? Koodini: {c}|Ei mainosta päävalikossa|Ohita tasoja ilman mainoksia|Kertamaksu|OK|Osta|Kieli|Ääni|Päävalikko|Päivän taso|Sama taso kaikille joka päivä. Kello käynnistyy kerran eikä pysähdy.|Nimesi:|Vihje|Yksi nuoli kääntyy oikein ja lukittuu.|Katso mainos|Kutsu ystävä|Lähetä linkki, niin pelaatte molemmat samat 5 tasoa.|Kisaa minua vastaan pelissä {g}! 5 tasoa, nopein voittaa: {l}|Ratkaisin pelin {g} päivän tason ajassa {t}. Kuinka nopea sinä olet? {l}|Ystävien sijoitukset|Tämä tulos on toiselta päivältä.|Maailman sijoitukset|Nimesi, maasi ja aikasi näkyvät kaikille. Käytä lempinimeä, älä oikeaa nimeäsi.|Liity listalle|Sijoituksia ei voitu ladata. Tarkista verkko ja yritä uudelleen.|Maasi:|Ovi on lukossa: hae ensin avain.|Napauta keltaista nuolta ja sitten Aloita.|Vie energia kaikkiin kohteisiin. Voit napauttaa jokaista nuolta enintään 2 kertaa.|Uutta: portaalit! Energia menee yhdestä sisään ja tulee toisesta ulos samaan suuntaan.|Uutta: ovet! Ovi aukeaa, kun energia on kulkenut avaimen läpi.|Tasot|Edistymiskoodi|Liitä tämä koodi toisessa laitteessa ja jatka siitä, mihin jäit.|Putki: {n}|Musiikki|Värinä|Asetukset
-ru|Русский|Играть|Уровень {n}|Гонка с другом|Играть без рекламы|Реклама|Старт|Отменить|Сбросить|Уровень пройден!|Следующий уровень|Играть снова|Скоро новые уровни|Уровень не пройден|Энергия вышла за пределы поля.|Энергия попала в тупик.|Стрелка отправила энергию назад.|Энергия движется по кругу.|Попробовать снова|Посмотреть рекламу и пропустить уровень|Пропустить уровень|Отмена|Гонка|Твой ID:|Копировать|Скопировано|Вставь ID или код гонки друга:|Не удалось прочитать ID или код. Проверь, что он скопирован полностью.|Это твой собственный ID. Вставь ID друга.|Начать гонку|Если вы вставите ID друг друга, вам достанутся одинаковые 5 уровней. Побеждает лучшее время.|Гонка с собой|5 случайных сложных уровней на время.|Твой рекорд:|Выйти из гонки? Твоё время пропадёт.|Продолжить|Выйти|Гонка окончена!|Новый рекорд!|Победа!|Соперник победил|Ничья!|Когда {id} пришлёт результат, вставь его сюда для сравнения.|Отправь другу. С этим кодом он сыграет те же уровни, и ваше время сравнится.|5 уровней в гонке {g}, моё время: {t}. Сможешь быстрее? Мой код: {c}|Без рекламы в главном меню|Пропуск уровней без просмотра рекламы|Разовый платёж|ОК|Купить|Язык|Звук|Главное меню|Уровень дня|Каждый день один уровень для всех. Время запускается один раз и не останавливается.|Твоё имя:|Подсказка|Одна стрелка повернётся правильно и закрепится.|Смотреть рекламу|Пригласить друга|Отправь ссылку, и вы оба сыграете одинаковые 5 уровней.|Сыграй против меня в {g}! 5 уровней, побеждает самый быстрый: {l}|Уровень дня в {g} пройден, моё время: {t}. А твоё? {l}|Рейтинг друзей|Этот результат за другой день.|Мировой рейтинг|Твоё имя, страна и время видны всем. Используй псевдоним, а не настоящее имя.|Войти в рейтинг|Рейтинг недоступен. Проверь интернет и попробуй снова.|Твоя страна:|Дверь заперта: сначала возьми ключ.|Нажми на жёлтую стрелку, затем «Старт».|Проведи энергию ко всем целям. На каждую стрелку можно нажать до 2 раз.|Новое: порталы! Энергия входит в один и выходит из другого в том же направлении.|Новое: двери! Дверь откроется, когда энергия пройдёт через ключ.|Уровни|Код прогресса|Вставь этот код на другом устройстве и продолжай с того же места.|Серия: {n}|Музыка|Вибрация|Настройки
-uk|Українська|Грати|Рівень {n}|Перегони з другом|Грати без реклами|Реклама|Старт|Назад|Скинути|Рівень пройдено!|Наступний рівень|Грати знову|Незабаром нові рівні|Рівень не пройдено|Енергія вийшла за межі поля.|Енергія потрапила в глухий кут.|Стрілка відправила енергію назад.|Енергія рухається по колу.|Спробувати ще раз|Переглянути рекламу й пропустити рівень|Пропустити рівень|Скасувати|Перегони|Твій ID:|Копіювати|Скопійовано|Встав ID або код перегонів друга:|Не вдалося прочитати ID або код. Перевір, чи його скопійовано повністю.|Це твій власний ID. Встав ID друга.|Почати перегони|Якщо ви вставите ID одне одного, то отримаєте однакові 5 рівнів. Перемагає найкращий час.|Перегони з собою|5 випадкових складних рівнів на час.|Твій рекорд:|Вийти з перегонів? Твій час буде втрачено.|Продовжити|Вийти|Перегони завершено!|Новий рекорд!|Перемога!|Суперник переміг|Нічия!|Коли {id} надішле результат, встав його сюди для порівняння.|Надішли другові. З цим кодом він зіграє ті самі рівні, і ваш час порівняється.|5 рівнів у перегонах {g}, мій час: {t}. Зможеш швидше? Мій код: {c}|Без реклами в головному меню|Пропуск рівнів без перегляду реклами|Одноразовий платіж|OK|Купити|Мова|Звук|Головне меню|Рівень дня|Щодня один рівень для всіх. Час запускається один раз і не зупиняється.|Твоє ім'я:|Підказка|Одна стрілка повернеться правильно й закріпиться.|Дивитися рекламу|Запросити друга|Надішли посилання, і ви обоє зіграєте однакові 5 рівнів.|Зіграй проти мене в {g}! 5 рівнів, перемагає найшвидший: {l}|Рівень дня в {g} пройдено, мій час: {t}. А твій? {l}|Рейтинг друзів|Цей результат за інший день.|Світовий рейтинг|Твоє ім'я, країну та час бачать усі. Використовуй псевдонім, а не справжнє ім'я.|Увійти в рейтинг|Рейтинг недоступний. Перевір інтернет і спробуй ще раз.|Твоя країна:|Двері замкнені: спершу візьми ключ.|Натисни на жовту стрілку, потім «Старт».|Проведи енергію до всіх цілей. На кожну стрілку можна натиснути до 2 разів.|Нове: портали! Енергія входить в один і виходить з іншого в тому самому напрямку.|Нове: двері! Двері відчиняться, коли енергія пройде через ключ.|Рівні|Код прогресу|Встав цей код на іншому пристрої та продовжуй з того самого місця.|Серія: {n}|Музика|Вібрація|Налаштування
-bg|Български|Играй|Ниво {n}|Състезание с приятел|Играй без реклами|Реклама|Старт|Отмени|Нулирай|Нивото е завършено!|Следващо ниво|Играй отново|Очаквай нови нива|Неуспешно ниво|Енергията излезе извън полето.|Енергията стигна до задънена улица.|Стрелка върна енергията обратно.|Енергията се върти в кръг.|Опитай отново|Гледай реклама и пропусни нивото|Пропусни нивото|Отказ|Състезание|Твоят ID:|Копирай|Копирано|Постави ID или състезателния код на приятеля си:|ID или кодът не може да се прочете. Провери дали е копиран изцяло.|Това е твоят ID. Постави този на приятеля си.|Започни състезанието|Когато поставите ID един на друг, получавате същите 5 нива. Печели най-бързото време.|Състезание със себе си|5 случайни трудни нива срещу времето.|Твоят рекорд:|Излизане от състезанието? Времето ти ще се загуби.|Продължи|Излез|Край на състезанието!|Нов рекорд!|Печелиш!|Съперникът печели|Равенство!|Когато {id} изпрати резултат, постави го тук за сравнение.|Изпрати го на приятел. С кода играе същите нива и времената ви се сравняват.|Минах 5 нива за {t} в състезание на {g}. Можеш ли да ме победиш? Моят код: {c}|Без реклама в главното меню|Пропускай нива без реклами|Еднократно плащане|OK|Купи|Език|Звук|Главно меню|Ниво на деня|Всеки ден едно и също ниво за всички. Времето тръгва веднъж и не спира.|Твоето име:|Подсказка|Една стрелка се завърта правилно и се заключва.|Гледай реклама|Покани приятел|Изпрати връзката и двамата играете същите 5 нива.|Състезавай се с мен в {g}! 5 нива, най-бързият печели: {l}|Реших нивото на деня в {g} за {t}. А ти колко бързо ще го решиш? {l}|Класация на приятели|Този резултат е от друг ден.|Световна класация|Името, държавата и времето ти се виждат от всички. Използвай прякор, а не истинското си име.|Влез в класацията|Няма връзка с класацията. Провери интернета и опитай отново.|Твоята държава:|Вратата е заключена: първо вземи ключа.|Докосни жълтата стрелка, после натисни Старт.|Изпрати енергията до всички цели. Можеш да докоснеш всяка стрелка до 2 пъти.|Ново: портали! Енергията влиза в единия и излиза от другия в същата посока.|Ново: врати! Вратата се отваря, когато енергията мине през ключа.|Нива|Код за напредък|Постави този код на друго устройство, за да продължиш оттам, докъдето си.|Серия: {n}|Музика|Вибрация|Настройки
-az|Azərbaycanca|Oyna|Səviyyə {n}|Dostunla yarış|Reklamsız oyna|Reklam|Başla|Geri al|Sıfırla|Səviyyə tamamlandı!|Növbəti səviyyə|Yenidən oyna|Tezliklə yeni səviyyələr|Səviyyə uğursuz oldu|Enerji oyun sahəsindən çıxdı.|Enerji dalana dirəndi.|Bir ox enerjini geri göndərdi.|Enerji eyni yolda fırlanır.|Yenidən cəhd et|Reklama bax, səviyyəni keç|Səviyyəni keç|İmtina|Yarış|Sənin ID-n:|Kopyala|Kopyalandı|Dostunun ID-sini və ya yarış kodunu yapışdır:|ID və ya kod oxunmadı. Tam kopyaladığını yoxla.|Bu sənin öz ID-ndir. Dostununkunu yapışdır.|Yarışa başla|Bir-birinizin ID-sini yapışdıranda eyni 5 səviyyə gəlir. Ən qısa vaxt qalib gəlir.|Özünlə yarış|Vaxta qarşı təsadüfi 5 çətin səviyyə.|Rekordun:|Yarışdan çıxılsın? Vaxtın silinəcək.|Davam et|Çıx|Yarış bitdi!|Yeni rekord!|Qazandın!|Rəqibin qazandı|Heç-heçə!|{id} nəticəsini göndərəndə bura yapışdır və müqayisə et.|Dostuna göndər. Kodu yapışdıranda eyni səviyyələri oynayır və vaxtlarınız müqayisə olunur.|{g} yarışında 5 səviyyəni bitirdim, vaxtım: {t}. Məni keçə bilərsən? Kodum: {c}|Əsas menyuda reklam olmur|Səviyyələri reklamsız keçirsən|Birdəfəlik ödəniş|OK|Satın al|Dil|Səs|Əsas menyu|Günün səviyyəsi|Hər gün hamıya eyni səviyyə. Vaxt bir dəfə başlayır və dayanmır.|Adın:|İpucu|Bir ox düzgün yönə dönür və kilidlənir.|Reklama bax|Dostunu dəvət et|Linki göndər, ikiniz də eyni 5 səviyyəni oynayın.|{g} oyununda mənimlə yarış! 5 səviyyə, ən sürətli qazanır: {l}|{g} oyununda günün səviyyəsini həll etdim, vaxtım: {t}. Bəs sən? {l}|Dostların sıralaması|Bu nəticə başqa günə aiddir.|Dünya sıralaması|Adın, ölkən və vaxtın hamıya görünür. Əsl adın yox, ləqəb istifadə et.|Sıralamaya qoşul|Sıralamaya qoşulmaq olmadı. İnterneti yoxla və yenidən cəhd et.|Ölkən:|Qapı kilidlidir: əvvəl açarı götür.|Sarı oxa toxun, sonra Başla düyməsinə bas.|Enerjini bütün hədəflərə çatdır. Hər oxa ən çoxu 2 dəfə toxuna bilərsən.|Yeni: Portal! Bir portala girən enerji digərindən eyni istiqamətdə çıxır.|Yeni: Qapı! Enerji açardan keçəndə qapı açılır.|Səviyyələr|İrəliləyiş kodu|Bu kodu başqa cihazda yapışdır və qaldığın yerdən davam et.|Seriya: {n}|Musiqi|Titrəmə|Ayarlar
-ar|العربية|العب|المستوى {n}|سباق مع صديق|العب بدون إعلانات|إعلان|ابدأ|تراجع|إعادة ضبط|اكتمل المستوى!|المستوى التالي|العب مجددًا|مستويات جديدة قريبًا|فشل المستوى|خرجت الطاقة من اللوحة.|وصلت الطاقة إلى طريق مسدود.|أعاد أحد الأسهم الطاقة إلى الخلف.|تدور الطاقة في حلقة مغلقة.|حاول مجددًا|شاهد إعلانًا وتخطَّ المستوى|تخطي المستوى|إلغاء|سباق|معرّفك:|نسخ|تم النسخ|الصق معرّف صديقك أو رمز السباق:|تعذّرت قراءة المعرّف أو الرمز. تأكد من نسخه كاملًا.|هذا معرّفك أنت. الصق معرّف صديقك.|ابدأ السباق|عندما يلصق كل منكما معرّف الآخر تحصلان على المستويات الخمسة نفسها. الأسرع يفوز.|سابق نفسك|5 مستويات صعبة عشوائية ضد الوقت.|رقمك القياسي:|هل تريد مغادرة السباق؟ سيضيع وقتك.|متابعة|مغادرة|انتهى السباق!|رقم قياسي جديد!|لقد فزت!|فاز منافسك|تعادل!|عندما يرسل {id} نتيجته، الصقها هنا للمقارنة.|أرسلها إلى صديقك. بهذا الرمز سيلعب المستويات نفسها وتُقارن أوقاتكما.|أنهيت 5 مستويات في {t} في سباق {g}. هل يمكنك التغلب عليّ؟ رمزي: {c}|إزالة الإعلان من القائمة الرئيسية|تخطَّ المستويات دون مشاهدة إعلانات|دفعة واحدة|حسنًا|شراء|اللغة|الصوت|القائمة الرئيسية|مستوى اليوم|المستوى نفسه للجميع كل يوم. يبدأ الوقت مرة واحدة ولا يتوقف.|اسمك:|تلميح|يدور سهم واحد إلى الاتجاه الصحيح ويُقفل.|مشاهدة إعلان|ادعُ صديقًا|أرسل الرابط وستلعبان المستويات الخمسة نفسها.|سابقني في {g}! 5 مستويات والأسرع يفوز: {l}|حللت مستوى اليوم في {g} خلال {t}. كم ستستغرق أنت؟ {l}|ترتيب الأصدقاء|هذه النتيجة من يوم آخر.|الترتيب العالمي|اسمك وبلدك ووقتك مرئية للجميع. استخدم اسمًا مستعارًا وليس اسمك الحقيقي.|انضم إلى الترتيب|تعذّر الوصول إلى الترتيب. تحقق من الإنترنت وحاول مجددًا.|بلدك:|الباب مقفل: احصل على المفتاح أولًا.|المس السهم الأصفر ثم اضغط على «ابدأ».|أوصل الطاقة إلى كل الأهداف. يمكنك لمس كل سهم مرتين كحد أقصى.|جديد: البوابات! تدخل الطاقة من بوابة وتخرج من الأخرى في الاتجاه نفسه.|جديد: الأبواب! يُفتح الباب عندما تمر الطاقة بالمفتاح.|المستويات|رمز التقدم|الصق هذا الرمز على جهاز آخر لتتابع من حيث توقفت.|السلسلة: {n}|الموسيقى|الاهتزاز|الإعدادات
-fa|فارسی|بازی|مرحله {n}|مسابقه با دوست|بازی بدون تبلیغ|تبلیغ|شروع|واگرد|چیدن دوباره|مرحله کامل شد!|مرحله بعد|دوباره بازی کن|مراحل جدید به‌زودی|مرحله ناموفق بود|انرژی از صفحه بازی خارج شد.|انرژی به بن‌بست رسید.|یک فلش انرژی را برگرداند.|انرژی در یک حلقه می‌چرخد.|دوباره تلاش کن|دیدن تبلیغ و رد کردن مرحله|رد کردن مرحله|انصراف|مسابقه|شناسه تو:|کپی|کپی شد|شناسه یا کد مسابقه دوستت را بچسبان:|شناسه یا کد خوانده نشد. مطمئن شو کامل کپی کرده‌ای.|این شناسه خودت است. شناسه دوستت را بچسبان.|شروع مسابقه|وقتی هر دو شناسه یکدیگر را بچسبانید، همان ۵ مرحله را می‌گیرید. سریع‌ترین زمان برنده است.|مسابقه با خودت|۵ مرحله سخت تصادفی در برابر زمان.|رکورد تو:|از مسابقه خارج می‌شوی؟ زمانت از بین می‌رود.|ادامه|خروج|مسابقه تمام شد!|رکورد جدید!|بردی!|رقیبت برد|مساوی!|وقتی {id} نتیجه‌اش را فرستاد، برای مقایسه اینجا بچسبان.|برای دوستت بفرست. با این کد همان مراحل را بازی می‌کند و زمان‌هایتان مقایسه می‌شود.|در مسابقه {g} پنج مرحله را در {t} تمام کردم. می‌توانی از من ببری؟ کد من: {c}|حذف تبلیغ منوی اصلی|رد کردن مراحل بدون دیدن تبلیغ|پرداخت یک‌باره|باشه|خرید|زبان|صدا|منوی اصلی|مرحله روز|هر روز یک مرحله یکسان برای همه. زمان یک بار شروع می‌شود و نمی‌ایستد.|نام تو:|راهنمایی|یک فلش به جهت درست می‌چرخد و قفل می‌شود.|دیدن تبلیغ|دعوت از دوست|پیوند را بفرست تا هر دو همان ۵ مرحله را بازی کنید.|در {g} با من مسابقه بده! ۵ مرحله، سریع‌ترین برنده است: {l}|مرحله روز {g} را در {t} حل کردم. تو چقدر طول می‌کشی؟ {l}|رتبه‌بندی دوستان|این نتیجه برای روز دیگری است.|رتبه‌بندی جهانی|نام، کشور و زمان تو برای همه دیده می‌شود. به‌جای نام واقعی از نام مستعار استفاده کن.|ورود به رتبه‌بندی|رتبه‌بندی در دسترس نیست. اینترنت را بررسی و دوباره تلاش کن.|کشور تو:|در قفل است: اول کلید را بردار.|روی فلش زرد بزن و بعد «شروع» را بزن.|انرژی را به همه هدف‌ها برسان. هر فلش را حداکثر ۲ بار می‌توانی لمس کنی.|جدید: دروازه! انرژی وارد یکی می‌شود و از دیگری در همان جهت بیرون می‌آید.|جدید: در! وقتی انرژی از کلید بگذرد، در باز می‌شود.|مراحل|کد پیشرفت|این کد را در دستگاه دیگری بچسبان تا از همان‌جا ادامه دهی.|پیاپی: {n}|موسیقی|لرزش|تنظیمات
-hi|हिन्दी|खेलें|लेवल {n}|दोस्त से रेस|बिना विज्ञापन खेलें|विज्ञापन|शुरू करें|वापस लें|रीसेट|लेवल पूरा हुआ!|अगला लेवल|फिर से खेलें|नए लेवल जल्द आएँगे|लेवल पूरा नहीं हुआ|ऊर्जा बोर्ड से बाहर चली गई।|ऊर्जा बंद रास्ते में पहुँच गई।|एक तीर ने ऊर्जा को वापस भेज दिया।|ऊर्जा एक ही रास्ते पर घूम रही है।|फिर कोशिश करें|विज्ञापन देखें, लेवल छोड़ें|लेवल छोड़ें|रद्द करें|रेस|आपकी ID:|कॉपी करें|कॉपी हो गया|दोस्त की ID या रेस कोड पेस्ट करें:|ID या कोड पढ़ा नहीं जा सका। देखें कि पूरा कॉपी हुआ है।|यह आपकी अपनी ID है। दोस्त की ID पेस्ट करें।|रेस शुरू करें|जब आप दोनों एक-दूसरे की ID पेस्ट करते हैं, तो वही 5 लेवल मिलते हैं। सबसे कम समय वाला जीतता है।|खुद से रेस|समय के साथ 5 कठिन लेवल।|आपका रिकॉर्ड:|रेस छोड़ें? आपका समय मिट जाएगा।|जारी रखें|छोड़ें|रेस पूरी हुई!|नया रिकॉर्ड!|आप जीत गए!|आपका प्रतिद्वंद्वी जीता|बराबरी!|जब {id} अपना नतीजा भेजे, तुलना के लिए यहाँ पेस्ट करें।|इसे दोस्त को भेजें। इस कोड से वही लेवल खेले जाएँगे और आपके समय की तुलना होगी।|{g} रेस में मैंने 5 लेवल {t} में पूरे किए। क्या आप मुझे हरा सकते हैं? मेरा कोड: {c}|मुख्य मेनू का विज्ञापन हट जाता है|बिना विज्ञापन देखे लेवल छोड़ें|एक बार का भुगतान|ठीक है|खरीदें|भाषा|आवाज़|मुख्य मेनू|आज का लेवल|हर दिन सबके लिए एक ही लेवल। घड़ी एक बार शुरू होती है और रुकती नहीं।|आपका नाम:|संकेत|एक तीर सही दिशा में घूमकर लॉक हो जाता है।|विज्ञापन देखें|दोस्त को बुलाएँ|लिंक भेजें और दोनों वही 5 लेवल खेलें।|{g} में मुझसे रेस करें! 5 लेवल, सबसे तेज़ जीतेगा: {l}|मैंने {g} का आज का लेवल {t} में हल किया। आप कितनी जल्दी करेंगे? {l}|दोस्तों की रैंकिंग|यह नतीजा किसी और दिन का है।|विश्व रैंकिंग|आपका नाम, देश और समय सबको दिखेगा। असली नाम की जगह उपनाम रखें।|रैंकिंग में शामिल हों|रैंकिंग नहीं खुली। इंटरनेट जाँचें और फिर कोशिश करें।|आपका देश:|दरवाज़ा बंद है: पहले चाबी लें।|पीले तीर पर टैप करें, फिर "शुरू करें" दबाएँ।|ऊर्जा को सभी लक्ष्यों तक पहुँचाएँ। हर तीर पर ज़्यादा से ज़्यादा 2 बार टैप कर सकते हैं।|नया: पोर्टल! ऊर्जा एक पोर्टल में जाकर दूसरे से उसी दिशा में निकलती है।|नया: दरवाज़े! ऊर्जा चाबी से गुज़रे तो दरवाज़ा खुल जाता है।|सभी लेवल|प्रगति कोड|यह कोड दूसरे डिवाइस पर पेस्ट करें और वहीं से आगे खेलें।|लगातार: {n}|संगीत|कंपन|सेटिंग
-id|Bahasa Indonesia|Main|Level {n}|Balapan dengan teman|Main tanpa iklan|Iklan|Mulai|Urungkan|Atur ulang|Level selesai!|Level berikutnya|Main lagi|Level baru segera hadir|Level gagal|Energi keluar dari papan.|Energi masuk jalan buntu.|Sebuah panah mengirim energi kembali.|Energi berputar-putar di jalur yang sama.|Coba lagi|Tonton iklan, lewati level|Lewati level|Batal|Balapan|ID kamu:|Salin|Tersalin|Tempel ID atau kode balapan temanmu:|ID atau kode tidak terbaca. Pastikan kamu menyalin semuanya.|Itu ID kamu sendiri. Tempel ID temanmu.|Mulai balapan|Jika kalian saling menempelkan ID, kalian mendapat 5 level yang sama. Waktu tercepat menang.|Balapan sendiri|5 level sulit acak melawan waktu.|Rekormu:|Keluar dari balapan? Waktumu akan hilang.|Lanjutkan|Keluar|Balapan selesai!|Rekor baru!|Kamu menang!|Lawanmu menang|Seri!|Saat {id} mengirim hasilnya, tempel di sini untuk membandingkan.|Kirim ke temanmu. Dengan kode ini, dia memainkan level yang sama dan waktu kalian dibandingkan.|Aku menyelesaikan 5 level dalam {t} di balapan {g}. Bisa mengalahkanku? Kodeku: {c}|Tanpa iklan di menu utama|Lewati level tanpa menonton iklan|Sekali bayar|OK|Beli|Bahasa|Suara|Menu utama|Level harian|Level yang sama untuk semua, setiap hari. Waktu dimulai sekali dan tidak berhenti.|Namamu:|Petunjuk|Satu panah berputar ke arah yang benar dan terkunci.|Tonton iklan|Undang teman|Kirim tautannya dan kalian memainkan 5 level yang sama.|Balapan denganku di {g}! 5 level, tercepat menang: {l}|Aku menyelesaikan level harian {g} dalam {t}. Kamu berapa lama? {l}|Peringkat teman|Hasil ini dari hari lain.|Peringkat dunia|Nama, negara, dan waktumu terlihat oleh semua orang. Pakai nama samaran, bukan nama asli.|Ikut peringkat|Peringkat tidak dapat dibuka. Periksa internet dan coba lagi.|Negaramu:|Pintunya terkunci: ambil kuncinya dulu.|Ketuk panah kuning, lalu tekan Mulai.|Kirim energi ke semua target. Setiap panah bisa diketuk hingga 2 kali.|Baru: Portal! Energi masuk ke satu portal dan keluar dari portal lain ke arah yang sama.|Baru: Pintu! Pintu terbuka setelah energi melewati kunci.|Daftar level|Kode progres|Tempel kode ini di perangkat lain untuk melanjutkan dari sini.|Beruntun: {n}|Musik|Getaran|Pengaturan
-vi|Tiếng Việt|Chơi|Màn {n}|Đua với bạn bè|Chơi không quảng cáo|Quảng cáo|Bắt đầu|Hoàn tác|Đặt lại|Hoàn thành màn!|Màn tiếp theo|Chơi lại|Sắp có màn mới|Chưa qua màn|Năng lượng đã ra khỏi bàn chơi.|Năng lượng đi vào ngõ cụt.|Một mũi tên đã đẩy năng lượng quay lại.|Năng lượng cứ chạy vòng quanh.|Thử lại|Xem quảng cáo để bỏ qua màn|Bỏ qua màn|Hủy|Đua|ID của bạn:|Sao chép|Đã sao chép|Dán ID hoặc mã đua của bạn bè:|Không đọc được ID hoặc mã. Hãy kiểm tra xem đã sao chép đủ chưa.|Đây là ID của chính bạn. Hãy dán ID của bạn bè.|Bắt đầu đua|Khi hai người dán ID của nhau, cả hai sẽ có cùng 5 màn. Ai nhanh nhất sẽ thắng.|Đua với chính mình|5 màn khó ngẫu nhiên, tính giờ.|Kỷ lục của bạn:|Rời cuộc đua? Thời gian của bạn sẽ mất.|Tiếp tục|Rời đi|Cuộc đua kết thúc!|Kỷ lục mới!|Bạn thắng!|Đối thủ thắng|Hòa!|Khi {id} gửi kết quả, hãy dán vào đây để so sánh.|Gửi cho bạn bè. Với mã này, họ chơi cùng các màn và thời gian sẽ được so sánh.|Mình đã xong 5 màn trong {t} ở cuộc đua {g}. Bạn thắng được mình không? Mã của mình: {c}|Bỏ quảng cáo ở menu chính|Bỏ qua màn không cần xem quảng cáo|Thanh toán một lần|OK|Mua|Ngôn ngữ|Âm thanh|Menu chính|Màn hằng ngày|Mỗi ngày một màn giống nhau cho mọi người. Đồng hồ chỉ bắt đầu một lần và không dừng.|Tên của bạn:|Gợi ý|Một mũi tên xoay đúng hướng và được khóa lại.|Xem quảng cáo|Mời bạn bè|Gửi liên kết và cả hai cùng chơi 5 màn giống nhau.|Đua với mình trong {g} nhé! 5 màn, ai nhanh nhất thắng: {l}|Mình đã giải màn hằng ngày của {g} trong {t}. Bạn mất bao lâu? {l}|Xếp hạng bạn bè|Kết quả này là của ngày khác.|Xếp hạng thế giới|Tên, quốc gia và thời gian của bạn hiển thị với mọi người. Hãy dùng biệt danh, không dùng tên thật.|Tham gia xếp hạng|Không mở được bảng xếp hạng. Hãy kiểm tra mạng và thử lại.|Quốc gia của bạn:|Cửa đang khóa: hãy lấy chìa khóa trước.|Chạm mũi tên vàng rồi nhấn Bắt đầu.|Đưa năng lượng đến mọi mục tiêu. Mỗi mũi tên chạm được tối đa 2 lần.|Mới: Cổng dịch chuyển! Năng lượng vào một cổng và ra cổng kia theo cùng hướng.|Mới: Cửa! Cửa mở khi năng lượng đi qua chìa khóa.|Các màn|Mã tiến trình|Dán mã này trên thiết bị khác để chơi tiếp từ chỗ đang dừng.|Chuỗi: {n}|Nhạc|Rung|Cài đặt
-th|ไทย|เล่น|ด่าน {n}|แข่งกับเพื่อน|เล่นแบบไม่มีโฆษณา|โฆษณา|เริ่ม|ย้อนกลับ|จัดใหม่|ผ่านด่านแล้ว!|ด่านต่อไป|เล่นอีกครั้ง|ด่านใหม่เร็ว ๆ นี้|ไม่ผ่านด่าน|พลังงานออกนอกกระดาน|พลังงานเจอทางตัน|ลูกศรส่งพลังงานย้อนกลับ|พลังงานวนอยู่ที่เดิม|ลองอีกครั้ง|ดูโฆษณาเพื่อข้ามด่าน|ข้ามด่าน|ยกเลิก|แข่ง|ID ของคุณ:|คัดลอก|คัดลอกแล้ว|วาง ID หรือรหัสแข่งของเพื่อน:|อ่าน ID หรือรหัสไม่ได้ ตรวจดูว่าคัดลอกครบแล้ว|นี่คือ ID ของคุณเอง วาง ID ของเพื่อนแทน|เริ่มแข่ง|เมื่อทั้งคู่วาง ID ของกันและกัน จะได้ 5 ด่านเดียวกัน ใครเร็วที่สุดชนะ|แข่งกับตัวเอง|5 ด่านยากแบบสุ่มแข่งกับเวลา|สถิติของคุณ:|ออกจากการแข่งไหม เวลาของคุณจะหายไป|เล่นต่อ|ออก|แข่งจบแล้ว!|สถิติใหม่!|คุณชนะ!|คู่แข่งชนะ|เสมอ!|เมื่อ {id} ส่งผลมา ให้วางที่นี่เพื่อเปรียบเทียบ|ส่งให้เพื่อน เมื่อวางรหัสแล้วเพื่อนจะได้เล่นด่านเดียวกันและเทียบเวลากัน|ฉันผ่าน 5 ด่านในเวลา {t} ในการแข่ง {g} เอาชนะฉันได้ไหม รหัสของฉัน: {c}|ไม่มีโฆษณาในเมนูหลัก|ข้ามด่านได้โดยไม่ต้องดูโฆษณา|จ่ายครั้งเดียว|ตกลง|ซื้อ|ภาษา|เสียง|เมนูหลัก|ด่านประจำวัน|ด่านเดียวกันสำหรับทุกคนทุกวัน เวลาเริ่มครั้งเดียวและไม่หยุด|ชื่อของคุณ:|คำใบ้|ลูกศรหนึ่งอันจะหันไปทางที่ถูกและล็อกไว้|ดูโฆษณา|ชวนเพื่อน|ส่งลิงก์แล้วทั้งคู่จะได้เล่น 5 ด่านเดียวกัน|มาแข่งกับฉันใน {g} กัน! 5 ด่าน ใครเร็วที่สุดชนะ: {l}|ฉันผ่านด่านประจำวันของ {g} ในเวลา {t} แล้วคุณล่ะ {l}|อันดับเพื่อน|ผลนี้เป็นของวันอื่น|อันดับโลก|ทุกคนจะเห็นชื่อ ประเทศ และเวลาของคุณ ใช้ชื่อเล่นแทนชื่อจริง|เข้าร่วมอันดับ|เปิดอันดับไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง|ประเทศของคุณ:|ประตูล็อกอยู่ ไปเอากุญแจก่อน|แตะลูกศรสีเหลือง แล้วกดเริ่ม|พาพลังงานไปให้ครบทุกเป้าหมาย แตะลูกศรแต่ละอันได้ไม่เกิน 2 ครั้ง|ใหม่: พอร์ทัล! พลังงานเข้าอันหนึ่งแล้วออกอีกอันในทิศทางเดิม|ใหม่: ประตู! ประตูจะเปิดเมื่อพลังงานผ่านกุญแจ|ด่านทั้งหมด|รหัสความคืบหน้า|วางรหัสนี้ในเครื่องอื่นเพื่อเล่นต่อจากเดิม|ต่อเนื่อง: {n}|เพลง|สั่น|การตั้งค่า
-ja|日本語|プレイ|レベル {n}|友だちとレース|広告なしで遊ぶ|広告|スタート|元に戻す|リセット|レベルクリア！|次のレベル|もう一度遊ぶ|新レベル近日公開|レベル失敗|エネルギーが盤面の外に出ました。|エネルギーが行き止まりに入りました。|矢印がエネルギーを戻しました。|エネルギーが同じ道を回り続けています。|もう一度|広告を見てスキップ|レベルをスキップ|キャンセル|レース|あなたのID：|コピー|コピーしました|友だちのIDまたはレースコードを貼り付け：|IDまたはコードを読み取れません。全部コピーできているか確認してください。|これは自分のIDです。友だちのIDを貼り付けてください。|レース開始|お互いのIDを貼り付けると、同じ5レベルになります。速い方の勝ちです。|ひとりでレース|ランダムな難しい5レベルのタイムアタック。|自己ベスト：|レースをやめますか？タイムは消えます。|続ける|やめる|レース終了！|新記録！|あなたの勝ち！|相手の勝ち|引き分け！|{id} から結果が届いたら、ここに貼り付けて比べましょう。|友だちに送ってください。コードを貼り付けると同じレベルを遊び、タイムを比べられます。|{g}のレースで5レベルを {t} でクリア！勝てるかな？コード：{c}|メインメニューの広告が消えます|広告を見ずにレベルをスキップ|買い切り|OK|購入|言語|サウンド|メインメニュー|今日のレベル|毎日、全員に同じレベル。時計は一度始まると止まりません。|名前：|ヒント|矢印が1つ正しい向きになり、固定されます。|広告を見る|友だちを招待|リンクを送ると、2人とも同じ5レベルを遊べます。|{g} でレースしよう！5レベル、速い方が勝ち：{l}|{g} の今日のレベルを {t} でクリア！あなたは何秒？ {l}|友だちランキング|これは別の日の結果です。|世界ランキング|名前、国、タイムは全員に表示されます。本名ではなくニックネームを使ってください。|ランキングに参加|ランキングに接続できません。通信を確認してもう一度お試しください。|あなたの国：|ドアに鍵がかかっています。先に鍵を取ろう。|黄色い矢印をタップして、スタートを押そう。|エネルギーをすべての的に届けよう。矢印はそれぞれ2回までタップできます。|新登場：ポータル！片方に入ると、もう片方から同じ向きに出ます。|新登場：ドア！エネルギーが鍵を通るとドアが開きます。|レベル一覧|進行コード|別の端末でこのコードを貼り付けると、続きから遊べます。|連続：{n}|音楽|振動|設定
-ko|한국어|플레이|레벨 {n}|친구와 경주|광고 없이 플레이|광고|시작|되돌리기|초기화|레벨 완료!|다음 레벨|다시 플레이|새 레벨 준비 중|레벨 실패|에너지가 판 밖으로 나갔어요.|에너지가 막다른 길에 들어갔어요.|화살표가 에너지를 되돌려 보냈어요.|에너지가 같은 길을 맴돌고 있어요.|다시 시도|광고 보고 레벨 건너뛰기|레벨 건너뛰기|취소|경주|내 ID:|복사|복사됨|친구의 ID나 경주 코드를 붙여넣으세요:|ID나 코드를 읽을 수 없어요. 전부 복사했는지 확인하세요.|내 ID예요. 친구의 ID를 붙여넣으세요.|경주 시작|서로의 ID를 붙여넣으면 같은 레벨 5개가 나와요. 가장 빠른 사람이 이겨요.|혼자 경주|무작위 어려운 레벨 5개, 시간 도전.|최고 기록:|경주를 그만둘까요? 시간이 사라져요.|계속하기|나가기|경주 끝!|신기록!|이겼어요!|상대가 이겼어요|무승부!|{id} 님이 결과를 보내면 여기에 붙여넣어 비교하세요.|친구에게 보내세요. 코드를 붙여넣으면 같은 레벨을 플레이하고 시간을 비교해요.|{g} 경주에서 레벨 5개를 {t}에 끝냈어요. 이길 수 있나요? 내 코드: {c}|메인 메뉴 광고 제거|광고 없이 레벨 건너뛰기|한 번만 결제|확인|구매|언어|소리|메인 메뉴|오늘의 레벨|매일 모두에게 같은 레벨. 시계는 한 번 시작하면 멈추지 않아요.|이름:|힌트|화살표 하나가 올바른 방향으로 돌아가고 고정돼요.|광고 보기|친구 초대|링크를 보내면 둘 다 같은 레벨 5개를 플레이해요.|{g}에서 나와 경주해요! 레벨 5개, 가장 빠른 사람이 승리: {l}|{g} 오늘의 레벨을 {t}에 풀었어요. 얼마나 걸리나요? {l}|친구 순위|다른 날의 결과예요.|세계 순위|이름, 국가, 시간이 모두에게 보여요. 실명 대신 별명을 사용하세요.|순위에 참여|순위를 불러올 수 없어요. 인터넷을 확인하고 다시 시도하세요.|나의 국가:|문이 잠겨 있어요. 먼저 열쇠를 얻으세요.|노란 화살표를 누른 다음 시작을 누르세요.|에너지를 모든 목표에 보내세요. 화살표마다 최대 2번 누를 수 있어요.|새로워요: 포털! 한쪽으로 들어간 에너지는 다른 쪽에서 같은 방향으로 나와요.|새로워요: 문! 에너지가 열쇠를 지나면 문이 열려요.|레벨 목록|진행 코드|다른 기기에 이 코드를 붙여넣으면 이어서 할 수 있어요.|연속: {n}|음악|진동|설정
-zh|简体中文|开始游戏|第 {n} 关|和朋友比赛|无广告畅玩|广告|启动|撤销|重置|过关了！|下一关|再玩一次|新关卡即将推出|闯关失败|能量跑出了棋盘。|能量走进了死路。|箭头把能量送了回去。|能量一直在原路打转。|再试一次|看广告跳过本关|跳过本关|取消|比赛|你的 ID：|复制|已复制|粘贴朋友的 ID 或比赛代码：|无法识别 ID 或代码，请确认已完整复制。|这是你自己的 ID，请粘贴朋友的。|开始比赛|互相粘贴对方的 ID 后，你们会得到相同的 5 关。用时最短者获胜。|挑战自己|随机 5 个高难关卡，限时挑战。|你的纪录：|要退出比赛吗？用时将不会保留。|继续|退出|比赛结束！|新纪录！|你赢了！|对手赢了|平局！|收到 {id} 的结果后，粘贴到这里进行比较。|发给朋友。粘贴代码后会玩相同的关卡，并比较你们的用时。|我在 {g} 比赛中用 {t} 完成了 5 关。你能赢我吗？我的代码：{c}|移除主菜单广告|无需看广告即可跳关|一次性付费|好|购买|语言|声音|主菜单|每日一关|每天所有人都是同一关。计时只开始一次，不会停止。|你的名字：|提示|一个箭头会转到正确方向并锁定。|看广告|邀请朋友|发送链接，你们会玩相同的 5 关。|来 {g} 和我比赛吧！5 关，最快者获胜：{l}|我用 {t} 完成了 {g} 的每日一关。你要多久？{l}|好友排行|这是另一天的结果。|世界排行|你的名字、国家或地区和用时所有人可见。请使用昵称，不要用真名。|加入排行|无法连接排行榜，请检查网络后重试。|你的国家或地区：|门锁着：先拿到钥匙。|点击黄色箭头，然后按“启动”。|把能量送到所有目标。每个箭头最多可点 2 次。|新元素：传送门！能量从一个进入，从另一个沿相同方向出来。|新元素：门！能量经过钥匙后，门就会打开。|关卡|进度代码|在另一台设备上粘贴此代码，即可从当前进度继续。|连续：{n}|音乐|振动|设置
+tr|Türkçe|Oyna|Bölüm {n}|Arkadaşınla yarış|Reklamsız oyna|Reklam|Başlat|Geri al|Yeniden düzenle|Bölüm tamamlandı!|Sonraki bölüm|Tekrar oyna|Yeni bölüm yakında|Bölüm başarısız|Enerji oyun alanının dışına çıktı.|Enerji çıkmaz sokağa girdi.|Bir ok enerjiyi geri gönderdi.|Enerji aynı yolda dönüp duruyor.|Tekrar dene|Reklam izle, bölümü geç|Bölümü geç|Vazgeç|Yarış|Kopyala|Kopyalandı|Kimlik veya kod okunamadı. Eksiksiz kopyaladığından emin ol.|Devam et|Çık|Kazandın!|Rakibin kazandı|Ana menüdeki reklam kalkar|Geçemediğin bölümü reklam izlemeden geçersin|Tek seferlik ödeme|Tamam|Satın al|Dil|Ses|Ana menü|Günlük bölüm|Her gün herkese aynı bölüm. Süre bir kez başlar ve durmaz.|Adın:|İpucu|Bir ok doğru yönüne döner ve sabitlenir.|Reklam izle|Arkadaşını davet et|{g} günlük bölümünü {t} sürede çözdüm. Sen ne kadar sürede çözersin? {l}|Arkadaş sıralaması|Bu sonuç başka bir güne ait.|Dünya sıralaması|Adın, ülken ve süren herkese görünür. Gerçek adın yerine takma ad kullan.|Sıralamaya katıl|Sıralamaya ulaşılamadı. İnterneti kontrol edip tekrar dene.|Ülken:|Kapı kilitli: önce anahtarı al.|Sarı oka dokun, sonra Başlat'a bas.|Enerjiyi bütün hedeflere ulaştır. Her oka en çok 2 kez dokunabilirsin.|Yeni: Portal! Bir portala giren enerji diğerinden aynı yönde çıkar.|Yeni: Kapı! Enerji önce anahtardan geçerse kapı açılır.|Bölümler|İlerleme kodu|Bu kodu başka bir cihazda yapıştır, kaldığın bölümden devam et.|Seri: {n}|Müzik|Titreşim|Ayarlar|İkiniz aynı anda aynı bölümü oynarsınız ve birbirinizin hamlelerini görürsünüz. İlk çözen kazanır.|Oda kodu:|Odaya gir|Arkadaşın bekleniyor…|Sen|Rakip|Rövanş|Rakibin rövanş istiyor!|Rakibin ayrıldı.|Rakibinin bağlantısı koptu, bekleniyor…|Çözüm|Bu oda dolu veya artık yok.|Bağlantı kurulamadı. İnterneti kontrol edip tekrar dene.|{g} oyununda benimle canlı yarış! Dokun ve gir: {l}|Yarıştan çıkılsın mı?
+en|English|Play|Level {n}|Race a friend|Play ad-free|Ad|Start|Undo|Reset|Level complete!|Next level|Play again|New levels coming soon|Level failed|The energy left the board.|The energy hit a dead end.|An arrow sent the energy back.|The energy is stuck in a loop.|Try again|Watch an ad to skip level|Skip level|Cancel|Race|Copy|Copied|Couldn't read that ID or code. Make sure you copied all of it.|Keep going|Leave|You win!|Your rival wins|Removes the ad on the main menu|Skip levels without watching ads|One-time payment|OK|Buy|Language|Sound|Main menu|Daily level|The same level for everyone, every day. The clock starts once and doesn't stop.|Your name:|Hint|One arrow turns the right way and locks.|Watch ad|Invite a friend|I solved today's {g} level in {t}. How fast can you do it? {l}|Friends ranking|This result is from another day.|World ranking|Your name, country and time are visible to everyone. Use a nickname, not your real name.|Join the ranking|Couldn't reach the ranking. Check your internet and try again.|Your country:|The door is locked: get the key first.|Tap the yellow arrow, then press Start.|Send the energy to every target. You can tap each arrow up to 2 times.|New: Portals! Energy that enters one portal leaves the other in the same direction.|New: Doors! A door opens once the energy passes through the key.|Levels|Progress code|Paste this code on another device to continue where you left off.|Streak: {n}|Music|Vibration|Settings|You both play the same level at the same time and see each other's moves. The first to solve it wins.|Room code:|Enter room|Waiting for your friend…|You|Rival|Rematch|Your rival wants a rematch!|Your rival left.|Your rival lost connection, waiting…|Solution|This room is full or no longer exists.|Couldn't connect. Check your internet and try again.|Race me live in {g}! Tap to join: {l}|Leave the race?
+de|Deutsch|Spielen|Level {n}|Freunde herausfordern|Werbefrei spielen|Werbung|Start|Zurück|Neu ordnen|Level geschafft!|Nächstes Level|Nochmal spielen|Neue Level folgen bald|Level verloren|Die Energie hat das Spielfeld verlassen.|Die Energie ist in einer Sackgasse gelandet.|Ein Pfeil hat die Energie zurückgeschickt.|Die Energie läuft im Kreis.|Nochmal versuchen|Werbung ansehen und Level überspringen|Level überspringen|Abbrechen|Rennen|Kopieren|Kopiert|ID oder Code nicht lesbar. Hast du alles kopiert?|Weiterspielen|Verlassen|Gewonnen!|Dein Gegner gewinnt|Keine Werbung mehr im Hauptmenü|Level ohne Werbung überspringen|Einmalige Zahlung|OK|Kaufen|Sprache|Ton|Hauptmenü|Tageslevel|Jeden Tag dasselbe Level für alle. Die Uhr startet einmal und hält nicht an.|Dein Name:|Tipp|Ein Pfeil dreht sich richtig und bleibt fest.|Werbung ansehen|Freund einladen|Ich habe das Tageslevel in {g} in {t} gelöst. Wie schnell bist du? {l}|Freunde-Rangliste|Dieses Ergebnis ist von einem anderen Tag.|Weltrangliste|Name, Land und Zeit sind für alle sichtbar. Nutze einen Spitznamen, nicht deinen echten Namen.|In die Rangliste|Rangliste nicht erreichbar. Prüfe dein Internet und versuche es erneut.|Dein Land:|Die Tür ist verschlossen: Hol zuerst den Schlüssel.|Tippe auf den gelben Pfeil und dann auf Start.|Bring die Energie zu allen Zielen. Jeden Pfeil kannst du bis zu 2-mal antippen.|Neu: Portale! Energie, die in ein Portal fließt, kommt aus dem anderen in gleicher Richtung heraus.|Neu: Türen! Eine Tür öffnet sich, sobald die Energie durch den Schlüssel fließt.|Level|Fortschrittscode|Füge diesen Code auf einem anderen Gerät ein, um dort weiterzuspielen.|Serie: {n}|Musik|Vibration|Einstellungen|Ihr spielt gleichzeitig dasselbe Level und seht die Züge des anderen. Wer es zuerst löst, gewinnt.|Raumcode:|Raum betreten|Warte auf deinen Freund…|Du|Gegner|Revanche|Dein Gegner will eine Revanche!|Dein Gegner ist gegangen.|Dein Gegner hat keine Verbindung, bitte warten…|Lösung|Dieser Raum ist voll oder existiert nicht mehr.|Keine Verbindung. Prüfe dein Internet und versuche es erneut.|Tritt in {g} live gegen mich an! Zum Mitmachen tippen: {l}|Rennen verlassen?
+fr|Français|Jouer|Niveau {n}|Défier un ami|Jouer sans pub|Pub|Démarrer|Annuler|Réinitialiser|Niveau réussi !|Niveau suivant|Rejouer|Nouveaux niveaux bientôt|Niveau raté|L'énergie est sortie du plateau.|L'énergie est arrivée dans une impasse.|Une flèche a renvoyé l'énergie en arrière.|L'énergie tourne en rond.|Réessayer|Voir une pub et passer le niveau|Passer le niveau|Abandonner|Course|Copier|Copié|Identifiant ou code illisible. Vérifie que tu as tout copié.|Continuer|Quitter|Gagné !|Ton rival a gagné|Plus de pub dans le menu principal|Passe les niveaux sans regarder de pub|Paiement unique|OK|Acheter|Langue|Son|Menu principal|Niveau du jour|Le même niveau pour tous, chaque jour. Le chrono démarre une fois et ne s'arrête pas.|Ton nom :|Indice|Une flèche se tourne dans le bon sens et se bloque.|Voir une pub|Inviter un ami|J'ai résolu le niveau du jour de {g} en {t}. Et toi ? {l}|Classement des amis|Ce résultat date d'un autre jour.|Classement mondial|Ton nom, ton pays et ton temps sont visibles par tous. Utilise un pseudo, pas ton vrai nom.|Rejoindre le classement|Classement inaccessible. Vérifie ta connexion et réessaie.|Ton pays :|La porte est verrouillée : prends d'abord la clé.|Touche la flèche jaune, puis appuie sur Démarrer.|Envoie l'énergie vers toutes les cibles. Tu peux toucher chaque flèche 2 fois au plus.|Nouveau : les portails ! L'énergie entre dans l'un et sort de l'autre dans la même direction.|Nouveau : les portes ! Une porte s'ouvre quand l'énergie passe par la clé.|Niveaux|Code de progression|Colle ce code sur un autre appareil pour reprendre où tu en étais.|Série : {n}|Musique|Vibration|Réglages|Vous jouez le même niveau en même temps et voyez les coups de l'autre. Le premier à le résoudre gagne.|Code du salon :|Entrer|En attente de ton ami…|Toi|Rival|Revanche|Ton rival veut une revanche !|Ton rival est parti.|Ton rival a perdu la connexion, en attente…|Solution|Ce salon est plein ou n'existe plus.|Connexion impossible. Vérifie ton internet et réessaie.|Affronte-moi en direct dans {g} ! Touche pour entrer : {l}|Quitter la course ?
+es|Español|Jugar|Nivel {n}|Reta a un amigo|Jugar sin anuncios|Anuncio|Iniciar|Deshacer|Reiniciar|¡Nivel completado!|Siguiente nivel|Jugar otra vez|Pronto habrá más niveles|Nivel fallido|La energía salió del tablero.|La energía llegó a un callejón sin salida.|Una flecha devolvió la energía.|La energía da vueltas sin parar.|Reintentar|Ver un anuncio y saltar nivel|Saltar nivel|Cancelar|Carrera|Copiar|Copiado|No se pudo leer el ID o el código. Comprueba que lo copiaste entero.|Seguir|Salir|¡Has ganado!|Gana tu rival|Sin anuncio en el menú principal|Salta niveles sin ver anuncios|Pago único|Aceptar|Comprar|Idioma|Sonido|Menú principal|Nivel del día|El mismo nivel para todos, cada día. El reloj empieza una vez y no se detiene.|Tu nombre:|Pista|Una flecha gira a su dirección correcta y se bloquea.|Ver anuncio|Invitar a un amigo|Resolví el nivel del día de {g} en {t}. ¿Cuánto tardas tú? {l}|Ranking de amigos|Este resultado es de otro día.|Ranking mundial|Tu nombre, tu país y tu tiempo son visibles para todos. Usa un apodo, no tu nombre real.|Entrar en el ranking|No se pudo abrir el ranking. Revisa tu internet e inténtalo de nuevo.|Tu país:|La puerta está cerrada: consigue antes la llave.|Toca la flecha amarilla y luego pulsa Iniciar.|Lleva la energía a todos los objetivos. Puedes tocar cada flecha hasta 2 veces.|Nuevo: ¡portales! La energía entra por uno y sale por el otro en la misma dirección.|Nuevo: ¡puertas! Una puerta se abre cuando la energía pasa por la llave.|Niveles|Código de progreso|Pega este código en otro dispositivo para seguir donde lo dejaste.|Racha: {n}|Música|Vibración|Ajustes|Jugáis el mismo nivel a la vez y veis los movimientos del otro. Gana quien lo resuelva primero.|Código de sala:|Entrar en la sala|Esperando a tu amigo…|Tú|Rival|Revancha|¡Tu rival quiere la revancha!|Tu rival se ha ido.|Tu rival perdió la conexión, esperando…|Solución|Esta sala está llena o ya no existe.|No se pudo conectar. Revisa tu internet e inténtalo de nuevo.|¡Compite conmigo en directo en {g}! Toca para entrar: {l}|¿Salir de la carrera?
+pt|Português|Jogar|Nível {n}|Desafie um amigo|Jogar sem anúncios|Anúncio|Iniciar|Desfazer|Reiniciar|Nível concluído!|Próximo nível|Jogar de novo|Novos níveis em breve|Nível falhou|A energia saiu do tabuleiro.|A energia chegou a um beco sem saída.|Uma seta mandou a energia de volta.|A energia está andando em círculos.|Tentar de novo|Ver um anúncio e pular o nível|Pular nível|Cancelar|Corrida|Copiar|Copiado|Não foi possível ler o ID ou o código. Confira se copiou tudo.|Continuar|Sair|Você venceu!|Seu rival venceu|Remove o anúncio do menu principal|Pule níveis sem ver anúncios|Pagamento único|OK|Comprar|Idioma|Som|Menu principal|Nível do dia|O mesmo nível para todos, todos os dias. O relógio começa uma vez e não para.|Seu nome:|Dica|Uma seta vira para o lado certo e fica travada.|Ver anúncio|Convidar um amigo|Resolvi o nível do dia do {g} em {t}. E você, em quanto tempo? {l}|Ranking de amigos|Este resultado é de outro dia.|Ranking mundial|Seu nome, país e tempo ficam visíveis para todos. Use um apelido, não seu nome real.|Entrar no ranking|Não foi possível abrir o ranking. Verifique a internet e tente de novo.|Seu país:|A porta está trancada: pegue a chave primeiro.|Toque na seta amarela e depois em Iniciar.|Leve a energia a todos os alvos. Você pode tocar em cada seta até 2 vezes.|Novo: portais! A energia entra em um e sai do outro na mesma direção.|Novo: portas! Uma porta se abre quando a energia passa pela chave.|Níveis|Código de progresso|Cole este código em outro aparelho para continuar de onde parou.|Sequência: {n}|Música|Vibração|Configurações|Vocês jogam o mesmo nível ao mesmo tempo e veem as jogadas um do outro. Quem resolver primeiro vence.|Código da sala:|Entrar na sala|Esperando seu amigo…|Você|Rival|Revanche|Seu rival quer revanche!|Seu rival saiu.|Seu rival perdeu a conexão, aguardando…|Solução|Esta sala está cheia ou não existe mais.|Não foi possível conectar. Verifique a internet e tente de novo.|Corra comigo ao vivo no {g}! Toque para entrar: {l}|Sair da corrida?
+it|Italiano|Gioca|Livello {n}|Sfida un amico|Gioca senza pubblicità|Pubblicità|Avvia|Annulla|Ricomincia|Livello completato!|Livello successivo|Gioca ancora|Nuovi livelli in arrivo|Livello fallito|L'energia è uscita dal tabellone.|L'energia è finita in un vicolo cieco.|Una freccia ha rimandato indietro l'energia.|L'energia gira in tondo.|Riprova|Guarda una pubblicità e salta il livello|Salta livello|Annulla|Gara|Copia|Copiato|ID o codice non leggibile. Controlla di averlo copiato tutto.|Continua|Esci|Hai vinto!|Ha vinto il tuo rivale|Niente pubblicità nel menu principale|Salta i livelli senza guardare pubblicità|Pagamento unico|OK|Acquista|Lingua|Audio|Menu principale|Livello del giorno|Lo stesso livello per tutti, ogni giorno. Il tempo parte una volta e non si ferma.|Il tuo nome:|Aiuto|Una freccia si gira nel verso giusto e si blocca.|Guarda pubblicità|Invita un amico|Ho risolto il livello del giorno di {g} in {t}. Tu quanto ci metti? {l}|Classifica amici|Questo risultato è di un altro giorno.|Classifica mondiale|Nome, paese e tempo sono visibili a tutti. Usa un soprannome, non il tuo vero nome.|Entra in classifica|Classifica non raggiungibile. Controlla la connessione e riprova.|Il tuo paese:|La porta è chiusa: prendi prima la chiave.|Tocca la freccia gialla, poi premi Avvia.|Porta l'energia a tutti i bersagli. Puoi toccare ogni freccia fino a 2 volte.|Novità: i portali! L'energia entra in uno ed esce dall'altro nella stessa direzione.|Novità: le porte! Una porta si apre quando l'energia passa dalla chiave.|Livelli|Codice progressi|Incolla questo codice su un altro dispositivo per riprendere da dove eri.|Serie: {n}|Musica|Vibrazione|Impostazioni|Giocate lo stesso livello nello stesso momento e vedete le mosse dell'altro. Vince chi lo risolve per primo.|Codice stanza:|Entra nella stanza|In attesa del tuo amico…|Tu|Rivale|Rivincita|Il tuo rivale vuole la rivincita!|Il tuo rivale è uscito.|Il tuo rivale ha perso la connessione, attendi…|Soluzione|Questa stanza è piena o non esiste più.|Connessione non riuscita. Controlla internet e riprova.|Sfidami dal vivo in {g}! Tocca per entrare: {l}|Uscire dalla gara?
+nl|Nederlands|Spelen|Level {n}|Daag een vriend uit|Speel zonder reclame|Reclame|Start|Ongedaan|Opnieuw|Level gehaald!|Volgend level|Nog een keer|Binnenkort nieuwe levels|Level mislukt|De energie is van het bord gegaan.|De energie liep dood.|Een pijl stuurde de energie terug.|De energie draait rondjes.|Probeer opnieuw|Bekijk reclame en sla level over|Level overslaan|Annuleren|Race|Kopiëren|Gekopieerd|ID of code niet leesbaar. Controleer of je alles hebt gekopieerd.|Doorgaan|Verlaten|Je wint!|Je rivaal wint|Geen reclame meer in het hoofdmenu|Sla levels over zonder reclame|Eenmalige betaling|OK|Kopen|Taal|Geluid|Hoofdmenu|Level van de dag|Elke dag hetzelfde level voor iedereen. De klok start één keer en stopt niet.|Jouw naam:|Hint|Eén pijl draait de goede kant op en zit vast.|Bekijk reclame|Vriend uitnodigen|Ik heb het level van de dag in {g} opgelost in {t}. Hoe snel ben jij? {l}|Ranglijst van vrienden|Dit resultaat is van een andere dag.|Wereldranglijst|Je naam, land en tijd zijn voor iedereen zichtbaar. Gebruik een bijnaam, niet je echte naam.|Doe mee|Ranglijst niet bereikbaar. Controleer je internet en probeer het opnieuw.|Jouw land:|De deur is op slot: pak eerst de sleutel.|Tik op de gele pijl en druk dan op Start.|Breng de energie naar alle doelen. Je kunt elke pijl maximaal 2 keer aantikken.|Nieuw: portalen! Energie die in het ene portaal gaat, komt in dezelfde richting uit het andere.|Nieuw: deuren! Een deur gaat open zodra de energie door de sleutel gaat.|Levels|Voortgangscode|Plak deze code op een ander apparaat om daar verder te gaan.|Reeks: {n}|Muziek|Trillen|Instellingen|Jullie spelen tegelijk hetzelfde level en zien elkaars zetten. Wie het als eerste oplost, wint.|Kamercode:|Kamer in|Wachten op je vriend…|Jij|Rivaal|Revanche|Je rivaal wil een revanche!|Je rivaal is weg.|Je rivaal is de verbinding kwijt, even wachten…|Oplossing|Deze kamer is vol of bestaat niet meer.|Geen verbinding. Controleer je internet en probeer het opnieuw.|Race live tegen mij in {g}! Tik om mee te doen: {l}|Race verlaten?
+pl|Polski|Graj|Poziom {n}|Ścigaj się ze znajomym|Graj bez reklam|Reklama|Start|Cofnij|Od nowa|Poziom ukończony!|Następny poziom|Zagraj ponownie|Nowe poziomy wkrótce|Poziom nieudany|Energia opuściła planszę.|Energia trafiła w ślepy zaułek.|Strzałka zawróciła energię.|Energia krąży w kółko.|Spróbuj ponownie|Obejrzyj reklamę i pomiń poziom|Pomiń poziom|Anuluj|Wyścig|Kopiuj|Skopiowano|Nie udało się odczytać identyfikatora lub kodu. Sprawdź, czy został skopiowany w całości.|Graj dalej|Wyjdź|Wygrywasz!|Wygrywa rywal|Bez reklamy w menu głównym|Pomijaj poziomy bez oglądania reklam|Jednorazowa płatność|OK|Kup|Język|Dźwięk|Menu główne|Poziom dnia|Codziennie ten sam poziom dla wszystkich. Zegar rusza raz i się nie zatrzymuje.|Twoje imię:|Podpowiedź|Jedna strzałka obróci się we właściwą stronę i zablokuje.|Obejrzyj reklamę|Zaproś znajomego|Poziom dnia w {g} rozwiązany, mój czas: {t}. A twój? {l}|Ranking znajomych|Ten wynik jest z innego dnia.|Ranking światowy|Twoja nazwa, kraj i czas są widoczne dla wszystkich. Użyj pseudonimu, nie prawdziwego imienia.|Dołącz do rankingu|Brak połączenia z rankingiem. Sprawdź internet i spróbuj ponownie.|Twój kraj:|Drzwi są zamknięte: najpierw zdobądź klucz.|Dotknij żółtej strzałki, potem naciśnij Start.|Doprowadź energię do wszystkich celów. Każdą strzałkę możesz dotknąć najwyżej 2 razy.|Nowość: portale! Energia wchodzi w jeden i wychodzi z drugiego w tym samym kierunku.|Nowość: drzwi! Otwierają się, gdy energia przejdzie przez klucz.|Poziomy|Kod postępu|Wklej ten kod na innym urządzeniu, aby grać dalej od tego miejsca.|Seria: {n}|Muzyka|Wibracje|Ustawienia|Gracie ten sam poziom w tym samym czasie i widzicie swoje ruchy. Wygrywa ten, kto rozwiąże go pierwszy.|Kod pokoju:|Wejdź do pokoju|Czekamy na znajomego…|Ty|Rywal|Rewanż|Rywal chce rewanżu!|Rywal wyszedł.|Rywal stracił połączenie, czekamy…|Rozwiązanie|Ten pokój jest pełny lub już nie istnieje.|Brak połączenia. Sprawdź internet i spróbuj ponownie.|Ścigaj się ze mną na żywo w {g}! Dotknij, aby wejść: {l}|Opuścić wyścig?
+ro|Română|Joacă|Nivelul {n}|Provoacă un prieten|Joacă fără reclame|Reclamă|Start|Anulează|Resetează|Nivel terminat!|Nivelul următor|Joacă din nou|Niveluri noi în curând|Nivel ratat|Energia a ieșit de pe tablă.|Energia a ajuns într-o fundătură.|O săgeată a trimis energia înapoi.|Energia se învârte în cerc.|Încearcă din nou|Vezi o reclamă și sari nivelul|Sari nivelul|Renunță|Cursă|Copiază|Copiat|ID-ul sau codul nu a putut fi citit. Verifică dacă l-ai copiat complet.|Continuă|Ieși|Ai câștigat!|Rivalul a câștigat|Fără reclamă în meniul principal|Sari niveluri fără reclame|Plată unică|OK|Cumpără|Limbă|Sunet|Meniu principal|Nivelul zilei|Același nivel pentru toți, în fiecare zi. Cronometrul pornește o dată și nu se oprește.|Numele tău:|Indiciu|O săgeată se întoarce corect și se blochează.|Vezi reclama|Invită un prieten|Am rezolvat nivelul zilei din {g} în {t}. Tu cât faci? {l}|Clasamentul prietenilor|Acest rezultat este din altă zi.|Clasament mondial|Numele, țara și timpul tău sunt vizibile tuturor. Folosește o poreclă, nu numele real.|Intră în clasament|Clasamentul nu poate fi accesat. Verifică internetul și încearcă din nou.|Țara ta:|Ușa este încuiată: ia mai întâi cheia.|Atinge săgeata galbenă, apoi apasă Start.|Trimite energia la toate țintele. Poți atinge fiecare săgeată de cel mult 2 ori.|Nou: portaluri! Energia intră într-unul și iese din celălalt în aceeași direcție.|Nou: uși! O ușă se deschide când energia trece prin cheie.|Niveluri|Cod de progres|Lipește acest cod pe alt dispozitiv ca să continui de unde ai rămas.|Serie: {n}|Muzică|Vibrații|Setări|Jucați același nivel în același timp și vă vedeți mutările. Câștigă cine îl rezolvă primul.|Codul camerei:|Intră în cameră|Îl așteptăm pe prietenul tău…|Tu|Rival|Revanșă|Rivalul vrea revanșa!|Rivalul a plecat.|Rivalul a pierdut conexiunea, așteptăm…|Soluție|Camera este plină sau nu mai există.|Nu s-a putut conecta. Verifică internetul și încearcă din nou.|Întrece-te live cu mine în {g}! Atinge ca să intri: {l}|Părăsești cursa?
+cs|Čeština|Hrát|Úroveň {n}|Závod s kamarádem|Hrát bez reklam|Reklama|Start|Zpět|Znovu uspořádat|Úroveň dokončena!|Další úroveň|Hrát znovu|Nové úrovně již brzy|Úroveň se nezdařila|Energie opustila herní plochu.|Energie skončila ve slepé uličce.|Šipka poslala energii zpět.|Energie se točí v kruhu.|Zkusit znovu|Zhlédnout reklamu a přeskočit úroveň|Přeskočit úroveň|Zrušit|Závod|Kopírovat|Zkopírováno|ID nebo kód nelze přečíst. Zkontroluj, že je zkopírovaný celý.|Pokračovat|Odejít|Vyhráváš!|Vyhrává soupeř|Bez reklamy v hlavním menu|Přeskakování úrovní bez reklam|Jednorázová platba|OK|Koupit|Jazyk|Zvuk|Hlavní menu|Úroveň dne|Každý den stejná úroveň pro všechny. Čas se spustí jednou a nezastaví se.|Tvoje jméno:|Nápověda|Jedna šipka se otočí správně a zamkne se.|Zhlédnout reklamu|Pozvat kamaráda|Úroveň dne v {g} vyřešena, můj čas: {t}. Jak rychle to dáš ty? {l}|Žebříček kamarádů|Tento výsledek je z jiného dne.|Světový žebříček|Tvoje jméno, zemi a čas uvidí všichni. Použij přezdívku, ne skutečné jméno.|Zapojit se|Žebříček není dostupný. Zkontroluj internet a zkus to znovu.|Tvoje země:|Dveře jsou zamčené: nejdřív získej klíč.|Klepni na žlutou šipku a pak na Start.|Doveď energii ke všem cílům. Na každou šipku můžeš klepnout nejvýš 2krát.|Novinka: portály! Energie vejde do jednoho a vyjde z druhého stejným směrem.|Novinka: dveře! Otevřou se, když energie projde klíčem.|Úrovně|Kód postupu|Vlož tento kód na jiném zařízení a pokračuj tam, kde jsi teď.|Série: {n}|Hudba|Vibrace|Nastavení|Hrajete stejnou úroveň ve stejnou chvíli a vidíte navzájem své tahy. Vyhrává, kdo ji vyřeší první.|Kód místnosti:|Vstoupit|Čeká se na kamaráda…|Ty|Soupeř|Odveta|Soupeř chce odvetu!|Soupeř odešel.|Soupeř ztratil připojení, čekáme…|Řešení|Místnost je plná nebo už neexistuje.|Nelze se připojit. Zkontroluj internet a zkus to znovu.|Závoď se mnou živě v {g}! Klepni a vstup: {l}|Opustit závod?
+hu|Magyar|Játék|{n}. szint|Verseny baráttal|Játék reklám nélkül|Reklám|Indítás|Vissza|Újrakezdés|Szint teljesítve!|Következő szint|Újrajátszás|Hamarosan új szintek|Sikertelen szint|Az energia elhagyta a pályát.|Az energia zsákutcába jutott.|Egy nyíl visszaküldte az energiát.|Az energia körbe-körbe jár.|Próbáld újra|Reklám megnézése és szint átugrása|Szint átugrása|Mégse|Verseny|Másolás|Másolva|Az azonosító vagy a kód nem olvasható. Ellenőrizd, hogy a teljeset másoltad-e.|Folytatás|Kilépés|Nyertél!|Az ellenfeled nyert|Nincs reklám a főmenüben|Szintek átugrása reklám nélkül|Egyszeri fizetés|OK|Vásárlás|Nyelv|Hang|Főmenü|Napi szint|Minden nap ugyanaz a szint mindenkinek. Az óra egyszer indul, és nem áll meg.|Neved:|Tipp|Egy nyíl a jó irányba fordul, és rögzül.|Reklám megnézése|Barát meghívása|A {g} napi szintjét megoldottam, időm: {t}. Te milyen gyors vagy? {l}|Barátok ranglistája|Ez az eredmény egy másik napról való.|Világranglista|A neved, az országod és az időd mindenki számára látható. Becenevet használj, ne a valódi neved.|Felkerülök a listára|A ranglista nem érhető el. Ellenőrizd az internetet, és próbáld újra.|Országod:|Az ajtó zárva van: előbb szerezd meg a kulcsot.|Koppints a sárga nyílra, majd az Indítás gombra.|Juttasd el az energiát minden célhoz. Minden nyílra legfeljebb 2-szer koppinthatsz.|Új: portálok! Az energia az egyikbe belép, a másikból ugyanabba az irányba lép ki.|Új: ajtók! Az ajtó kinyílik, ha az energia áthalad a kulcson.|Szintek|Haladási kód|Illeszd be ezt a kódot egy másik eszközön, és folytasd onnan, ahol tartasz.|Sorozat: {n}|Zene|Rezgés|Beállítások|Egyszerre játsszátok ugyanazt a szintet, és látjátok egymás lépéseit. Az nyer, aki előbb megoldja.|Szobakód:|Belépés a szobába|Várakozás a barátodra…|Te|Ellenfél|Visszavágó|Az ellenfeled visszavágót kér!|Az ellenfeled kilépett.|Az ellenfeled kapcsolata megszakadt, várakozás…|Megoldás|Ez a szoba megtelt, vagy már nem létezik.|Nem sikerült csatlakozni. Ellenőrizd az internetet, és próbáld újra.|Versenyezz velem élőben a {g} játékban! Koppints a belépéshez: {l}|Kilépsz a versenyből?
+el|Ελληνικά|Παίξε|Επίπεδο {n}|Αγώνας με φίλο|Χωρίς διαφημίσεις|Διαφήμιση|Έναρξη|Αναίρεση|Επαναφορά|Το επίπεδο ολοκληρώθηκε!|Επόμενο επίπεδο|Παίξε ξανά|Νέα επίπεδα σύντομα|Αποτυχία|Η ενέργεια βγήκε από το ταμπλό.|Η ενέργεια έφτασε σε αδιέξοδο.|Ένα βέλος έστειλε πίσω την ενέργεια.|Η ενέργεια κάνει κύκλους.|Δοκίμασε ξανά|Δες διαφήμιση και προσπέρασε το επίπεδο|Προσπέραση επιπέδου|Άκυρο|Αγώνας|Αντιγραφή|Αντιγράφηκε|Το ID ή ο κωδικός δεν διαβάζεται. Βεβαιώσου ότι τα αντέγραψες όλα.|Συνέχεια|Έξοδος|Κέρδισες!|Κέρδισε ο αντίπαλος|Χωρίς διαφήμιση στο κύριο μενού|Προσπέρασε επίπεδα χωρίς διαφημίσεις|Εφάπαξ πληρωμή|OK|Αγορά|Γλώσσα|Ήχος|Κύριο μενού|Επίπεδο ημέρας|Κάθε μέρα το ίδιο επίπεδο για όλους. Ο χρόνος ξεκινά μία φορά και δεν σταματά.|Το όνομά σου:|Βοήθεια|Ένα βέλος γυρίζει σωστά και κλειδώνει.|Δες διαφήμιση|Κάλεσε έναν φίλο|Έλυσα το επίπεδο ημέρας του {g} σε {t}. Εσύ πόσο γρήγορα το λύνεις; {l}|Κατάταξη φίλων|Αυτό το αποτέλεσμα είναι από άλλη μέρα.|Παγκόσμια κατάταξη|Το όνομα, η χώρα και ο χρόνος σου φαίνονται σε όλους. Βάλε ψευδώνυμο, όχι το πραγματικό σου όνομα.|Μπες στην κατάταξη|Η κατάταξη δεν είναι διαθέσιμη. Έλεγξε το ίντερνετ και δοκίμασε ξανά.|Η χώρα σου:|Η πόρτα είναι κλειδωμένη: πάρε πρώτα το κλειδί.|Πάτησε το κίτρινο βέλος και μετά Έναρξη.|Στείλε την ενέργεια σε όλους τους στόχους. Μπορείς να πατήσεις κάθε βέλος έως 2 φορές.|Νέο: πύλες! Η ενέργεια μπαίνει στη μία και βγαίνει από την άλλη στην ίδια κατεύθυνση.|Νέο: πόρτες! Η πόρτα ανοίγει όταν η ενέργεια περάσει από το κλειδί.|Επίπεδα|Κωδικός προόδου|Επικόλλησε αυτόν τον κωδικό σε άλλη συσκευή για να συνεχίσεις από εδώ.|Σερί: {n}|Μουσική|Δόνηση|Ρυθμίσεις|Παίζετε το ίδιο επίπεδο ταυτόχρονα και βλέπετε ο ένας τις κινήσεις του άλλου. Κερδίζει όποιος το λύσει πρώτος.|Κωδικός δωματίου:|Είσοδος|Περιμένουμε τον φίλο σου…|Εσύ|Αντίπαλος|Ρεβάνς|Ο αντίπαλος θέλει ρεβάνς!|Ο αντίπαλος έφυγε.|Ο αντίπαλος έχασε τη σύνδεση, αναμονή…|Λύση|Το δωμάτιο είναι γεμάτο ή δεν υπάρχει πια.|Η σύνδεση απέτυχε. Έλεγξε το ίντερνετ και δοκίμασε ξανά.|Παίξε ζωντανά εναντίον μου στο {g}! Πάτησε για είσοδο: {l}|Έξοδος από τον αγώνα;
+sv|Svenska|Spela|Nivå {n}|Utmana en vän|Spela utan reklam|Reklam|Starta|Ångra|Börja om|Nivån klar!|Nästa nivå|Spela igen|Nya nivåer kommer snart|Nivån misslyckades|Energin lämnade spelplanen.|Energin hamnade i en återvändsgränd.|En pil skickade tillbaka energin.|Energin går runt i cirklar.|Försök igen|Se reklam och hoppa över nivån|Hoppa över nivån|Avbryt|Tävling|Kopiera|Kopierat|Kunde inte läsa ID:t eller koden. Kontrollera att du kopierade allt.|Fortsätt|Lämna|Du vann!|Din rival vann|Ingen reklam i huvudmenyn|Hoppa över nivåer utan reklam|Engångsbetalning|OK|Köp|Språk|Ljud|Huvudmeny|Dagens nivå|Samma nivå för alla, varje dag. Klockan startar en gång och stannar inte.|Ditt namn:|Ledtråd|En pil vrids åt rätt håll och låses.|Se reklam|Bjud in en vän|Jag löste dagens nivå i {g} på {t}. Hur snabb är du? {l}|Vänner på topplistan|Det här resultatet är från en annan dag.|Världsranking|Ditt namn, ditt land och din tid syns för alla. Använd ett smeknamn, inte ditt riktiga namn.|Gå med i rankingen|Rankingen kunde inte nås. Kontrollera internet och försök igen.|Ditt land:|Dörren är låst: ta nyckeln först.|Tryck på den gula pilen och sedan på Starta.|Led energin till alla mål. Du kan trycka på varje pil högst 2 gånger.|Nytt: portaler! Energin går in i den ena och ut ur den andra i samma riktning.|Nytt: dörrar! En dörr öppnas när energin har passerat nyckeln.|Nivåer|Framstegskod|Klistra in koden på en annan enhet för att fortsätta där du är.|Svit: {n}|Musik|Vibration|Inställningar|Ni spelar samma nivå samtidigt och ser varandras drag. Den som löser den först vinner.|Rumskod:|Gå in i rummet|Väntar på din vän…|Du|Rival|Revansch|Din rival vill ha revansch!|Din rival har lämnat.|Din rival tappade anslutningen, väntar…|Lösning|Rummet är fullt eller finns inte längre.|Kunde inte ansluta. Kontrollera internet och försök igen.|Tävla live mot mig i {g}! Tryck för att gå med: {l}|Lämna tävlingen?
+da|Dansk|Spil|Bane {n}|Udfordr en ven|Spil uden reklamer|Reklame|Start|Fortryd|Nulstil|Bane klaret!|Næste bane|Spil igen|Nye baner på vej|Bane mislykkedes|Energien forlod brættet.|Energien endte i en blindgyde.|En pil sendte energien tilbage.|Energien kører i ring.|Prøv igen|Se en reklame og spring banen over|Spring banen over|Annuller|Kapløb|Kopiér|Kopieret|ID'et eller koden kunne ikke læses. Tjek, at du kopierede det hele.|Fortsæt|Forlad|Du vandt!|Din rival vandt|Ingen reklame i hovedmenuen|Spring baner over uden reklamer|Engangsbetaling|OK|Køb|Sprog|Lyd|Hovedmenu|Dagens bane|Den samme bane til alle, hver dag. Uret starter én gang og stopper ikke.|Dit navn:|Tip|En pil drejer den rigtige vej og låses.|Se reklame|Inviter en ven|Jeg løste dagens bane i {g} på {t}. Hvor hurtig er du? {l}|Venners rangliste|Dette resultat er fra en anden dag.|Verdensrangliste|Dit navn, land og din tid kan ses af alle. Brug et kaldenavn, ikke dit rigtige navn.|Kom på ranglisten|Ranglisten kunne ikke hentes. Tjek internettet, og prøv igen.|Dit land:|Døren er låst: hent nøglen først.|Tryk på den gule pil og derefter på Start.|Før energien til alle mål. Du kan trykke på hver pil op til 2 gange.|Nyt: portaler! Energien går ind i den ene og ud af den anden i samme retning.|Nyt: døre! En dør åbner, når energien har passeret nøglen.|Baner|Fremskridtskode|Indsæt koden på en anden enhed for at fortsætte, hvor du slap.|Stime: {n}|Musik|Vibration|Indstillinger|I spiller den samme bane samtidig og ser hinandens træk. Den, der løser den først, vinder.|Rumkode:|Gå ind i rummet|Venter på din ven…|Dig|Rival|Revanche|Din rival vil have revanche!|Din rival er gået.|Din rival mistede forbindelsen, venter…|Løsning|Rummet er fuldt eller findes ikke længere.|Kunne ikke oprette forbindelse. Tjek internettet, og prøv igen.|Dyst live mod mig i {g}! Tryk for at være med: {l}|Forlad kapløbet?
+nb|Norsk|Spill|Brett {n}|Utfordre en venn|Spill uten reklame|Reklame|Start|Angre|Nullstill|Brett fullført!|Neste brett|Spill igjen|Nye brett kommer snart|Brettet mislyktes|Energien forlot spillområdet.|Energien havnet i en blindvei.|En pil sendte energien tilbake.|Energien går i ring.|Prøv igjen|Se reklame og hopp over brettet|Hopp over brettet|Avbryt|Kappløp|Kopier|Kopiert|Kunne ikke lese ID-en eller koden. Sjekk at du kopierte alt.|Fortsett|Forlat|Du vant!|Rivalen din vant|Ingen reklame i hovedmenyen|Hopp over brett uten reklame|Engangsbetaling|OK|Kjøp|Språk|Lyd|Hovedmeny|Dagens brett|Samme brett for alle, hver dag. Klokken starter én gang og stopper ikke.|Navnet ditt:|Hint|En pil snur riktig vei og låses.|Se reklame|Inviter en venn|Jeg løste dagens brett i {g} på {t}. Hvor rask er du? {l}|Venners rangliste|Dette resultatet er fra en annen dag.|Verdensrangliste|Navnet, landet og tiden din er synlig for alle. Bruk et kallenavn, ikke det ekte navnet ditt.|Bli med på listen|Fikk ikke kontakt med ranglisten. Sjekk internett og prøv igjen.|Landet ditt:|Døren er låst: ta nøkkelen først.|Trykk på den gule pilen og så på Start.|Før energien til alle målene. Du kan trykke på hver pil opptil 2 ganger.|Nytt: portaler! Energien går inn i den ene og ut av den andre i samme retning.|Nytt: dører! En dør åpnes når energien har passert nøkkelen.|Brett|Fremdriftskode|Lim inn koden på en annen enhet for å fortsette der du slapp.|Rekke: {n}|Musikk|Vibrasjon|Innstillinger|Dere spiller samme brett samtidig og ser hverandres trekk. Den som løser det først, vinner.|Romkode:|Gå inn i rommet|Venter på vennen din…|Du|Rival|Omkamp|Rivalen din vil ha omkamp!|Rivalen din har gått.|Rivalen din mistet forbindelsen, venter…|Løsning|Rommet er fullt eller finnes ikke lenger.|Fikk ikke kontakt. Sjekk internett og prøv igjen.|Konkurrer live mot meg i {g}! Trykk for å bli med: {l}|Forlate kappløpet?
+fi|Suomi|Pelaa|Taso {n}|Haasta ystävä|Pelaa ilman mainoksia|Mainos|Aloita|Kumoa|Nollaa|Taso läpäisty!|Seuraava taso|Pelaa uudelleen|Uusia tasoja tulossa|Taso epäonnistui|Energia poistui pelilaudalta.|Energia päätyi umpikujaan.|Nuoli lähetti energian takaisin.|Energia kiertää kehää.|Yritä uudelleen|Katso mainos ja ohita taso|Ohita taso|Peruuta|Kisa|Kopioi|Kopioitu|Tunnusta tai koodia ei voitu lukea. Tarkista, että kopioit sen kokonaan.|Jatka|Poistu|Voitit!|Vastustajasi voitti|Ei mainosta päävalikossa|Ohita tasoja ilman mainoksia|Kertamaksu|OK|Osta|Kieli|Ääni|Päävalikko|Päivän taso|Sama taso kaikille joka päivä. Kello käynnistyy kerran eikä pysähdy.|Nimesi:|Vihje|Yksi nuoli kääntyy oikein ja lukittuu.|Katso mainos|Kutsu ystävä|Ratkaisin pelin {g} päivän tason ajassa {t}. Kuinka nopea sinä olet? {l}|Ystävien sijoitukset|Tämä tulos on toiselta päivältä.|Maailman sijoitukset|Nimesi, maasi ja aikasi näkyvät kaikille. Käytä lempinimeä, älä oikeaa nimeäsi.|Liity listalle|Sijoituksia ei voitu ladata. Tarkista verkko ja yritä uudelleen.|Maasi:|Ovi on lukossa: hae ensin avain.|Napauta keltaista nuolta ja sitten Aloita.|Vie energia kaikkiin kohteisiin. Voit napauttaa jokaista nuolta enintään 2 kertaa.|Uutta: portaalit! Energia menee yhdestä sisään ja tulee toisesta ulos samaan suuntaan.|Uutta: ovet! Ovi aukeaa, kun energia on kulkenut avaimen läpi.|Tasot|Edistymiskoodi|Liitä tämä koodi toisessa laitteessa ja jatka siitä, mihin jäit.|Putki: {n}|Musiikki|Värinä|Asetukset|Pelaatte samaa tasoa samaan aikaan ja näette toistenne siirrot. Ensimmäisenä ratkaissut voittaa.|Huonekoodi:|Mene huoneeseen|Odotetaan ystävääsi…|Sinä|Vastustaja|Uusintaottelu|Vastustajasi haluaa uusinnan!|Vastustajasi poistui.|Vastustajasi yhteys katkesi, odotetaan…|Ratkaisu|Huone on täynnä tai sitä ei enää ole.|Yhteys epäonnistui. Tarkista verkko ja yritä uudelleen.|Kisaa livenä minua vastaan pelissä {g}! Liity napauttamalla: {l}|Poistutaanko kisasta?
+ru|Русский|Играть|Уровень {n}|Гонка с другом|Играть без рекламы|Реклама|Старт|Отменить|Сбросить|Уровень пройден!|Следующий уровень|Играть снова|Скоро новые уровни|Уровень не пройден|Энергия вышла за пределы поля.|Энергия попала в тупик.|Стрелка отправила энергию назад.|Энергия движется по кругу.|Попробовать снова|Посмотреть рекламу и пропустить уровень|Пропустить уровень|Отмена|Гонка|Копировать|Скопировано|Не удалось прочитать ID или код. Проверь, что он скопирован полностью.|Продолжить|Выйти|Победа!|Соперник победил|Без рекламы в главном меню|Пропуск уровней без просмотра рекламы|Разовый платёж|ОК|Купить|Язык|Звук|Главное меню|Уровень дня|Каждый день один уровень для всех. Время запускается один раз и не останавливается.|Твоё имя:|Подсказка|Одна стрелка повернётся правильно и закрепится.|Смотреть рекламу|Пригласить друга|Уровень дня в {g} пройден, моё время: {t}. А твоё? {l}|Рейтинг друзей|Этот результат за другой день.|Мировой рейтинг|Твоё имя, страна и время видны всем. Используй псевдоним, а не настоящее имя.|Войти в рейтинг|Рейтинг недоступен. Проверь интернет и попробуй снова.|Твоя страна:|Дверь заперта: сначала возьми ключ.|Нажми на жёлтую стрелку, затем «Старт».|Проведи энергию ко всем целям. На каждую стрелку можно нажать до 2 раз.|Новое: порталы! Энергия входит в один и выходит из другого в том же направлении.|Новое: двери! Дверь откроется, когда энергия пройдёт через ключ.|Уровни|Код прогресса|Вставь этот код на другом устройстве и продолжай с того же места.|Серия: {n}|Музыка|Вибрация|Настройки|Вы одновременно играете один уровень и видите ходы друг друга. Побеждает тот, кто решит первым.|Код комнаты:|Войти в комнату|Ждём твоего друга…|Ты|Соперник|Реванш|Соперник хочет реванш!|Соперник вышел.|Соперник потерял связь, ждём…|Решение|Комната заполнена или больше не существует.|Нет соединения. Проверь интернет и попробуй снова.|Сыграй со мной вживую в {g}! Нажми, чтобы войти: {l}|Выйти из гонки?
+uk|Українська|Грати|Рівень {n}|Перегони з другом|Грати без реклами|Реклама|Старт|Назад|Скинути|Рівень пройдено!|Наступний рівень|Грати знову|Незабаром нові рівні|Рівень не пройдено|Енергія вийшла за межі поля.|Енергія потрапила в глухий кут.|Стрілка відправила енергію назад.|Енергія рухається по колу.|Спробувати ще раз|Переглянути рекламу й пропустити рівень|Пропустити рівень|Скасувати|Перегони|Копіювати|Скопійовано|Не вдалося прочитати ID або код. Перевір, чи його скопійовано повністю.|Продовжити|Вийти|Перемога!|Суперник переміг|Без реклами в головному меню|Пропуск рівнів без перегляду реклами|Одноразовий платіж|OK|Купити|Мова|Звук|Головне меню|Рівень дня|Щодня один рівень для всіх. Час запускається один раз і не зупиняється.|Твоє ім'я:|Підказка|Одна стрілка повернеться правильно й закріпиться.|Дивитися рекламу|Запросити друга|Рівень дня в {g} пройдено, мій час: {t}. А твій? {l}|Рейтинг друзів|Цей результат за інший день.|Світовий рейтинг|Твоє ім'я, країну та час бачать усі. Використовуй псевдонім, а не справжнє ім'я.|Увійти в рейтинг|Рейтинг недоступний. Перевір інтернет і спробуй ще раз.|Твоя країна:|Двері замкнені: спершу візьми ключ.|Натисни на жовту стрілку, потім «Старт».|Проведи енергію до всіх цілей. На кожну стрілку можна натиснути до 2 разів.|Нове: портали! Енергія входить в один і виходить з іншого в тому самому напрямку.|Нове: двері! Двері відчиняться, коли енергія пройде через ключ.|Рівні|Код прогресу|Встав цей код на іншому пристрої та продовжуй з того самого місця.|Серія: {n}|Музика|Вібрація|Налаштування|Ви одночасно граєте той самий рівень і бачите ходи одне одного. Перемагає той, хто розв'яже першим.|Код кімнати:|Увійти до кімнати|Чекаємо на твого друга…|Ти|Суперник|Реванш|Суперник хоче реванш!|Суперник вийшов.|Суперник втратив зв'язок, чекаємо…|Розв'язок|Кімната заповнена або більше не існує.|Немає з'єднання. Перевір інтернет і спробуй ще раз.|Зіграй зі мною наживо в {g}! Натисни, щоб увійти: {l}|Вийти з перегонів?
+bg|Български|Играй|Ниво {n}|Състезание с приятел|Играй без реклами|Реклама|Старт|Отмени|Нулирай|Нивото е завършено!|Следващо ниво|Играй отново|Очаквай нови нива|Неуспешно ниво|Енергията излезе извън полето.|Енергията стигна до задънена улица.|Стрелка върна енергията обратно.|Енергията се върти в кръг.|Опитай отново|Гледай реклама и пропусни нивото|Пропусни нивото|Отказ|Състезание|Копирай|Копирано|ID или кодът не може да се прочете. Провери дали е копиран изцяло.|Продължи|Излез|Печелиш!|Съперникът печели|Без реклама в главното меню|Пропускай нива без реклами|Еднократно плащане|OK|Купи|Език|Звук|Главно меню|Ниво на деня|Всеки ден едно и също ниво за всички. Времето тръгва веднъж и не спира.|Твоето име:|Подсказка|Една стрелка се завърта правилно и се заключва.|Гледай реклама|Покани приятел|Реших нивото на деня в {g} за {t}. А ти колко бързо ще го решиш? {l}|Класация на приятели|Този резултат е от друг ден.|Световна класация|Името, държавата и времето ти се виждат от всички. Използвай прякор, а не истинското си име.|Влез в класацията|Няма връзка с класацията. Провери интернета и опитай отново.|Твоята държава:|Вратата е заключена: първо вземи ключа.|Докосни жълтата стрелка, после натисни Старт.|Изпрати енергията до всички цели. Можеш да докоснеш всяка стрелка до 2 пъти.|Ново: портали! Енергията влиза в единия и излиза от другия в същата посока.|Ново: врати! Вратата се отваря, когато енергията мине през ключа.|Нива|Код за напредък|Постави този код на друго устройство, за да продължиш оттам, докъдето си.|Серия: {n}|Музика|Вибрация|Настройки|Играете едно и също ниво едновременно и виждате ходовете си. Печели този, който го реши пръв.|Код на стаята:|Влез в стаята|Чакаме приятеля ти…|Ти|Съперник|Реванш|Съперникът иска реванш!|Съперникът напусна.|Съперникът загуби връзка, изчакваме…|Решение|Стаята е пълна или вече не съществува.|Няма връзка. Провери интернета и опитай отново.|Състезавай се с мен на живо в {g}! Докосни, за да влезеш: {l}|Излизане от състезанието?
+az|Azərbaycanca|Oyna|Səviyyə {n}|Dostunla yarış|Reklamsız oyna|Reklam|Başla|Geri al|Sıfırla|Səviyyə tamamlandı!|Növbəti səviyyə|Yenidən oyna|Tezliklə yeni səviyyələr|Səviyyə uğursuz oldu|Enerji oyun sahəsindən çıxdı.|Enerji dalana dirəndi.|Bir ox enerjini geri göndərdi.|Enerji eyni yolda fırlanır.|Yenidən cəhd et|Reklama bax, səviyyəni keç|Səviyyəni keç|İmtina|Yarış|Kopyala|Kopyalandı|ID və ya kod oxunmadı. Tam kopyaladığını yoxla.|Davam et|Çıx|Qazandın!|Rəqibin qazandı|Əsas menyuda reklam olmur|Səviyyələri reklamsız keçirsən|Birdəfəlik ödəniş|OK|Satın al|Dil|Səs|Əsas menyu|Günün səviyyəsi|Hər gün hamıya eyni səviyyə. Vaxt bir dəfə başlayır və dayanmır.|Adın:|İpucu|Bir ox düzgün yönə dönür və kilidlənir.|Reklama bax|Dostunu dəvət et|{g} oyununda günün səviyyəsini həll etdim, vaxtım: {t}. Bəs sən? {l}|Dostların sıralaması|Bu nəticə başqa günə aiddir.|Dünya sıralaması|Adın, ölkən və vaxtın hamıya görünür. Əsl adın yox, ləqəb istifadə et.|Sıralamaya qoşul|Sıralamaya qoşulmaq olmadı. İnterneti yoxla və yenidən cəhd et.|Ölkən:|Qapı kilidlidir: əvvəl açarı götür.|Sarı oxa toxun, sonra Başla düyməsinə bas.|Enerjini bütün hədəflərə çatdır. Hər oxa ən çoxu 2 dəfə toxuna bilərsən.|Yeni: Portal! Bir portala girən enerji digərindən eyni istiqamətdə çıxır.|Yeni: Qapı! Enerji açardan keçəndə qapı açılır.|Səviyyələr|İrəliləyiş kodu|Bu kodu başqa cihazda yapışdır və qaldığın yerdən davam et.|Seriya: {n}|Musiqi|Titrəmə|Ayarlar|İkiniz eyni vaxtda eyni səviyyəni oynayırsınız və bir-birinizin gedişlərini görürsünüz. İlk həll edən qazanır.|Otaq kodu:|Otağa gir|Dostun gözlənilir…|Sən|Rəqib|Revanş|Rəqibin revanş istəyir!|Rəqibin çıxdı.|Rəqibinin bağlantısı kəsildi, gözlənilir…|Həll|Bu otaq doludur və ya artıq yoxdur.|Bağlantı qurulmadı. İnterneti yoxla və yenidən cəhd et.|{g} oyununda mənimlə canlı yarış! Toxun və gir: {l}|Yarışdan çıxılsın?
+ar|العربية|العب|المستوى {n}|سباق مع صديق|العب بدون إعلانات|إعلان|ابدأ|تراجع|إعادة ضبط|اكتمل المستوى!|المستوى التالي|العب مجددًا|مستويات جديدة قريبًا|فشل المستوى|خرجت الطاقة من اللوحة.|وصلت الطاقة إلى طريق مسدود.|أعاد أحد الأسهم الطاقة إلى الخلف.|تدور الطاقة في حلقة مغلقة.|حاول مجددًا|شاهد إعلانًا وتخطَّ المستوى|تخطي المستوى|إلغاء|سباق|نسخ|تم النسخ|تعذّرت قراءة المعرّف أو الرمز. تأكد من نسخه كاملًا.|متابعة|مغادرة|لقد فزت!|فاز منافسك|إزالة الإعلان من القائمة الرئيسية|تخطَّ المستويات دون مشاهدة إعلانات|دفعة واحدة|حسنًا|شراء|اللغة|الصوت|القائمة الرئيسية|مستوى اليوم|المستوى نفسه للجميع كل يوم. يبدأ الوقت مرة واحدة ولا يتوقف.|اسمك:|تلميح|يدور سهم واحد إلى الاتجاه الصحيح ويُقفل.|مشاهدة إعلان|ادعُ صديقًا|حللت مستوى اليوم في {g} خلال {t}. كم ستستغرق أنت؟ {l}|ترتيب الأصدقاء|هذه النتيجة من يوم آخر.|الترتيب العالمي|اسمك وبلدك ووقتك مرئية للجميع. استخدم اسمًا مستعارًا وليس اسمك الحقيقي.|انضم إلى الترتيب|تعذّر الوصول إلى الترتيب. تحقق من الإنترنت وحاول مجددًا.|بلدك:|الباب مقفل: احصل على المفتاح أولًا.|المس السهم الأصفر ثم اضغط على «ابدأ».|أوصل الطاقة إلى كل الأهداف. يمكنك لمس كل سهم مرتين كحد أقصى.|جديد: البوابات! تدخل الطاقة من بوابة وتخرج من الأخرى في الاتجاه نفسه.|جديد: الأبواب! يُفتح الباب عندما تمر الطاقة بالمفتاح.|المستويات|رمز التقدم|الصق هذا الرمز على جهاز آخر لتتابع من حيث توقفت.|السلسلة: {n}|الموسيقى|الاهتزاز|الإعدادات|تلعبان المستوى نفسه في الوقت نفسه ويرى كل منكما حركات الآخر. يفوز من يحله أولًا.|رمز الغرفة:|دخول الغرفة|في انتظار صديقك…|أنت|المنافس|مباراة إعادة|منافسك يريد مباراة إعادة!|غادر منافسك.|انقطع اتصال منافسك، جارٍ الانتظار…|الحل|هذه الغرفة ممتلئة أو لم تعد موجودة.|تعذّر الاتصال. تحقق من الإنترنت وحاول مجددًا.|سابقني مباشرة في {g}! المس للدخول: {l}|هل تريد مغادرة السباق؟
+fa|فارسی|بازی|مرحله {n}|مسابقه با دوست|بازی بدون تبلیغ|تبلیغ|شروع|واگرد|چیدن دوباره|مرحله کامل شد!|مرحله بعد|دوباره بازی کن|مراحل جدید به‌زودی|مرحله ناموفق بود|انرژی از صفحه بازی خارج شد.|انرژی به بن‌بست رسید.|یک فلش انرژی را برگرداند.|انرژی در یک حلقه می‌چرخد.|دوباره تلاش کن|دیدن تبلیغ و رد کردن مرحله|رد کردن مرحله|انصراف|مسابقه|کپی|کپی شد|شناسه یا کد خوانده نشد. مطمئن شو کامل کپی کرده‌ای.|ادامه|خروج|بردی!|رقیبت برد|حذف تبلیغ منوی اصلی|رد کردن مراحل بدون دیدن تبلیغ|پرداخت یک‌باره|باشه|خرید|زبان|صدا|منوی اصلی|مرحله روز|هر روز یک مرحله یکسان برای همه. زمان یک بار شروع می‌شود و نمی‌ایستد.|نام تو:|راهنمایی|یک فلش به جهت درست می‌چرخد و قفل می‌شود.|دیدن تبلیغ|دعوت از دوست|مرحله روز {g} را در {t} حل کردم. تو چقدر طول می‌کشی؟ {l}|رتبه‌بندی دوستان|این نتیجه برای روز دیگری است.|رتبه‌بندی جهانی|نام، کشور و زمان تو برای همه دیده می‌شود. به‌جای نام واقعی از نام مستعار استفاده کن.|ورود به رتبه‌بندی|رتبه‌بندی در دسترس نیست. اینترنت را بررسی و دوباره تلاش کن.|کشور تو:|در قفل است: اول کلید را بردار.|روی فلش زرد بزن و بعد «شروع» را بزن.|انرژی را به همه هدف‌ها برسان. هر فلش را حداکثر ۲ بار می‌توانی لمس کنی.|جدید: دروازه! انرژی وارد یکی می‌شود و از دیگری در همان جهت بیرون می‌آید.|جدید: در! وقتی انرژی از کلید بگذرد، در باز می‌شود.|مراحل|کد پیشرفت|این کد را در دستگاه دیگری بچسبان تا از همان‌جا ادامه دهی.|پیاپی: {n}|موسیقی|لرزش|تنظیمات|هر دو هم‌زمان یک مرحله را بازی می‌کنید و حرکت‌های هم را می‌بینید. هرکس زودتر حل کند برنده است.|کد اتاق:|ورود به اتاق|در انتظار دوستت…|تو|رقیب|بازی برگشت|رقیبت بازی برگشت می‌خواهد!|رقیبت رفت.|اتصال رقیبت قطع شد، در حال انتظار…|راه‌حل|این اتاق پر است یا دیگر وجود ندارد.|اتصال برقرار نشد. اینترنت را بررسی و دوباره تلاش کن.|در {g} زنده با من مسابقه بده! برای ورود لمس کن: {l}|از مسابقه خارج می‌شوی؟
+hi|हिन्दी|खेलें|लेवल {n}|दोस्त से रेस|बिना विज्ञापन खेलें|विज्ञापन|शुरू करें|वापस लें|रीसेट|लेवल पूरा हुआ!|अगला लेवल|फिर से खेलें|नए लेवल जल्द आएँगे|लेवल पूरा नहीं हुआ|ऊर्जा बोर्ड से बाहर चली गई।|ऊर्जा बंद रास्ते में पहुँच गई।|एक तीर ने ऊर्जा को वापस भेज दिया।|ऊर्जा एक ही रास्ते पर घूम रही है।|फिर कोशिश करें|विज्ञापन देखें, लेवल छोड़ें|लेवल छोड़ें|रद्द करें|रेस|कॉपी करें|कॉपी हो गया|ID या कोड पढ़ा नहीं जा सका। देखें कि पूरा कॉपी हुआ है।|जारी रखें|छोड़ें|आप जीत गए!|आपका प्रतिद्वंद्वी जीता|मुख्य मेनू का विज्ञापन हट जाता है|बिना विज्ञापन देखे लेवल छोड़ें|एक बार का भुगतान|ठीक है|खरीदें|भाषा|आवाज़|मुख्य मेनू|आज का लेवल|हर दिन सबके लिए एक ही लेवल। घड़ी एक बार शुरू होती है और रुकती नहीं।|आपका नाम:|संकेत|एक तीर सही दिशा में घूमकर लॉक हो जाता है।|विज्ञापन देखें|दोस्त को बुलाएँ|मैंने {g} का आज का लेवल {t} में हल किया। आप कितनी जल्दी करेंगे? {l}|दोस्तों की रैंकिंग|यह नतीजा किसी और दिन का है।|विश्व रैंकिंग|आपका नाम, देश और समय सबको दिखेगा। असली नाम की जगह उपनाम रखें।|रैंकिंग में शामिल हों|रैंकिंग नहीं खुली। इंटरनेट जाँचें और फिर कोशिश करें।|आपका देश:|दरवाज़ा बंद है: पहले चाबी लें।|पीले तीर पर टैप करें, फिर "शुरू करें" दबाएँ।|ऊर्जा को सभी लक्ष्यों तक पहुँचाएँ। हर तीर पर ज़्यादा से ज़्यादा 2 बार टैप कर सकते हैं।|नया: पोर्टल! ऊर्जा एक पोर्टल में जाकर दूसरे से उसी दिशा में निकलती है।|नया: दरवाज़े! ऊर्जा चाबी से गुज़रे तो दरवाज़ा खुल जाता है।|सभी लेवल|प्रगति कोड|यह कोड दूसरे डिवाइस पर पेस्ट करें और वहीं से आगे खेलें।|लगातार: {n}|संगीत|कंपन|सेटिंग|आप दोनों एक ही समय पर वही लेवल खेलते हैं और एक-दूसरे की चालें देखते हैं। जो पहले हल करे, वह जीते।|रूम कोड:|रूम में जाएँ|दोस्त का इंतज़ार है…|आप|प्रतिद्वंद्वी|फिर से मुकाबला|आपका प्रतिद्वंद्वी फिर से खेलना चाहता है!|आपका प्रतिद्वंद्वी चला गया।|प्रतिद्वंद्वी का कनेक्शन टूट गया, इंतज़ार करें…|हल|यह रूम भरा है या अब मौजूद नहीं है।|कनेक्ट नहीं हो सका। इंटरनेट जाँचें और फिर कोशिश करें।|{g} में मुझसे लाइव रेस करें! जुड़ने के लिए टैप करें: {l}|रेस छोड़ें?
+id|Bahasa Indonesia|Main|Level {n}|Balapan dengan teman|Main tanpa iklan|Iklan|Mulai|Urungkan|Atur ulang|Level selesai!|Level berikutnya|Main lagi|Level baru segera hadir|Level gagal|Energi keluar dari papan.|Energi masuk jalan buntu.|Sebuah panah mengirim energi kembali.|Energi berputar-putar di jalur yang sama.|Coba lagi|Tonton iklan, lewati level|Lewati level|Batal|Balapan|Salin|Tersalin|ID atau kode tidak terbaca. Pastikan kamu menyalin semuanya.|Lanjutkan|Keluar|Kamu menang!|Lawanmu menang|Tanpa iklan di menu utama|Lewati level tanpa menonton iklan|Sekali bayar|OK|Beli|Bahasa|Suara|Menu utama|Level harian|Level yang sama untuk semua, setiap hari. Waktu dimulai sekali dan tidak berhenti.|Namamu:|Petunjuk|Satu panah berputar ke arah yang benar dan terkunci.|Tonton iklan|Undang teman|Aku menyelesaikan level harian {g} dalam {t}. Kamu berapa lama? {l}|Peringkat teman|Hasil ini dari hari lain.|Peringkat dunia|Nama, negara, dan waktumu terlihat oleh semua orang. Pakai nama samaran, bukan nama asli.|Ikut peringkat|Peringkat tidak dapat dibuka. Periksa internet dan coba lagi.|Negaramu:|Pintunya terkunci: ambil kuncinya dulu.|Ketuk panah kuning, lalu tekan Mulai.|Kirim energi ke semua target. Setiap panah bisa diketuk hingga 2 kali.|Baru: Portal! Energi masuk ke satu portal dan keluar dari portal lain ke arah yang sama.|Baru: Pintu! Pintu terbuka setelah energi melewati kunci.|Daftar level|Kode progres|Tempel kode ini di perangkat lain untuk melanjutkan dari sini.|Beruntun: {n}|Musik|Getaran|Pengaturan|Kalian memainkan level yang sama secara bersamaan dan melihat langkah satu sama lain. Yang pertama menyelesaikannya menang.|Kode ruang:|Masuk ruang|Menunggu temanmu…|Kamu|Lawan|Tanding ulang|Lawanmu ingin tanding ulang!|Lawanmu keluar.|Koneksi lawanmu terputus, menunggu…|Solusi|Ruang ini penuh atau sudah tidak ada.|Tidak dapat terhubung. Periksa internet dan coba lagi.|Balapan langsung denganku di {g}! Ketuk untuk masuk: {l}|Keluar dari balapan?
+vi|Tiếng Việt|Chơi|Màn {n}|Đua với bạn bè|Chơi không quảng cáo|Quảng cáo|Bắt đầu|Hoàn tác|Đặt lại|Hoàn thành màn!|Màn tiếp theo|Chơi lại|Sắp có màn mới|Chưa qua màn|Năng lượng đã ra khỏi bàn chơi.|Năng lượng đi vào ngõ cụt.|Một mũi tên đã đẩy năng lượng quay lại.|Năng lượng cứ chạy vòng quanh.|Thử lại|Xem quảng cáo để bỏ qua màn|Bỏ qua màn|Hủy|Đua|Sao chép|Đã sao chép|Không đọc được ID hoặc mã. Hãy kiểm tra xem đã sao chép đủ chưa.|Tiếp tục|Rời đi|Bạn thắng!|Đối thủ thắng|Bỏ quảng cáo ở menu chính|Bỏ qua màn không cần xem quảng cáo|Thanh toán một lần|OK|Mua|Ngôn ngữ|Âm thanh|Menu chính|Màn hằng ngày|Mỗi ngày một màn giống nhau cho mọi người. Đồng hồ chỉ bắt đầu một lần và không dừng.|Tên của bạn:|Gợi ý|Một mũi tên xoay đúng hướng và được khóa lại.|Xem quảng cáo|Mời bạn bè|Mình đã giải màn hằng ngày của {g} trong {t}. Bạn mất bao lâu? {l}|Xếp hạng bạn bè|Kết quả này là của ngày khác.|Xếp hạng thế giới|Tên, quốc gia và thời gian của bạn hiển thị với mọi người. Hãy dùng biệt danh, không dùng tên thật.|Tham gia xếp hạng|Không mở được bảng xếp hạng. Hãy kiểm tra mạng và thử lại.|Quốc gia của bạn:|Cửa đang khóa: hãy lấy chìa khóa trước.|Chạm mũi tên vàng rồi nhấn Bắt đầu.|Đưa năng lượng đến mọi mục tiêu. Mỗi mũi tên chạm được tối đa 2 lần.|Mới: Cổng dịch chuyển! Năng lượng vào một cổng và ra cổng kia theo cùng hướng.|Mới: Cửa! Cửa mở khi năng lượng đi qua chìa khóa.|Các màn|Mã tiến trình|Dán mã này trên thiết bị khác để chơi tiếp từ chỗ đang dừng.|Chuỗi: {n}|Nhạc|Rung|Cài đặt|Hai bạn chơi cùng một màn cùng lúc và thấy nước đi của nhau. Ai giải xong trước sẽ thắng.|Mã phòng:|Vào phòng|Đang chờ bạn của bạn…|Bạn|Đối thủ|Đấu lại|Đối thủ muốn đấu lại!|Đối thủ đã rời đi.|Đối thủ mất kết nối, đang chờ…|Lời giải|Phòng này đã đầy hoặc không còn nữa.|Không kết nối được. Hãy kiểm tra mạng và thử lại.|Đua trực tiếp với mình trong {g} nhé! Chạm để vào: {l}|Rời cuộc đua?
+th|ไทย|เล่น|ด่าน {n}|แข่งกับเพื่อน|เล่นแบบไม่มีโฆษณา|โฆษณา|เริ่ม|ย้อนกลับ|จัดใหม่|ผ่านด่านแล้ว!|ด่านต่อไป|เล่นอีกครั้ง|ด่านใหม่เร็ว ๆ นี้|ไม่ผ่านด่าน|พลังงานออกนอกกระดาน|พลังงานเจอทางตัน|ลูกศรส่งพลังงานย้อนกลับ|พลังงานวนอยู่ที่เดิม|ลองอีกครั้ง|ดูโฆษณาเพื่อข้ามด่าน|ข้ามด่าน|ยกเลิก|แข่ง|คัดลอก|คัดลอกแล้ว|อ่าน ID หรือรหัสไม่ได้ ตรวจดูว่าคัดลอกครบแล้ว|เล่นต่อ|ออก|คุณชนะ!|คู่แข่งชนะ|ไม่มีโฆษณาในเมนูหลัก|ข้ามด่านได้โดยไม่ต้องดูโฆษณา|จ่ายครั้งเดียว|ตกลง|ซื้อ|ภาษา|เสียง|เมนูหลัก|ด่านประจำวัน|ด่านเดียวกันสำหรับทุกคนทุกวัน เวลาเริ่มครั้งเดียวและไม่หยุด|ชื่อของคุณ:|คำใบ้|ลูกศรหนึ่งอันจะหันไปทางที่ถูกและล็อกไว้|ดูโฆษณา|ชวนเพื่อน|ฉันผ่านด่านประจำวันของ {g} ในเวลา {t} แล้วคุณล่ะ {l}|อันดับเพื่อน|ผลนี้เป็นของวันอื่น|อันดับโลก|ทุกคนจะเห็นชื่อ ประเทศ และเวลาของคุณ ใช้ชื่อเล่นแทนชื่อจริง|เข้าร่วมอันดับ|เปิดอันดับไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง|ประเทศของคุณ:|ประตูล็อกอยู่ ไปเอากุญแจก่อน|แตะลูกศรสีเหลือง แล้วกดเริ่ม|พาพลังงานไปให้ครบทุกเป้าหมาย แตะลูกศรแต่ละอันได้ไม่เกิน 2 ครั้ง|ใหม่: พอร์ทัล! พลังงานเข้าอันหนึ่งแล้วออกอีกอันในทิศทางเดิม|ใหม่: ประตู! ประตูจะเปิดเมื่อพลังงานผ่านกุญแจ|ด่านทั้งหมด|รหัสความคืบหน้า|วางรหัสนี้ในเครื่องอื่นเพื่อเล่นต่อจากเดิม|ต่อเนื่อง: {n}|เพลง|สั่น|การตั้งค่า|ทั้งคู่เล่นด่านเดียวกันพร้อมกันและเห็นการเล่นของกันและกัน ใครแก้ได้ก่อนชนะ|รหัสห้อง:|เข้าห้อง|กำลังรอเพื่อน…|คุณ|คู่แข่ง|แข่งอีกรอบ|คู่แข่งอยากแข่งอีกรอบ!|คู่แข่งออกไปแล้ว|คู่แข่งหลุดการเชื่อมต่อ กำลังรอ…|เฉลย|ห้องนี้เต็มหรือไม่มีแล้ว|เชื่อมต่อไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง|มาแข่งสดกับฉันใน {g} กัน! แตะเพื่อเข้าร่วม: {l}|ออกจากการแข่งไหม
+ja|日本語|プレイ|レベル {n}|友だちとレース|広告なしで遊ぶ|広告|スタート|元に戻す|リセット|レベルクリア！|次のレベル|もう一度遊ぶ|新レベル近日公開|レベル失敗|エネルギーが盤面の外に出ました。|エネルギーが行き止まりに入りました。|矢印がエネルギーを戻しました。|エネルギーが同じ道を回り続けています。|もう一度|広告を見てスキップ|レベルをスキップ|キャンセル|レース|コピー|コピーしました|IDまたはコードを読み取れません。全部コピーできているか確認してください。|続ける|やめる|あなたの勝ち！|相手の勝ち|メインメニューの広告が消えます|広告を見ずにレベルをスキップ|買い切り|OK|購入|言語|サウンド|メインメニュー|今日のレベル|毎日、全員に同じレベル。時計は一度始まると止まりません。|名前：|ヒント|矢印が1つ正しい向きになり、固定されます。|広告を見る|友だちを招待|{g} の今日のレベルを {t} でクリア！あなたは何秒？ {l}|友だちランキング|これは別の日の結果です。|世界ランキング|名前、国、タイムは全員に表示されます。本名ではなくニックネームを使ってください。|ランキングに参加|ランキングに接続できません。通信を確認してもう一度お試しください。|あなたの国：|ドアに鍵がかかっています。先に鍵を取ろう。|黄色い矢印をタップして、スタートを押そう。|エネルギーをすべての的に届けよう。矢印はそれぞれ2回までタップできます。|新登場：ポータル！片方に入ると、もう片方から同じ向きに出ます。|新登場：ドア！エネルギーが鍵を通るとドアが開きます。|レベル一覧|進行コード|別の端末でこのコードを貼り付けると、続きから遊べます。|連続：{n}|音楽|振動|設定|2人で同時に同じレベルを遊び、お互いの操作が見えます。先に解いた方の勝ちです。|ルームコード：|ルームに入る|友だちを待っています…|あなた|相手|再戦|相手が再戦を希望しています！|相手が退出しました。|相手の接続が切れました。待っています…|答え|このルームは満員か、もう存在しません。|接続できません。通信を確認してもう一度お試しください。|{g} でリアルタイム対戦しよう！タップして参加：{l}|レースをやめますか？
+ko|한국어|플레이|레벨 {n}|친구와 경주|광고 없이 플레이|광고|시작|되돌리기|초기화|레벨 완료!|다음 레벨|다시 플레이|새 레벨 준비 중|레벨 실패|에너지가 판 밖으로 나갔어요.|에너지가 막다른 길에 들어갔어요.|화살표가 에너지를 되돌려 보냈어요.|에너지가 같은 길을 맴돌고 있어요.|다시 시도|광고 보고 레벨 건너뛰기|레벨 건너뛰기|취소|경주|복사|복사됨|ID나 코드를 읽을 수 없어요. 전부 복사했는지 확인하세요.|계속하기|나가기|이겼어요!|상대가 이겼어요|메인 메뉴 광고 제거|광고 없이 레벨 건너뛰기|한 번만 결제|확인|구매|언어|소리|메인 메뉴|오늘의 레벨|매일 모두에게 같은 레벨. 시계는 한 번 시작하면 멈추지 않아요.|이름:|힌트|화살표 하나가 올바른 방향으로 돌아가고 고정돼요.|광고 보기|친구 초대|{g} 오늘의 레벨을 {t}에 풀었어요. 얼마나 걸리나요? {l}|친구 순위|다른 날의 결과예요.|세계 순위|이름, 국가, 시간이 모두에게 보여요. 실명 대신 별명을 사용하세요.|순위에 참여|순위를 불러올 수 없어요. 인터넷을 확인하고 다시 시도하세요.|나의 국가:|문이 잠겨 있어요. 먼저 열쇠를 얻으세요.|노란 화살표를 누른 다음 시작을 누르세요.|에너지를 모든 목표에 보내세요. 화살표마다 최대 2번 누를 수 있어요.|새로워요: 포털! 한쪽으로 들어간 에너지는 다른 쪽에서 같은 방향으로 나와요.|새로워요: 문! 에너지가 열쇠를 지나면 문이 열려요.|레벨 목록|진행 코드|다른 기기에 이 코드를 붙여넣으면 이어서 할 수 있어요.|연속: {n}|음악|진동|설정|둘이 동시에 같은 레벨을 풀면서 서로의 움직임을 볼 수 있어요. 먼저 푸는 사람이 이겨요.|방 코드:|방에 들어가기|친구를 기다리는 중…|나|상대|재대결|상대가 재대결을 원해요!|상대가 나갔어요.|상대의 연결이 끊겨 기다리는 중…|정답|방이 가득 찼거나 더 이상 없어요.|연결할 수 없어요. 인터넷을 확인하고 다시 시도하세요.|{g}에서 나와 실시간으로 경주해요! 눌러서 참가: {l}|경주를 그만둘까요?
+zh|简体中文|开始游戏|第 {n} 关|和朋友比赛|无广告畅玩|广告|启动|撤销|重置|过关了！|下一关|再玩一次|新关卡即将推出|闯关失败|能量跑出了棋盘。|能量走进了死路。|箭头把能量送了回去。|能量一直在原路打转。|再试一次|看广告跳过本关|跳过本关|取消|比赛|复制|已复制|无法识别 ID 或代码，请确认已完整复制。|继续|退出|你赢了！|对手赢了|移除主菜单广告|无需看广告即可跳关|一次性付费|好|购买|语言|声音|主菜单|每日一关|每天所有人都是同一关。计时只开始一次，不会停止。|你的名字：|提示|一个箭头会转到正确方向并锁定。|看广告|邀请朋友|我用 {t} 完成了 {g} 的每日一关。你要多久？{l}|好友排行|这是另一天的结果。|世界排行|你的名字、国家或地区和用时所有人可见。请使用昵称，不要用真名。|加入排行|无法连接排行榜，请检查网络后重试。|你的国家或地区：|门锁着：先拿到钥匙。|点击黄色箭头，然后按“启动”。|把能量送到所有目标。每个箭头最多可点 2 次。|新元素：传送门！能量从一个进入，从另一个沿相同方向出来。|新元素：门！能量经过钥匙后，门就会打开。|关卡|进度代码|在另一台设备上粘贴此代码，即可从当前进度继续。|连续：{n}|音乐|振动|设置|你们同时玩同一关，并能看到对方的操作。先解开的人获胜。|房间代码：|进入房间|正在等待你的朋友…|你|对手|再来一局|对手想再来一局！|对手已离开。|对手连接中断，等待中…|答案|房间已满或已不存在。|无法连接。请检查网络后重试。|来 {g} 和我实时对战！点击加入：{l}|要退出比赛吗？
 `.trim().split('\n').map(line => {
   const [code, name, ...texts] = line.split('|');
   return [code, { name, ...Object.fromEntries(KEYS.map((k, i) => [k, texts[i]])) }];
@@ -1100,13 +1238,14 @@ function renderShop() {
 
 /* ===== 7) OYUN EKRANI ===== */
 const EDGE = ['M50 50V0', 'M50 50H100', 'M50 50V100', 'M50 50H0'];
-const SCREENS = ['menu', 'game', 'race', 'daily', 'levels'], POPUPS = ['win', 'fail', 'ad', 'leave', 'result', 'shop', 'langBox', 'hintBox', 'inviteBox', 'callBox', 'setBox', 'progressBox'];
+const SCREENS = ['menu', 'game', 'race', 'daily', 'levels', 'duel'], POPUPS = ['win', 'fail', 'ad', 'leave', 'shop', 'langBox', 'hintBox', 'callBox', 'setBox', 'progressBox'];
 let board, views, turns, state = 'edit', run = 0, moves = [];
 let race = null;                                     // yarış yoksa null
 
 const level = () => race ? race.levels[race.at] : LEVELS[index];
 
 function show(name) {
+  if (duel && name !== 'duel') leaveDuel();
   run++;                                             // süren animasyonu iptal eder
   for (const s of SCREENS) $(s).hidden = s !== name;
   $(name).scrollTop = 0;
@@ -1121,11 +1260,26 @@ function show(name) {
   }
   document.querySelectorAll('[data-name]').forEach(el => el.value = settings.name);
   if (name === 'daily') { race = null; renderCountries(); renderDaily(); }
-  if (name === 'race') {
-    $('myId').textContent = 'ZN-' + settings.id;
-    $('best').textContent = settings.best ? T('best') + ' ' + exactTime(settings.best) : '';
-    $('codeMsg').textContent = '';
-  }
+  if (name === 'race') { race = null; $('codeMsg').textContent = $('inviteMsg').textContent = $('code').value = ''; }
+}
+
+// Bir kareyi çizer. Hem normal oyun hem canlı yarış kullanır.
+function drawCell(c) {
+  const kind = c.isArrow ? 'arrow' : c.ch === 'S' ? 'start' : c.ch === 'H' ? 'target' : c.ch === '.' ? '' : { O: 'portal', K: 'key', D: 'door' }[c.ch] || 'pipe';
+  const el = document.createElement(c.isArrow || c.ch === 'S' ? 'button' : 'div');
+  const art = {
+    pipe: () => `<path d="${EDGE.filter((_, d) => c.open >> d & 1).join('')}"/><path d="M41 50H59"/>`,
+    arrow: () => `<g><path d="M50 14 74 41H59V69H41V41H26Z"/></g>` + Array.from({ length: c.left }, (_, i) =>
+      `<circle cx="${50 + (i - (c.left - 1) / 2) * 19}" cy="81" r="6.5"/>`).join(''),
+    start: () => `<path fill="#fff" transform="rotate(${c.dir * 90} 50 50)" d="M50 27 73 67H27Z"/>`,
+    portal: () => '<circle cx="50" cy="50" r="25" fill="none" stroke="#fff" stroke-width="7"/><path d="M50 38a12 12 0 1 1-12 12" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>',
+    key: () => '<g fill="none" stroke="#d98a00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><circle cx="36" cy="50" r="13"/><path d="M49 50H76V62M64 50V60"/></g>',
+    door: () => '<path d="M38 48V38a12 12 0 0 1 24 0V48" fill="none" stroke="#ffd25a" stroke-width="7"/><rect x="29" y="47" width="42" height="31" rx="8" fill="#ffd25a"/><circle cx="50" cy="62" r="5" fill="#6b5140"/>',
+    target: () => '<circle cx="50" cy="50" r="23" fill="none" stroke="#fff" stroke-width="9"/><circle cx="50" cy="50" r="9" fill="#fff"/>'
+  }[kind];
+  el.className = 'c ' + kind;
+  el.innerHTML = '<i></i>' + (art ? `<svg viewBox="0 0 100 100" aria-hidden="true">${art()}</svg>` : '');
+  return el;
 }
 
 function build() {
@@ -1133,20 +1287,7 @@ function build() {
   turns = board.map(r => r.map(c => c.dir));         // görsel açı hep ileri döner
   $('cells').replaceChildren();
   views = board.map((row, y) => row.map((c, x) => {
-    const kind = c.isArrow ? 'arrow' : c.ch === 'S' ? 'start' : c.ch === 'H' ? 'target' : c.ch === '.' ? '' : { O: 'portal', K: 'key', D: 'door' }[c.ch] || 'pipe';
-    const el = document.createElement(c.isArrow || c.ch === 'S' ? 'button' : 'div');
-    const art = {
-      pipe: () => `<path d="${EDGE.filter((_, d) => c.open >> d & 1).join('')}"/><path d="M41 50H59"/>`,
-      arrow: () => `<g><path d="M50 14 74 41H59V69H41V41H26Z"/></g>` + Array.from({ length: c.left }, (_, i) =>
-        `<circle cx="${50 + (i - (c.left - 1) / 2) * 19}" cy="81" r="6.5"/>`).join(''),
-      start: () => `<path fill="#fff" transform="rotate(${c.dir * 90} 50 50)" d="M50 27 73 67H27Z"/>`,
-      portal: () => '<circle cx="50" cy="50" r="25" fill="none" stroke="#fff" stroke-width="7"/><path d="M50 38a12 12 0 1 1-12 12" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>',
-      key: () => '<g fill="none" stroke="#d98a00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><circle cx="36" cy="50" r="13"/><path d="M49 50H76V62M64 50V60"/></g>',
-      door: () => '<path d="M38 48V38a12 12 0 0 1 24 0V48" fill="none" stroke="#ffd25a" stroke-width="7"/><rect x="29" y="47" width="42" height="31" rx="8" fill="#ffd25a"/><circle cx="50" cy="62" r="5" fill="#6b5140"/>',
-      target: () => '<circle cx="50" cy="50" r="23" fill="none" stroke="#fff" stroke-width="9"/><circle cx="50" cy="50" r="9" fill="#fff"/>'
-    }[kind];
-    el.className = 'c ' + kind;
-    el.innerHTML = '<i></i>' + (art ? `<svg viewBox="0 0 100 100" aria-hidden="true">${art()}</svg>` : '');
+    const el = drawCell(c);
     if (c.isArrow) el.onclick = () => tap(x, y);
     if (c.ch === 'S') { el.onclick = start; el.setAttribute('aria-label', T('start')); }
     $('cells').append(el);
@@ -1183,14 +1324,14 @@ function giveHint() {
   applyHint(x, y); paint(x, y); showUndo(); sound.target(); effect(views[y][x], 'pop');
 }
 
-function paint(x, y) {
-  const c = board[y][x], el = views[y][x];
-  el.querySelector('g').style.transform = `rotate(${turns[y][x] * 90}deg)`;
+function paintCell(el, c, turn) {
+  el.querySelector('g').style.transform = `rotate(${turn * 90}deg)`;
   el.querySelectorAll('circle').forEach((d, i) => d.classList.toggle('used', i >= c.left));
   el.classList.toggle('lock', c.left === 0 && !c.sure);
   el.classList.toggle('sure', !!c.sure);
   el.setAttribute('aria-label', '↑→↓←'[c.dir] + ' ' + c.left);
 }
+const paint = (x, y) => paintCell(views[y][x], board[y][x], turns[y][x]);
 
 function effect(el, name) { el.classList.remove('pop', 'no'); void el.offsetWidth; el.classList.add(name); }
 function showUndo() { $('undo').disabled = state !== 'edit' || !moves.length; }
@@ -1214,7 +1355,7 @@ function undo() {                                    // son dokunuşu ve hakkın
 function reset() {
   run++; state = 'edit'; moves = [];
   build(); showUndo();
-  $('level').textContent = race ? race.day !== undefined ? T('daily') : `${T('raceTitle')} ${race.at + 1}/${RACE_LENGTH}` : T('level', { n: index + 1 });
+  $('level').textContent = race ? T('daily') : T('level', { n: index + 1 });
   $('clock').hidden = $('tools').classList.toggle('nohint', !!race) ? false : true;
   $('hint').hidden = !!race;
   $('prev').hidden = $('fwd').hidden = !!race;
@@ -1237,9 +1378,9 @@ function fitTitle() {
   for (let size = parseFloat(getComputedStyle(box).fontSize); size > 11 && $('level').offsetWidth > box.clientWidth; size--) box.style.fontSize = size + 'px';
 }
 
-function moveOrb(x, y) {                             // tahtanın 2.5% kenar boşluğu hesaba katılır
-  $('orb').style.left = 2.5 + (x + .5) * 19 + '%';
-  $('orb').style.top = 2.5 + (y + .5) * 19 + '%';
+function moveOrb(orb, x, y) {                           // tahtanın 2.5% kenar boşluğu hesaba katılır
+  orb.style.left = 2.5 + (x + .5) * 19 + '%';
+  orb.style.top = 2.5 + (y + .5) * 19 + '%';
 }
 
 // İlk bölümde bir el, sırayla dokunulacak yeri gösterir.
@@ -1258,41 +1399,48 @@ function guide() {
   finger.style.top = box.top + box.height * .45 + 'px';
 }
 
-async function start() {
-  if (state !== 'edit') return;
-  state = 'run'; guide(); $('go').disabled = true; showUndo(); sound.start();
-  const id = ++run, { result, path, dir } = simulate(board), orb = $('orb');
-  orb.className = ''; orb.style.transition = 'none'; moveOrb(...path[0]); orb.hidden = false;
+/* Enerjiyi hesaplanmış yolda yürütür. alive() false olursa yarıda bırakır ve false döner. */
+async function flow(views, orb, { result, path, dir }, alive, loud = true) {
+  const play = (name, ...args) => { if (loud) sound[name](...args); };
+  orb.className = 'orb'; orb.style.transition = 'none'; moveOrb(orb, ...path[0]); orb.hidden = false;
   void orb.offsetWidth; orb.style.transition = '';
   let i = 0;
   for (const [x, y, jump] of path.slice(1)) {
     if (jump) orb.style.transition = 'none';         // portal: top görünmeden diğerine geçer
-    moveOrb(x, y);
+    moveOrb(orb, x, y);
     if (jump) { void orb.offsetWidth; orb.style.transition = ''; }
-    await wait(jump ? 160 : 220); if (id !== run) return;
+    await wait(jump ? 160 : 220); if (!alive()) return false;
     const el = views[y][x];
-    if (jump) sound.portal();
-    else if (el.matches('.key:not(.on)')) { sound.key(); document.querySelectorAll('.door').forEach(d => d.classList.add('open')); }
-    else if (el.matches('.target:not(.on)')) { sound.target(); buzz(20); }
-    else sound.step(i);
+    if (jump) play('portal');
+    else if (el.matches('.key:not(.on)')) { play('key'); views.flat().forEach(v => v.matches('.door') && v.classList.add('open')); }
+    else if (el.matches('.target:not(.on)')) { play('target'); if (loud) buzz(20); }
+    else play('step', i);
     i++;
     el.classList.add('on');
     if (!el.matches('.pipe')) effect(el, 'pop');
   }
   if (result !== 'win') {
     const [x, y] = path.at(-1);
-    moveOrb(x + STEP[dir][0] / 2, y + STEP[dir][1] / 2);
-    await wait(220); if (id !== run) return;
-    orb.className = 'bad'; sound.fail(); buzz([60, 40, 60]);
-  } else if (!race || race.at + 1 < race.levels.length) sound.win();
-  if (race && result === 'win' && race.at + 1 === race.levels.length) race.end = Date.now();
-  await wait(500); if (id !== run) return;
+    moveOrb(orb, x + STEP[dir][0] / 2, y + STEP[dir][1] / 2);
+    await wait(220); if (!alive()) return false;
+    orb.className = 'orb bad'; play('fail'); if (loud) buzz([60, 40, 60]);
+  }
+  return true;
+}
+
+async function start() {
+  if (state !== 'edit') return;
+  state = 'run'; guide(); $('go').disabled = true; showUndo(); sound.start();
+  const id = ++run, sim = simulate(board), alive = () => id === run;
+  if (!await flow(views, $('orb'), sim, alive)) return;
+  if (sim.result === 'win') { if (race) race.end = Date.now(); else sound.win(); }
+  await wait(500); if (!alive()) return;
   state = 'done';
-  if (result === 'win') levelWon(); else levelFailed(result);
+  if (sim.result === 'win') levelWon(); else levelFailed(sim.result);
 }
 
 function levelWon() {
-  if (race) return nextRaceLevel();
+  if (race) return finishDaily();
   const more = index + 1 < LEVELS.length;
   if (more) opened = Math.max(opened, index + 1);
   saveProgress();
@@ -1302,102 +1450,318 @@ function levelWon() {
 
 function levelFailed(result) {
   $('why').textContent = T(result);
-  $('skip').hidden = race ? race.day !== undefined : index + 1 >= LEVELS.length;
-  $('skip').textContent = race ? `${T('skip')} (+${showTime(SKIP_PENALTY * 10)})` : T(settings.adFree ? 'skip' : 'skipAd');
+  $('skip').hidden = !!race || index + 1 >= LEVELS.length;
+  $('skip').textContent = T(settings.adFree ? 'skip' : 'skipAd');
   $('fail').hidden = false; $('retry').focus({ focusVisible: false });
 }
 
 function goTo(n) { index = n; saveProgress(); reset(); }
 
 async function skipLevel() {
-  if (race) {
-    race.penalty += SKIP_PENALTY * 10;
-    if (race.at + 1 === race.levels.length) race.end = Date.now();
-    return nextRaceLevel();
-  }
   if (!$('ad').hidden || !settings.adFree && !await showRewardedAd()) return;
   opened = Math.max(opened, index + 1);
   goTo(index + 1);
 }
 
-/* ===== 8) YARIŞ AKIŞI ===== */
-const elapsed = () => Math.floor(((race.end || Date.now()) - race.from) / 100) + race.penalty;
-
-function startRace(seed, rival = null) {
-  race = { seed, rival, levels: raceLevels(seed), at: 0, penalty: 0, from: Date.now(), end: 0 };
-  show('game'); reset(); tick();
-}
+/* ===== 8) GÜNLÜK SÜRE VE CANLI YARIŞ ===== */
+const elapsed = () => Math.floor(((race.end || Date.now()) - race.from) / 100);
 function tick() { if (race) $('clock').textContent = showTime(elapsed()); }
 setInterval(tick, 250);
 
-function nextRaceLevel() {
-  if (++race.at < race.levels.length) return reset();
-  const tenths = elapsed(), { seed, rival, day } = race;
-  if (day !== undefined) {
-    const d = dailyState();
-    if (d.day === day) { d.mine = tenths; addStreak(day); saveSettings(); }
-    sound.finish(); return show('daily');
-  }
-  const record = !settings.best || tenths < settings.best;
-  if (record) settings.best = tenths;
-  settings.races[seed] = tenths;
-  const keys = Object.keys(settings.races);
-  if (keys.length > 100) delete settings.races[keys[0]];
-  saveSettings();
-  sound.finish();
-  show('race'); race = null;
-  showResult(seed, tenths, rival, record);
-}
-
-function showResult(seed, mine, rival, record = false) {
-  $('time').textContent = exactTime(mine);
-  let title = T(record ? 'record' : 'done'), text = '';
-  if (rival && rival.tenths !== undefined) {
-    const diff = rival.tenths - mine;
-    title = T(diff > 0 ? 'win' : diff < 0 ? 'lose' : 'tie');
-    text = `${rivalName(rival)}: ${exactTime(rival.tenths)}` + (diff ? ` (${diff > 0 ? '+' : '−'}${exactTime(Math.abs(diff))})` : '');
-  } else if (rival) text = T('wait', { id: rivalName(rival) });
-  $('rt').textContent = title; $('versus').textContent = text; $('versus').hidden = !text;
-  $('myCode').value = link(makeCode('ZNC', settings.id, seed, Math.max(1, mine), settings.name));
-  $('copyCode').textContent = T('copy');
-  $('result').hidden = false;
+function finishDaily() {
+  const d = dailyState();
+  if (d.day === race.day) { d.mine = elapsed(); addStreak(d.day); saveSettings(); }
+  sound.finish(); show('daily');
 }
 
 const rivalName = r => r.name || 'ZN-' + r.id;
 const GAME_URL = 'https://doganberkusluer.github.io/zincir/';
 const link = code => GAME_URL + '#' + code;
 
-// Yapıştırılan kimliği, kodu veya bağlantıyı açar.
-function openCode(text, msg) {
-  const found = readCode(text), stop = key => { msg.textContent = T(key); sound.locked(); };
-  msg.textContent = '';
-  if (!found) return stop('bad');
-  if (found.day !== undefined) return addDaily(found) ? show('daily') : stop('old');
-  if (found.id === settings.id && (found.seed === undefined || found.tenths)) return stop('own');
-  const seed = found.seed ?? seedForFriends(settings.id, found.id, new Date().toISOString().slice(0, 10));
-  const rival = found.id === settings.id ? null : found;
-  $('code').value = '';
-  const mine = settings.races[seed];                 // bu yarışı zaten oynadıysan hemen karşılaştırır
-  if (mine !== undefined) { show('race'); return showResult(seed, mine, rival); }
-  startRace(seed, rival);
-}
-const joinRace = () => openCode($('code').value, $('codeMsg'));
+/* CANLI YARIŞ
+   Oda Firebase'dedir: rooms/KOD = { a: oyuncu, b: oyuncu, w: { tur: kazanan } }
+   oyuncu = { i kimlik, n isim, r hangi tura hazır, m oklara dokunma sayıları, e kaçıncı deneme, t zaman }
+   İki oyuncu da aynı tura hazır olunca o tur başlar. Kazanan, w'yi ilk yazandır; sunucu ikinciyi reddeder. */
+let duel = null;
+const DB = () => DB_URL.replace(/\/+$/, '');
 
-// Bağlantıyla gelen oyuncuya önce kimin çağırdığı gösterilir; süre o "başla" demeden işlemez.
+class DuelBoard {
+  constructor(side, level, onTap) {
+    this.board = createBoard(level);
+    this.orb = side.querySelector('.orb'); this.orb.hidden = true;
+    this.arrows = []; this.token = 0;
+    const cells = side.querySelector('.cells');
+    cells.replaceChildren();
+    this.views = this.board.map(row => row.map(c => {
+      const el = drawCell(c);
+      if (c.isArrow) {
+        const n = this.arrows.push({ c, el, base: c.dir, taps: 0 }) - 1;
+        if (onTap) el.onclick = () => onTap(n); else el.tabIndex = -1;
+        paintCell(el, c, c.dir);
+      } else if (el.tagName === 'BUTTON') el.tabIndex = -1;
+      cells.append(el);
+      return el;
+    }));
+  }
+  get text() { return this.arrows.map(a => a.taps).join(''); }
+  setTaps(text) {
+    text ||= '0'.repeat(this.arrows.length);
+    if (text.length !== this.arrows.length || text === this.text) return;
+    this.clear();
+    this.arrows.forEach((a, i) => {
+      a.taps = +text[i]; a.c.dir = (a.base + a.taps) % 4; a.c.left = TAPS - a.taps;
+      paintCell(a.el, a.c, a.base + a.taps);
+    });
+  }
+  clear() {                                          // enerjiyi siler, oklar kalır
+    this.token++; this.orb.hidden = true;
+    this.views.flat().forEach(v => v.classList.remove('on', 'open'));
+  }
+  async run(loud) {
+    this.clear();
+    const id = this.token, sim = simulate(this.board), alive = () => id === this.token;
+    if (!await flow(this.views, this.orb, sim, alive, loud)) return false;
+    if (sim.result !== 'win') { await wait(450); if (alive()) this.clear(); }
+    return true;
+  }
+}
+
+async function createRoom() {
+  if (!DB_URL) { $('inviteMsg').textContent = T('noNet'); return sound.locked(); }
+  const code = Array.from(crypto.getRandomValues(new Uint8Array(6)), n => ALPHABET[n % 32]).join('');
+  enterRoom(code, 'a', { r: 1, m: '', e: 0 });
+}
+
+async function joinRoom(text, msg) {
+  const found = readCode(text), stop = key => { msg.textContent = T(key); $('join').disabled = false; sound.locked(); };
+  msg.textContent = '';
+  if (found?.day !== undefined) return addDaily(found) ? show('daily') : stop('old');
+  if (!found) return stop('roomFull');
+  if (!DB_URL) return stop('noNet');
+  $('join').disabled = true;
+  let room;
+  try { room = await askDb(`/rooms/${found.room}.json`); } catch { return stop('noNet'); }
+  if ($('race').hidden) { $('join').disabled = false; return; }     // bu arada ekrandan çıkıldı
+  if (!room || !room.a && !room.b) return stop('roomFull');
+  const own = ['a', 'b'].find(k => room[k]?.i === settings.id);
+  let slot = own || ['a', 'b'].find(k => !room[k]);
+  if (!slot) {                                       // kapanıp gitmiş oyuncunun yeri 40 saniye sonra boşalır
+    slot = room.a.t < room.b.t ? 'a' : 'b';
+    if (Math.abs(room.a.t - room.b.t) < 40000) return stop('roomFull');
+    try { await askDb(`/rooms/${found.room}/${slot}.json`, { method: 'DELETE' }); } catch { return stop('noNet'); }
+  }
+  $('join').disabled = false;
+  const other = room[slot === 'a' ? 'b' : 'a'], mine = room[slot];
+  if (own) return enterRoom(found.room, slot, { r: mine.r, m: mine.m, e: mine.e });
+  const r = other.r + (room.w?.[other.r] ? 1 : 0);
+  enterRoom(found.room, slot, { r, m: '', e: 0 });
+}
+
+function enterRoom(code, slot, start) {
+  race = null;
+  duel = { code, slot, other: slot === 'a' ? 'b' : 'a', room: {}, round: 0, phase: 'lobby', score: [0, 0], seen: 0,
+    mine: { i: settings.id, n: settings.name, ...start }, resume: start.m, moves: [], note: '', met: false, last: '', lastSeen: Date.now(), fails: 0 };
+  show('duel');
+  pushMine(); listen();
+  duel.timer = setInterval(() => { duel.beat = (duel.beat || 0) + 1; if (duel.beat % 8 === 0) pushMine(); renderDuel(); }, 1000);
+  renderDuel();
+}
+
+// Kendi durumunu gönderir. Aynı anda tek istek gider; arada değişen en son hâl sıradaki istekle yollanır.
+function pushMine() {
+  const d = duel;
+  d.dirty = true;
+  if (d.busy) return;
+  d.busy = (async () => {
+    while (d.dirty && duel === d) {
+      d.dirty = false;
+      try {
+        await askDb(`/rooms/${d.code}/${d.slot}.json`, { method: 'PUT', body: JSON.stringify({ ...d.mine, t: { '.sv': 'timestamp' } }) });
+        d.fails = 0;
+      } catch { d.fails++; d.dirty = true; renderDuel(); await wait(900); }
+    }
+    d.busy = null;
+  })();
+}
+
+// Odadaki her değişikliği anında alır.
+function listen() {
+  const d = duel;
+  d.stream?.close();
+  const stream = d.stream = new EventSource(`${DB()}/rooms/${d.code}.json`);
+  const take = merge => event => {
+    if (duel !== d || d.stream !== stream) return;
+    const { path, data } = JSON.parse(event.data), keys = path.split('/').filter(Boolean);
+    const set = (keys, value) => {
+      if (!keys.length) { d.room = value || {}; return; }
+      let at = d.room;
+      for (const k of keys.slice(0, -1)) at = at[k] ??= {};
+      if (value === null) delete at[keys.at(-1)]; else at[keys.at(-1)] = value;
+    };
+    if (merge) for (const k in data) set([...keys, ...k.split('/')], data[k]); else set(keys, data);
+    syncDuel();
+  };
+  stream.addEventListener('put', take(false));
+  stream.addEventListener('patch', take(true));
+  stream.onerror = () => { if (stream.readyState === 2) setTimeout(() => { if (duel === d && d.stream === stream) listen(); }, 1500); };
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && duel) { listen(); pushMine(); } });
+window.addEventListener('pagehide', event => {
+  if (duel && !event.persisted) fetch(`${DB()}/rooms/${duel.code}/${duel.slot}.json`, { method: 'DELETE', keepalive: true }).catch(() => {});
+});
+
+function syncDuel() {
+  const d = duel, o = d.room[d.other];
+  if (o) {
+    d.met = true;
+    const now = JSON.stringify(o);
+    if (now !== d.last) { d.last = now; d.lastSeen = Date.now(); }
+    if (o.r === d.mine.r && d.round !== o.r) beginRound(o.r);
+    if (o.r === d.round) {
+      d.theirs.setTaps(o.m);
+      if (o.e < d.seen) d.seen = o.e;                // rakip çıkıp yeniden girdi
+      if (o.e > d.seen) { d.seen = o.e; d.theirRun = d.theirs.run(false); }
+    }
+  }
+  const winner = d.room.w?.[d.round];
+  if (winner && (d.phase === 'play' || d.phase === 'count')) endRound(winner);
+  renderDuel();
+}
+
+async function beginRound(round) {
+  const d = duel, level = duelLevel(d.code, round);
+  Object.assign(d, { round, phase: 'count', level, moves: [], running: false, seen: 0, myRun: null, theirRun: null, note: '' });
+  d.board = new DuelBoard($('sideMe'), level, tapDuel);
+  d.theirs = new DuelBoard($('sideRival'), level);
+  document.querySelectorAll('.side').forEach(el => el.classList.remove('winner'));
+  if (d.resume) { d.board.setTaps(d.resume); d.seen = d.room[d.other].e; }   // sayfa yenilendiyse kaldığı yerden
+  else {
+    for (const n of [3, 2, 1]) {
+      $('three').textContent = n; $('three').hidden = false; sound.click(); renderDuel();
+      await wait(700); if (duel !== d || d.round !== round || d.phase !== 'count') { $('three').hidden = true; return; }
+    }
+  }
+  d.resume = ''; $('three').hidden = true;
+  if (d.phase === 'count') { d.phase = 'play'; sound.start(); }
+  syncDuel();
+}
+
+const canPlay = () => duel?.phase === 'play' && !duel.running;
+function changed() { duel.mine.m = duel.board.text; duel.note = ''; pushMine(); renderDuel(); }
+function tapDuel(n) {
+  if (!canPlay()) return;
+  const taps = [...duel.board.text];
+  if (+taps[n] >= TAPS) { sound.locked(); return effect(duel.board.arrows[n].el, 'no'); }
+  taps[n]++; duel.moves.push(n);
+  duel.board.setTaps(taps.join('')); sound.turn(); buzz(12); changed();
+}
+function undoDuel() {
+  if (!canPlay() || !duel.moves.length) return;
+  const taps = [...duel.board.text]; taps[duel.moves.pop()]--;
+  duel.board.setTaps(taps.join('')); sound.undo(); changed();
+}
+function resetDuel() {
+  if (!canPlay()) return;
+  duel.moves = []; duel.board.setTaps('0'.repeat(duel.board.arrows.length)); sound.undo(); changed();
+}
+async function goDuel() {
+  if (!canPlay()) return;
+  const d = duel, round = d.round, { result } = simulate(d.board.board);
+  d.running = true; d.note = ''; d.mine.e++; d.mine.m = d.board.text; pushMine(); sound.start(); renderDuel();
+  if (result === 'win') claimWin(d, round);
+  d.myRun = d.board.run(true);
+  if (!await d.myRun || duel !== d || d.round !== round || result === 'win') return;
+  d.running = false; d.note = T(result);             // başarısız deneme: oklar kalır, oyuncu düzeltip yeniden dener
+  renderDuel();
+}
+async function claimWin(d, round) {
+  while (duel === d && d.round === round && !d.room.w?.[round]) {
+    try { await askDb(`/rooms/${d.code}/w/${round}.json`, { method: 'PUT', body: JSON.stringify(d.slot) }); return; }
+    catch { await wait(700); }                       // ya bağlantı yok ya da rakip önce yazdı
+  }
+}
+
+async function endRound(winner) {
+  const d = duel, round = d.round, won = winner === d.slot, here = () => duel === d && d.round === round;
+  d.phase = 'over'; d.note = ''; $('three').hidden = true;
+  if (won) await d.myRun;
+  else {
+    d.board.clear();
+    for (let i = 0; i < 8 && !d.theirRun; i++) await wait(100);
+    await d.theirRun;
+  }
+  if (!here()) return;
+  d.score[won ? 0 : 1]++; d.won = won; d.phase = 'end';
+  $(won ? 'sideMe' : 'sideRival').classList.add('winner');
+  if (won) { sound.finish(); buzz([30, 50, 30]); } else sound.fail();
+  renderDuel();
+  if (won) return;
+  await wait(900); if (!here()) return;              // kaybedene çözüm kendi tahtasında gösterilir
+  const taps = solve(d.level), at = new Map();
+  d.board.board.forEach((row, y) => row.forEach((c, x) => at.set(c, x + ',' + y)));
+  d.board.setTaps(d.board.arrows.map(a => taps.get(at.get(a.c)) ?? 0).join(''));
+  await wait(500); if (!here()) return;
+  await d.board.run(true);
+}
+
+function askRematch() {
+  if (duel?.phase !== 'end' || duel.mine.r > duel.round) return;
+  Object.assign(duel.mine, { r: duel.round + 1, m: '', e: 0 });
+  pushMine(); syncDuel();
+}
+
+function renderDuel() {
+  const d = duel, o = d.room[d.other], end = d.phase === 'end', lobby = !d.round;
+  $('lobby').hidden = !lobby; $('roomId').textContent = d.code;
+  $('nameMe').textContent = d.mine.n || T('you'); $('nameRival').textContent = o?.n && cleanName(o.n) || T('rival');
+  $('solutionTag').hidden = !end || d.won; $('solutionTag').textContent = '· ' + T('solution');
+  $('score').textContent = d.score[0] + d.score[1] ? `${d.score[0]} – ${d.score[1]}` : '';
+  $('duelBtns').hidden = lobby || end; $('duelEnd').hidden = !end;
+  $('duelGo').disabled = $('duelReset').disabled = !canPlay(); $('duelUndo').disabled = !canPlay() || !d.moves.length;
+  $('rematch').disabled = d.mine.r > d.round || !o;
+  $('duelMsg').textContent = end ? T(d.won ? 'win' : 'lose') : '';
+  $('duelMsg').classList.toggle('bigger', end);
+  $('duelNote').textContent = d.fails > 1 ? T('noNet')
+    : !o ? d.met ? T('rivalLeft') : ''
+    : end && o.r > d.round ? T('askRematch')
+    : end && d.mine.r > d.round ? T('waiting')
+    : Date.now() - d.lastSeen > 25000 ? T('rivalLost') : d.note;
+}
+
+async function leaveDuel() {
+  const d = duel;
+  duel = null;
+  clearInterval(d.timer); d.stream?.close(); d.board?.clear(); d.theirs?.clear(); $('three').hidden = true;
+  await d.busy;                                      // yoldaki istek bitmeden silinirse kayıt geri gelirdi
+  askDb(`/rooms/${d.code}${d.room[d.other] ? '/' + d.slot : ''}.json`, { method: 'DELETE' }).catch(() => {});
+}
+
+async function shareRoom() {
+  const text = T('liveShare', { l: link(withName('ZNO-' + duel.code, settings.name)) });
+  if (navigator.share && matchMedia('(pointer:coarse)').matches) {
+    try { return await navigator.share({ text }); } catch (error) { if (error.name === 'AbortError') return; }
+  }
+  copy(text, $('shareRoom'), null, 'invite');
+}
+
+// Bağlantıyla gelen: günlük sonuç hemen eklenir, yarış için önce kimin çağırdığı gösterilir.
 let call = '';
 function openLink() {
-  let text = location.hash.slice(1);
+  const text = location.hash.slice(1);
   if (!/^ZN/i.test(text)) return;
   try { window.history.replaceState(null, '', location.pathname + location.search); } catch {}
   const found = readCode(text);
   race = null;
-  if (!found || found.day !== undefined || settings.races[found.seed] !== undefined) {
-    show(found?.day !== undefined ? 'daily' : 'race');
-    return openCode(text, $(found?.day !== undefined ? 'dailyMsg' : 'codeMsg'));
+  if (found?.day !== undefined) {
+    const ok = addDaily(found);
+    show('daily');
+    if (!ok) $('dailyMsg').textContent = T('old');
+    return;
   }
-  show('race'); call = text;
-  $('callName').textContent = rivalName(found);
-  $('callTime').textContent = found.tenths ? exactTime(found.tenths) : '';
+  show('race');
+  if (!found) { $('codeMsg').textContent = T('roomFull'); return; }
+  call = text; $('code').value = found.room;
+  $('callName').textContent = found.name || T('rival');
   $('callBox').hidden = false;
 }
 
@@ -1426,7 +1790,7 @@ function startDaily() {
   const d = dailyState();
   if (d.mine !== undefined) return;
   d.from ??= Date.now(); saveSettings();             // çıkıp girince süre sıfırlanmaz
-  race = { day: d.day, levels: [dailyLevel(d.day)], at: 0, penalty: 0, from: d.from, end: 0 };
+  race = { day: d.day, levels: [dailyLevel(d.day)], at: 0, from: d.from, end: 0 };
   show('game'); reset(); tick();
 }
 function renderDaily() {
@@ -1544,7 +1908,7 @@ document.querySelectorAll('[data-name]').forEach(el => el.oninput = () => {
   if (!$('daily').hidden) renderRanks();
 });
 
-async function copy(text, button, input) {
+async function copy(text, button, input, label = 'copy') {
   // Kopyalama butonları kısa süre "Kopyalandı" yazar.
   try { await navigator.clipboard.writeText(text); }
   catch {
@@ -1556,12 +1920,15 @@ async function copy(text, button, input) {
     if (!ok) return;
   }
   button.textContent = T('copied');
-  setTimeout(() => button.textContent = T('copy'), 1500);
+  setTimeout(() => button.textContent = T(label), 1500);
 }
 
 /* ===== 9) BUTONLAR ===== */
 window.addEventListener('resize', () => { fitTitle(); if (board) guide(); });
-const goMenu = () => race ? race.day !== undefined ? show('daily') : $('leave').hidden = false : show('menu');
+const goMenu = () => {
+  if (duel && (duel.phase === 'play' || duel.phase === 'count')) $('leave').hidden = false;
+  else show(race ? 'daily' : duel && duel.phase === 'lobby' ? 'race' : 'menu');
+};
 const click = (id, action) => $(id).onclick = () => { sound.click(); action(); };
 
 $('go').onclick = start;
@@ -1575,7 +1942,7 @@ click('joinWorld', joinWorld);
 click('tabCountry', () => { worldTab = 'country'; renderWorld(); });
 click('tabWorld', () => { worldTab = 'world'; renderWorld(); });
 $('country').onchange = () => { viewed = $('country').value; if (!dailyState().sent) { settings.country = viewed; saveSettings(); } renderWorld(); };
-click('dailyShare', () => copy(T('dailyShare', { t: exactTime(dailyState().mine), l: link(makeCode('ZNG', settings.id, dailyState().day, Math.max(1, dailyState().mine), settings.name)) }), $('dailyShare')));
+click('dailyShare', () => copy(T('dailyShare', { t: exactTime(dailyState().mine), l: link(makeCode(settings.id, dailyState().day, Math.max(1, dailyState().mine), settings.name)) }), $('dailyShare')));
 click('hint', () => {
   if (state !== 'edit' || race) return;
   if (!wrongArrow()) return effect($('go'), 'pop');  // bütün oklar doğru: reklam izletmeden BAŞLAT'ı gösterir
@@ -1583,16 +1950,13 @@ click('hint', () => {
 });
 click('closeHint', () => $('hintBox').hidden = true);
 click('watch', async () => { $('hintBox').hidden = true; if (await showRewardedAd()) giveHint(); });
-let inviteSeed = 0;
-click('invite', () => {
-  inviteSeed = crypto.getRandomValues(new Uint32Array(1))[0];
-  $('inviteLink').value = link(makeCode('ZNC', settings.id, inviteSeed, 0, settings.name));
-  $('inviteBox').hidden = false;
-});
-click('copyInvite', () => copy(T('inviteShare', { l: $('inviteLink').value }), $('copyInvite')));
-click('startInvite', () => startRace(inviteSeed));
-click('closeInvite', () => $('inviteBox').hidden = true);
-click('accept', () => { $('callBox').hidden = true; openCode(call, $('codeMsg')); });
+click('invite', createRoom);
+click('shareRoom', shareRoom);
+click('duelHome', goMenu);
+click('duelMenu', () => show('menu'));
+click('rematch', askRematch);
+$('duelUndo').onclick = undoDuel; $('duelReset').onclick = resetDuel; $('duelGo').onclick = goDuel;
+click('accept', () => { $('callBox').hidden = true; joinRoom(call, $('codeMsg')); });
 click('closeCall', () => $('callBox').hidden = true);
 click('toShop', () => { renderShop(); $('shop').hidden = false; });
 click('home', goMenu);
@@ -1602,12 +1966,8 @@ for (const id of ['next', 'fwd']) click(id, () => goTo(index + 1));
 click('prev', () => goTo(index - 1));
 click('skip', skipLevel);
 click('stay', () => $('leave').hidden = true);
-click('quit', () => { race = null; show('race'); });
-click('solo', () => startRace(crypto.getRandomValues(new Uint32Array(1))[0]));
-click('join', joinRace);
-click('copyId', () => copy('ZN-' + settings.id, $('copyId')));
-click('copyCode', () => copy(T('share', { t: $('time').textContent, c: $('myCode').value }), $('copyCode')));
-click('closeResult', () => show('race'));
+click('quit', () => show('menu'));
+click('join', () => joinRoom($('code').value, $('codeMsg')));
 click('toLang', () => $('langBox').hidden = false);
 click('closeLang', () => $('langBox').hidden = true);
 function renderLangs() {
@@ -1626,7 +1986,7 @@ click('buy', async () => {
   settings.adFree = settings.adFree ? false : await buyAdFree();
   saveSettings(); renderShop();
 });
-$('code').onkeydown = e => { if (e.key === 'Enter') joinRace(); };
+$('code').onkeydown = e => { if (e.key === 'Enter') joinRoom($('code').value, $('codeMsg')); };
 
 function renderSettings() {
   $('setSound').setAttribute('aria-checked', !settings.muted);
@@ -1652,7 +2012,7 @@ click('closeProgress', () => $('progressBox').hidden = true);
 click('useProgress', () => {
   const m = $('newProgress').value.match(/ZNP-([A-Z0-9]{1,3})-([A-Z2-9])/i), body = m?.[1].toUpperCase(), level = parseInt(body, 36);
   if (!m || check('ilerleme' + body) !== m[2].toUpperCase() || level >= LEVELS.length) { $('progressMsg').textContent = T('bad'); return sound.locked(); }
-  if (race) return;                                  // yarış sürerken bölüm değiştirilmez
+  if (race || duel) return;                          // yarış sürerken bölüm değiştirilmez
   if (level > opened) { opened = level; index = level; saveProgress(); }
   show('menu');
 });
